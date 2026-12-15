@@ -420,6 +420,7 @@
             }
         }
         .who-previous { color: var(--muted); overflow-wrap: anywhere; }
+        .who-historical-code { color: inherit; text-decoration: underline; }
         .who-arrow { margin-inline: .35em; }
         .who-date { margin-inline-start: .4rem; color: var(--muted); font-size: .78rem; white-space: nowrap; }
         .who-code-group { display: flex; max-width: 55%; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .15rem; }
@@ -635,10 +636,21 @@ function renderReferenceLinks(value, terms, language, linkTag = "button") {
   }
   return output + hi(source.slice(cursor), terms)
 }
+function historicalCodeLinks(value, terms, status) {
+  const matches = value.matchAll(/(?<![\p{L}\p{N}.])[VWXY]\d{2}(?:\.(?:\d+|-))?(?![\p{L}\p{N}.])/giu);
+  let out = "", cursor = 0;
+  for (const match of matches) {
+    const code = match[0];
+    out += hi(value.slice(cursor, match.index), terms);
+    out += `<a class="who-historical-code" href="${codeUrl(code.toUpperCase())}" target="_blank" rel="noopener noreferrer" title="${status}：${esc(code)}（在 ICD-10 类目表中查看）" aria-label="${status}：${esc(code)}，在 ICD-10 类目表中查看">${hi(code, terms)}</a>`;
+    cursor = match.index + code.length;
+  }
+  return out + hi(value.slice(cursor), terms);
+}
 function whoPrevious(row, key, terms) {
   const old = row.who?.action === "revise" ? row.who.previous?.[key] : undefined;
   if (typeof old !== "string" || old === row[key]) return "";
-  return '<span class="who-previous">' + (old ? hi(old, terms) : "—") + '</span>' +
+  return '<span class="who-previous">' + (old ? (key === "code" ? historicalCodeLinks(old, terms, "修订前编码") : hi(old, terms)) : "—") + '</span>' +
     '<span class="who-arrow" aria-label="修改为">→</span>';
 }
 function whoName(row, key, terms, linkTag = "button") {
@@ -647,7 +659,7 @@ function whoName(row, key, terms, linkTag = "button") {
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag));
 }
 function whoCode(row, terms, className = "code", empty = "—") {
-  if (isDeleted(row)) return row.code ? '<span class="' + className + '">' + hi(row.code, terms) + '</span>' : "";
+  if (isDeleted(row)) return row.code ? '<span class="' + className + '">' + historicalCodeLinks(row.code, terms, "已删除条目的编码") + '</span>' : "";
   return whoPrevious(row, "code", terms) + (row.code ? codeLink(row.code, terms, className) :
     '<span class="' + className + '">' + empty + '</span>');
 }

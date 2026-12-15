@@ -58,7 +58,7 @@ const row = (index, name_zh, name_en, code, children = [], parent = null, who = 
   name_zh, name_en, code, children, parent, who,
 });
 
-test("root index renders revised values inline and old codes as non-link search aliases", () => {
+test("root index renders revised values inline and links old codes as historical search aliases", () => {
   const rows = [
     row(0, "父级条目", "Branch", "X00", [1, 2, 3, 4]),
     row(1, "修订词", "Revised term", "W20.1", [], 0, {
@@ -70,17 +70,18 @@ test("root index renders revised values inline and old codes as non-link search 
   ];
   const harness = createHarness(getScript(template).replace("__EINDEX_DATA__", JSON.stringify(rows)), "W20.0");
   const revised = harness.html();
-  assert.match(revised, /class="who-previous"><mark>W20\.0<\/mark><\/span>/);
+  assert.match(revised, /class="who-previous"><a class="who-historical-code"[^>]*title="修订前编码：W20\.0[^>]*><mark>W20\.0<\/mark><\/a><\/span>/);
   assert.match(revised, /→/);
   assert.match(revised, /\?code=W20\.1/);
-  assert.doesNotMatch(revised, /\?code=W20\.0|<del\b|实施/);
+  assert.doesNotMatch(revised, /<del\b|实施/);
   assert.match(revised, /datetime="2019-01">2019-01<\/time>/);
   assert.match(harness.search("旧词"), /修订词/);
   assert.match(harness.search("Y02"), /未找到匹配词条/);
   const branch = harness.search("父级条目");
   assert.match(branch, /who-deleted/);
   assert.match(branch, /已撤条目/);
-  assert.doesNotMatch(branch, /\?code=Y02|data-pos="2"|data-focus-position="2"|<del\b/);
+  assert.doesNotMatch(branch, /data-pos="2"|data-focus-position="2"|<del\b/);
+  assert.match(branch, /href="[^"]*\?code=Y02"[^>]*title="已删除条目的编码：Y02/);
   const appended = harness.search("X34.1");
   assert.match(appended, /datetime="2019-01"/);
   assert.doesNotMatch(appended, /第 123 页/);
@@ -91,7 +92,7 @@ test("the built original entry finds a real WHO revision by its old code", async
   const harness = createHarness(getScript(built), "X83 suicide");
   const result = harness.html();
   assert.match(result, /datetime="2017-01"/);
-  assert.match(result, /class="who-previous"><mark>X83<\/mark><\/span>/);
+  assert.match(result, /class="who-previous"><a class="who-historical-code" href="[^"]*\?code=X83"[^>]*><mark>X83<\/mark><\/a><\/span>/);
   assert.match(result, /href="[^"]*\?code=X82"/);
 });
 
@@ -151,4 +152,13 @@ test("standalone files can navigate even if their query string is immutable", ()
   assert.equal(h.html(), hit);
   h.go(1);
   assert.equal(h.html(), "");
+});
+
+test("historical ranges and grouped codes link individually, not as invented codes", () => {
+  const rows = [row(0, "范围", "Range", "W01", [], null, {
+    action: "revise", previous: { code: "V01–V09; X34.- / —" },
+  })];
+  const html = createHarness(getScript(template).replace("__EINDEX_DATA__", JSON.stringify(rows)), "范围").html();
+  assert.deepEqual([...html.matchAll(/class="who-historical-code" href="[^"]*\?code=([^"]+)"/g)].map(m => m[1]), ["V01", "V09", "X34"]);
+  assert.match(html, /X34\.-<\/a> \/ —/);
 });
