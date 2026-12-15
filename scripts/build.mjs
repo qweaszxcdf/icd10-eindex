@@ -1,7 +1,10 @@
+import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 
 const root = process.cwd();
+const original = process.argv.includes("--original");
+const overlayPath = path.join(root, "data", "who-2019-overlay.json");
 const csvPath = path.join(root, "data", "eindex.csv");
 const templatePath = path.join(root, "template", "index.template.html");
 const outputDir = path.join(root, "dist");
@@ -50,11 +53,12 @@ function number(value, field, rowNumber, { integer = false, required = false, mi
 function normalize(rows) {
   return rows.map((r, i) => ({
     index: i,
-    page: number(r.image_page, "image_page", i + 2, { integer: true, required: true, min: 1 }),
+    page: r.image_page === null ? null : number(r.image_page, "image_page", i + 2, { integer: true, required: true, min: 1 }),
     level: number(r.level, "level", i + 2, { integer: true, required: true, min: 0, max: 10 }),
     name_zh: r.chinese, name_en: r.english, code: r.code,
     confidence: number(r.confidence, "confidence", i + 2, { min: 0, max: 1 }),
     parent: null, children: [],
+    ...(r.who ? { who: r.who } : {}),
   }));
 }
 
@@ -78,7 +82,9 @@ function hierarchy(records) {
 function inline(value) { return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"); }
 const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.readFile(templatePath, "utf8")]);
 if (!template.includes(PLACEHOLDER)) throw new Error(`模板缺少 ${PLACEHOLDER}`);
-const data = hierarchy(normalize(parseCsv(csvText)));
+const parsed = parseCsv(csvText);
+const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
+const data = hierarchy(normalize(rows));
 const output = template.replace(PLACEHOLDER, inline(data));
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
 const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));

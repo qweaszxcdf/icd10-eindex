@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
     "preview": "npx serve dist",
     "deploy": "npm run build && wrangler pages deploy dist --project-name eindex"
   }
