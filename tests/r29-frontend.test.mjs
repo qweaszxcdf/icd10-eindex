@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
@@ -76,5 +79,51 @@ test("external focus survives moved duplicate-name rows; reference never reopens
     const parent = open("", script, url).html();
     assert.match(parent, new RegExp(term, "iu"));
     assert.doesNotMatch(parent, new RegExp('class="crumb see-link"[^>]*data-focus-position="' + pos + '"[^>]*>' + term, "iu"));
+  }
+});
+
+test("verified bilingual references open the same real destination in both builds", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "eindex-verified-references-"));
+  try {
+    for (const name of ["data", "scripts", "template", "target_page_1541.jpg"]) {
+      await cp(new URL("../" + name, import.meta.url), join(dir, name), { recursive: true });
+    }
+    execFileSync(process.execPath, ["scripts/build.mjs", "--original"], { cwd: dir });
+    const original = (await readFile(join(dir, "dist/index.html"), "utf8")).match(/<script>\s*([\s\S]+?)<\/script>/u)[1];
+    for (const bundle of [script, original]) {
+      const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+      const samples = [
+        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "原书第 1510 页（PDF 第 1518 页）"],
+        [/^Strangling /u, "Strangulation (accidental)", "W76", "原书第 1498 页（PDF 第 1506 页）"],
+        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "原书第 1502 页（PDF 第 1510 页）"],
+        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "原书第 1469 页（PDF 第 1477 页）"],
+      ];
+      for (const [sourceName, destName, code, page] of samples) {
+        const source = rows.findIndex(r => sourceName.test(r.name_en));
+        const dest = rows.findIndex(r => r.name_en.startsWith(destName) && r.code === code);
+        assert.ok(source >= 0 && dest >= 0);
+        const app = open(rows[source].name_zh, bundle);
+        app.click(source, "data-pos");
+        const card = app.html().split("</article>", 1)[0];
+        assert.ok(card.includes(page), page);
+        const title = card.split('<div><a class="code"', 1)[0];
+        assert.equal((title.match(new RegExp('data-focus-position="' + dest + '"', "gu")) || []).length, 2, title);
+        app.click(dest, "data-focus-position");
+        assert.match(app.count(), /精准定位/u);
+        assert.equal(app.url().searchParams.get("focus"), String(dest));
+        assert.match(app.html(), new RegExp("code=" + code + '"', "u"));
+      }
+      const sources = rows.flatMap((r, i) => /\(see also Explosion\)/iu.test(r.name_en) ? [i] : []);
+      const explosion = rows.findIndex(r => r.name_en.startsWith("Blowing up, Explosion"));
+      assert.equal(sources.length, 8);
+      for (const source of sources) {
+        const app = open(rows[source].name_zh, bundle);
+        app.click(source, "data-pos");
+        const english = app.html().match(/<div class="en">([\s\S]*?)<\/div>/u)[1];
+        assert.match(english, new RegExp('data-focus-position="' + explosion + '"', "u"));
+      }
+    }
+  } finally {
+    await rm(dir, { force: true, recursive: true });
   }
 });

@@ -307,7 +307,7 @@
 1477,2,海胆棘,sea-urchin spine,X26,0.9184780716896057
 1477,2,植物刺、棘、锋利的叶子或其他机械作用力NEC,"plant thorns, spines, sharp leaves or other mechanisms NEC",W60,0.9764986634254456
 1477,1,在医疗和手术治疗中的意外[医疗]事故(另见意外[医疗]事故，切割，按操作类型),"during medical or surgical treatment as misadventure (see also Misadventure, cut, by type of procedure)",Y60.9,0.9809303283691406
-1477,0,穿孔，在医疗和手术治疗期间的意外[医疗|事故(另见意外[医疗]事故，切割，按操作类型),"Perforation during medical or surgical treatment as misadventure (see also Misadventure, cut, by type of procedure)",Y60.9,0.97078537940979
+1477,0,穿孔，在医疗和手术治疗期间的意外[医疗]事故(另见意外[医疗]事故，切割，按操作类型),"Perforation during medical or surgical treatment as misadventure (see also Misadventure, cut, by type of procedure)",Y60.9,0.97078537940979
 1477,0,创伤，受伤(意外的)NEC(另见损伤),Wound (accidental) NEC (see also Injury),X59.9,0.9861701726913452
 1477,1,射击(另见发射，按火器类型),"gunshot (see also Discharge, by type of firearm)",W34,0.9942839741706848
 1477,1,战斗(另见作战行动),battle (see also War operations),Y36.9,0.9882170557975769
@@ -1296,7 +1296,8 @@
 1510,2,由于蜂拥人群所致的(伴有跌倒),caused by crowd or human stampede (with fall),W52,0.9907633066177368
 1510,1,行人(徒步运输工具),pedestrian (conveyance),W51,0.9975777268409729
 1510,2,伴有跌倒,with fall,W03,0.9847336411476135
-1511,3,蜂拥人群(伴有跌倒),—crowd or human stampede (with fall),W52,0.9774085879325867
+1511,2,和,and,,
+1511,3,蜂拥人群(伴有跌倒),crowd or human stampede (with fall),W52,0.9774085879325867
 1511,3,物体(静止),object (stationary),W22,0.9538349509239197
 1511,4,伴有跌倒,with fall,W18,0.9636691808700562
 1511,1,运输车辆 NEC,transport vehicle NEC,V89.9,0.9703519940376282
@@ -2572,11 +2573,11 @@
 1553,3,作战行动中的,in war operations,Y36.3,0.9917532801628113
 1553,2,机器(另见接触，与，按机器类型),"machine(ry) (see also Contact, with, by type of machine)",W31,0.986671507358551
 1553,2,机械性手段(另见窒息),mechanical means (see also Suffocation),W84,0.9825612902641296
-1553,2,描述为,— stated as,,0.9096096158027649
+1553,2,描述为,stated as,,0.9096096158027649
 1553,3,不能确定是意外还是故意造成的,undetermined whether accidentally or purposely inflicted,Y20,0.9832556247711182
 1553,3,故意的，他杀(企图),"intentional, homicide (attempt)",X91,0.9893292188644409
 1553,2,粘痰(吸入)，非新生儿,"phlegm (aspiration) (inhalation), not of newborn",W80,0.9568156003952026
-1553,2,粘液(吸入)，非新生儿.,"mucus (aspiration) (inhalation), not of newborn",W80,0.9577285647392273
+1553,2,粘液(吸入)，非新生儿,"mucus (aspiration) (inhalation), not of newborn",W80,0.9577285647392273
 1553,2,呕吐物(吸入),vomitus (aspiration) (inhalation),W78,0.9856634140014648
 1553,2,气体(另见药物和化学制剂表),gas (see also Table of drugs and chemicals),X47,0.9710854291915894
 1553,3,依法,legal,,0.9375976324081421

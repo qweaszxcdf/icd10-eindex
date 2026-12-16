@@ -26,3 +26,15 @@ test("stray punctuation and the range correction do not alter the code field", (
   assert(rows.some(r => r.page === 1489 && r.code === "Y88.1" && r.name_zh.includes("Y60-Y69")));
   assert(!rows.some(r => r.page === 1489 && r.code === "Y88.1" && r.name_zh.includes("Y60-T69")));
 });
+
+test("printed pedestrian continuation restores intermediate ancestry and verified text", () => {
+  const pedestrian = row(1510, "pedestrian (conveyance)", "W51");
+  const and = rows.find(r => r.page === 1511 && r.name_en === "and" && r.parent === pedestrian.index);
+  assert.ok(and);
+  assert.deepEqual(and.children.map(i => rows[i].code), ["W52", "W22"]);
+  assert.equal(rows[and.children[0]].name_en, "crowd or human stampede (with fall)");
+  assert.equal(rows[rows[and.children[1]].children[0]].code, "W18");
+  assert(rows.some(r => r.page === 1477 && r.code === "Y60.9" && r.name_zh.startsWith("穿孔，在医疗和手术治疗期间的意外[医疗]事故")));
+  assert(rows.some(r => r.page === 1553 && r.name_zh === "描述为" && r.name_en === "stated as"));
+  assert(rows.some(r => r.page === 1553 && r.code === "W80" && r.name_zh === "粘液(吸入)，非新生儿"));
+});

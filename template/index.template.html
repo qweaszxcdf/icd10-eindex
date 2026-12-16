@@ -521,6 +521,22 @@ function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.paren
     .replace(/\s+/g, " ")
     .trim()
 }
+// Verified index cross-references whose printed wording does not spell out the
+// full target heading. Match stable source names/ancestry, not row positions.
+const VERIFIED_REFERENCE_TARGETS = new Map;
+for (const { phrases, label, parent, code } of [
+  { phrases: ["Explosion", "爆炸"], label: "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", code: "W40" },
+  { phrases: ["Strangulation", "勒杀"], label: "Strangulation (accidental)", code: "W76" },
+  { phrases: ["Collision, pedestrian", "碰撞，行人"], label: "pedestrian (conveyance)", parent: "Bumping against, into (accidentally)(see also Contact, with)", code: "W51" },
+  { phrases: ["Exposure, electric current", "暴露，电流"], label: "electric (current)", parent: "Exposure (to)", code: "W87" },
+]) {
+  const matches = DATA.filter(row => !isDeleted(row) && row.name_en === label && row.code === code &&
+    (parent ? DATA[row.parent]?.name_en === parent : row.parent === null));
+  // An absent or ambiguous verified row must not fall back to a guessed link.
+  for (const phrase of phrases) VERIFIED_REFERENCE_TARGETS.set(
+    normalizeReferencePhrase(phrase), matches.length === 1 ? matches[0]._position : -1
+  );
+}
 const REFERENCE_TARGET_CACHE = new Map;
 function referenceRowSpan(row, parts, startIndex) {
   if (isDeleted(row)) return 0;
@@ -566,6 +582,10 @@ function bestReferenceMatch(positions, parts, startIndex) {
 function locateReferenceTarget(target, sourcePosition = -1) {
   const phrase = normalizeReferencePhrase(target);
   if (!phrase) return -1;
+  if (VERIFIED_REFERENCE_TARGETS.has(phrase)) {
+    const position = VERIFIED_REFERENCE_TARGETS.get(phrase);
+    return position === sourcePosition ? -1 : position;
+  }
   if (!REFERENCE_TARGET_CACHE.has(phrase)) {
     REFERENCE_TARGET_CACHE.set(phrase, resolveReferenceTarget(phrase, -1));
   }
@@ -821,7 +841,7 @@ function restoreNavigation() {
   showEntry(query, focus, witness);
 }
 
-function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `第 ${r.page} 页` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } 
+function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `原书第 ${r.page - 8} 页（PDF 第 ${r.page} 页）` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } 
 function render() {
   const raw = q.value.trim();
   const query = parseSearch(raw);
