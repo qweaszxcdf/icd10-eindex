@@ -14,6 +14,7 @@ const SECTION = {
   },
 };
 const str = (value) => String(value ?? "").trim();
+const isSource = (value) => /^(?:cumulative|effective2019|matrix):[\d:]+$/.test(value);
 const isDate = (value) => /^\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
 
 function hierarchy(rows, name) {
@@ -40,6 +41,16 @@ export function applyWho2019(rows, csvText, manifest, section) {
   if (sum !== manifest.base.sha256 || rows.length !== manifest.counts.original) {
     throw new Error("WHO overlay source CSV differs from audited input");
   }
+  const supported = ["append", "remove", "replace"];
+  const counts = new Map();
+  for (const { op } of manifest.operations) {
+    if (!supported.includes(op)) throw new Error(`Unknown WHO operation: ${op}`);
+    counts.set(op, (counts.get(op) ?? 0) + 1);
+  }
+  if (Object.keys(manifest.counts.operations).some((op) => !supported.includes(op)) ||
+      supported.some((op) => (counts.get(op) ?? 0) !== (manifest.counts.operations[op] ?? 0))) {
+    throw new Error("WHO manifest operation count mismatch");
+  }
   const { ends, paths } = hierarchy(rows, name);
   const edits = new Map();
   const appended = new Map();
@@ -54,7 +65,7 @@ export function applyWho2019(rows, csvText, manifest, section) {
   };
 
   for (const op of manifest.operations) {
-    if (!isDate(op.date) || !/^(?:cumulative|effective2019|matrix):[\d:]+$/.test(op.source)) {
+    if (!isDate(op.date) || !isSource(op.source)) {
       throw new Error("WHO operation lacks provenance");
     }
     const who = { action: "append", date: op.date, source: op.source };
@@ -88,6 +99,14 @@ export function applyWho2019(rows, csvText, manifest, section) {
         if (op.fieldDates?.[key]) {
           if (!isDate(op.fieldDates[key])) throw new Error("Invalid WHO field implementation date");
           fieldDates[fields[key]] = op.fieldDates[key];
+        }
+      }
+      if (op.priorSource !== undefined && !isSource(op.priorSource)) {
+        throw new Error("Invalid WHO prior source");
+      }
+      for (const key of Object.keys(op.fieldDates ?? {})) {
+        if (!Object.hasOwn(fields, key) || !Object.hasOwn(fieldDates, fields[key])) {
+          throw new Error(`WHO implementation date lacks a changed field: ${key}`);
         }
       }
       if (!Object.keys(previous).length) throw new Error(`WHO edit at ${i} changes nothing`);

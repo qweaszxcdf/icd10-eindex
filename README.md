@@ -50,3 +50,9 @@ npx wrangler d1 execute feedback --remote --file=schema.sql
 - `npm run build -- --original` 生成未叠加修订的底本索引，仅供审计；发布前应重新执行普通构建。
 - `npm test` 核对构建、底本保留、历史搜索和展示。
 - 修订层只应用到完整匹配的源 CSV、原行和层级。变更来源见 [WHO 修订包](https://www.who.int/publications/m/item/official-who-icd-10-updates-2019-package)和[核对说明](https://github.com/qweaszxcdf/icd10-index/blob/ca32f1828429988adfdd09b3098dbf4e41be9c9a/docs/who-2019-alignment.md#外因与药物组合预览)。不替代国临或医保扩展码表。
+
+### 底表复核（2026-12）
+
+按中文版《ICD-10》第三卷原书双栏核对层级、续行、顺序与录入标点。补入确认的七条漏行，并修正一处父行与下一行的名称、编码串行。编码栏沿用本库现有格式，不批量补写三位类目后缀。
+
+底表改动与 WHO 修订内容分开。修订表的旧来源提交仍用于溯源；构建使用校正后 CSV 的 SHA-256，并逐项核对锚点、父子路径及操作计数。

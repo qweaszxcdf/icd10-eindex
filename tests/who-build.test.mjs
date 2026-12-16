@@ -37,3 +37,11 @@ test("the real root build applies the audited changes, preserves the source and 
 test("the overlay rejects unaudited source bytes", () => {
   assert.throws(() => applyWho2019([], "different bytes", plan, plan.section), /audited input/);
 });
+
+test("a truncated amendment list cannot pass on unchanged active/retired totals", () => {
+  const { operations, ...rest } = plan;
+  const replace = operations.findIndex(op => op.op === "replace");
+  const truncated = { ...rest, operations: operations.filter((_, i) => i !== replace) };
+  const rows = Array.from({ length: plan.counts.original }, () => ({}));
+  assert.throws(() => applyWho2019(rows, csvBefore.toString("utf8"), truncated, plan.section), /operation count mismatch/);
+});

@@ -470,16 +470,51 @@
                     class="primary-btn">提交反馈</button></div>
         </form>
     </dialog>
-    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), norm = v => String(v ?? "").toLowerCase().replace(/[，、；;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
+    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), norm = v => String(v ?? "").normalize("NFKC").toLowerCase().replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
 const isDeleted = row => row?.who?.action === "delete";
 DATA.forEach((r, i) => {
   r._position = i;
   const previous = r.who?.action === "revise" ? r.who.previous : undefined;
-  r._search = norm([r.name_zh, r.name_en, r.code, previous?.name_zh, previous?.name_en, previous?.code].join(" "));
+  r._search = norm([r.name_zh, r.name_en, previous?.name_zh, previous?.name_en].join(" "));
+  r._currentCodes = codeTokens(r.code);
+  r._previousCodes = codeTokens(previous?.code);
   if (!Array.isArray(r.children)) r.children = [];
 });
-function hi(v, terms) { let out = esc(v); for (const t of terms) if (t) out = out.replace(new RegExp(`(${rx(t)})`, "ig"), "<mark>$1</mark>"); return out } function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.parent; while (Number.isInteger(p) && p >= 0 && p < DATA.length && !seen.has(p)) { seen.add(p); a.unshift(p); p = DATA[p]?.parent } return a } function breadcrumb(pos) { const a = ancestors(pos); return a.length ? `<div class="crumbs">${a.map((p, i) => `<button class="crumb" data-pos="${p}">${esc(DATA[p].name_zh || DATA[p].name_en)}</button>${i < a.length - 1 ? " › " : ""}`).join("")}</div>` : "" } function normalizeReferencePhrase(value) {
+function codeTokens(value) {
+  return norm(value).match(/(?<![a-z\d.])[vwxy]\d{2}(?:\.(?:[a-z\d]+|-))?(?![a-z\d.])/gu) || [];
+}
+function parseSearch(raw) {
+  const words = [], codes = [];
+  for (const term of norm(raw).split(" ").filter(Boolean)) {
+    const pieces = term.split(/[+\/]+/u).filter(Boolean);
+    if (pieces.length && pieces.every(piece => /^[vwxy]\d{1,2}(?:\.[\da-z]*|\.-)?$/u.test(piece))) codes.push(...pieces);
+    else words.push(term);
+  }
+  return { words, codes, terms: [...words, ...codes] };
+}
+function searchScore(row, { words, codes }) {
+  if (isDeleted(row) || !words.every(term => row._search.includes(term))) return 0;
+  if (!codes.length) return 1;
+  const all = (values, exact) => codes.every(code => values.some(value => exact ? value === code : value.startsWith(code)));
+  if (all(row._currentCodes, true)) return 4;
+  if (all(row._previousCodes, true)) return 3;
+  if (all(row._currentCodes, false)) return 2;
+  return all(row._previousCodes, false) ? 1 : 0;
+}
+function hi(v, terms) {
+  const source = String(v ?? "");
+  const pattern = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length).map(rx).join("|");
+  if (!pattern) return esc(source);
+  let output = "", cursor = 0;
+  for (const match of source.matchAll(new RegExp(pattern, "giu"))) {
+    output += esc(source.slice(cursor, match.index)) + "<mark>" + esc(match[0]) + "</mark>";
+    cursor = match.index + match[0].length;
+  }
+  return output + esc(source.slice(cursor));
+}
+function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.parent; while (Number.isInteger(p) && p >= 0 && p < DATA.length && !seen.has(p)) { seen.add(p); a.unshift(p); p = DATA[p]?.parent } return a } function breadcrumb(pos) { const a = ancestors(pos); return a.length ? `<div class="crumbs">${a.map((p, i) => `<button class="crumb" data-pos="${p}">${esc(DATA[p].name_zh || DATA[p].name_en)}</button>${i < a.length - 1 ? " › " : ""}`).join("")}</div>` : "" } function normalizeReferencePhrase(value) {
   return String(value ?? "")
+    .normalize("NFKC")
     .toLocaleLowerCase()
     .replace(/，/g, ",")
     .replace(/\s*,\s*/g, ",")
@@ -528,11 +563,23 @@ function bestReferenceMatch(positions, parts, startIndex) {
     a.position - b.position
   )[0] || null
 }
-function locateReferenceTarget(target) {
-  const cacheKey = normalizeReferencePhrase(target);
-  if (!cacheKey) return -1;
-  if (REFERENCE_TARGET_CACHE.has(cacheKey)) return REFERENCE_TARGET_CACHE.get(cacheKey);
-  const parts = cacheKey.split(",").map(part => part.trim()).filter(Boolean);
+function locateReferenceTarget(target, sourcePosition = -1) {
+  const phrase = normalizeReferencePhrase(target);
+  if (!phrase) return -1;
+  if (!REFERENCE_TARGET_CACHE.has(phrase)) {
+    REFERENCE_TARGET_CACHE.set(phrase, resolveReferenceTarget(phrase, -1));
+  }
+  const preferred = REFERENCE_TARGET_CACHE.get(phrase);
+  if (sourcePosition < 0 || preferred !== sourcePosition) return preferred;
+  const scoped = phrase + "\u0000" + sourcePosition;
+  if (!REFERENCE_TARGET_CACHE.has(scoped)) {
+    // Do not change everyone else's target just because one source is a loop.
+    REFERENCE_TARGET_CACHE.set(scoped, resolveReferenceTarget(phrase, sourcePosition));
+  }
+  return REFERENCE_TARGET_CACHE.get(scoped);
+}
+function resolveReferenceTarget(phrase, sourcePosition) {
+  const parts = phrase.split(",").map(part => part.trim()).filter(Boolean);
   const candidates = DATA.map((row, position) => {
     const span = referenceRowSpan(row, parts, 0);
     return {
@@ -556,18 +603,17 @@ function locateReferenceTarget(target) {
       consumed += next.span
     }
     if (consumed === parts.length) {
-      REFERENCE_TARGET_CACHE.set(cacheKey, current);
+      if (current === sourcePosition) continue;
       return current
     }
+    if (current === sourcePosition) continue;
     if (!bestPartial || consumed > bestPartial.consumed ||
         (consumed === bestPartial.consumed &&
          (Number(DATA[current]?.level) || 0) < (Number(DATA[bestPartial.position]?.level) || 0))) {
       bestPartial = { position: current, consumed }
     }
   }
-  const result = bestPartial && (parts.length === 1 || bestPartial.consumed >= 2) ? bestPartial.position : -1;
-  REFERENCE_TARGET_CACHE.set(cacheKey, result);
-  return result
+  return bestPartial && (parts.length === 1 || bestPartial.consumed >= 2) ? bestPartial.position : -1;
 }
 function parenthesisDepthAt(text, end) {
   let depth = 0;
@@ -600,7 +646,7 @@ function chineseReferenceMarkerAllowed(text, index, marker) {
   if (index === 0) return true;
   return /[\s\-—–(（；;，,:：]/u.test(text[index - 1])
 }
-function extractReferenceRanges(value, language) {
+function extractReferenceRanges(value, language, sourcePosition = -1) {
   const text = String(value ?? ""), ranges = [];
   const markerPattern = language === "en" ? /\bsee(?:\s+also)?\b/giu : /另见|参见|见/gu;
   for (const match of text.matchAll(markerPattern)) {
@@ -613,14 +659,14 @@ function extractReferenceRanges(value, language) {
     while (end > start && /[\s\]】。，、；;,.:：*]/u.test(text[end - 1])) end--;
     if (end <= start) continue;
     const target = text.slice(start, end);
-    ranges.push({ start, end, target, position: locateReferenceTarget(target) })
+    ranges.push({ start, end, target, position: locateReferenceTarget(target, sourcePosition) })
   }
   return ranges
 }
-function renderReferenceLinks(value, terms, language, linkTag = "button") {
+function renderReferenceLinks(value, terms, language, linkTag = "button", sourcePosition = -1) {
   const source = String(value ?? "");
   if (!source) return "";
-  const ranges = extractReferenceRanges(source, language);
+  const ranges = extractReferenceRanges(source, language, sourcePosition);
   if (!ranges.length) return hi(source, terms);
   let output = "", cursor = 0;
   for (const range of ranges) {
@@ -656,7 +702,7 @@ function whoPrevious(row, key, terms) {
 function whoName(row, key, terms, linkTag = "button") {
   const value = row[key] || (key === "name_zh" ? "（无中文名）" : "");
   return whoPrevious(row, key, terms) + (isDeleted(row) ? hi(value, terms) :
-    renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag));
+    renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
 function whoCode(row, terms, className = "code", empty = "—") {
   if (isDeleted(row)) return row.code ? '<span class="' + className + '">' + historicalCodeLinks(row.code, terms, "已删除条目的编码") + '</span>' : "";
@@ -691,6 +737,26 @@ function rowLabel(row) {
   return row.name_zh || row.name_en || row.code || "";
 }
 
+function focusWitness(position) {
+  const row = DATA[position];
+  const key = JSON.stringify([
+    ...ancestors(position).map(parent => [DATA[parent].name_zh, DATA[parent].name_en]),
+    [row.page, row.level, row.name_zh, row.name_en, row.code],
+  ]);
+  let hash = 2166136261;
+  for (let index = 0; index < key.length; index += 1) hash = Math.imul(hash ^ key.charCodeAt(index), 16777619);
+  return (hash >>> 0).toString(36);
+}
+function resolveFocus(position, query, witness) {
+  if (position < 0) return -1;
+  const matching = index => DATA[index] && !isDeleted(DATA[index]) && rowLabel(DATA[index]) === query;
+  if (witness && matching(position) && focusWitness(position) === witness) return position;
+  if (!witness && !matching(position)) return -1;
+  const candidates = DATA.flatMap((_, index) =>
+    matching(index) && (!witness || focusWitness(index) === witness) ? [index] : []);
+  return candidates.length === 1 ? candidates[0] : -1;
+}
+
 function renderExact(pos) {
   q.value = rowLabel(DATA[pos]);
   clear.style.display = "block";
@@ -700,49 +766,83 @@ function renderExact(pos) {
 
 function navigate(query, pos = null) {
   const url = new URL(location.href);
-  const params = url.searchParams;
+  const params = locationParams(url);
   const focus = pos === null ? null : String(pos);
+  const witness = pos === null ? null : focusWitness(pos);
   const current = currentEntry(url);
-  if (current.query !== query || current.focus !== focus) {
+  if (current.query !== query || current.focus !== focus || current.witness !== witness) {
     if (query) params.set("q", query);
     else params.delete("q");
     if (focus === null) params.delete("focus");
     else params.set("focus", focus);
+    if (witness === null) params.delete("entry");
+    else params.set("entry", witness);
+    if (url.protocol === "file:") url.hash = "?" + params;
+    else url.search = params;
     try {
       history.pushState(null, "", url.href);
     } catch (error) {
       // Some browsers forbid changing the query of a local file.
       if (error.name !== "SecurityError" || url.protocol !== "file:") throw error;
-      history.pushState({ query, focus }, "");
+      history.pushState({ query, focus, witness }, "");
     }
   }
-  showEntry(query, focus);
+  showEntry(query, focus, witness);
   scrollTo({ top: 0, behavior: pos === null ? "instant" : "smooth" });
 }
 
-function showEntry(query, focus) {
+function showEntry(query, focus, witness) {
   const pos = focus !== null && /^(0|[1-9]\d*)$/.test(focus) ? Number(focus) : -1;
-  const row = DATA[pos];
   // A rebuilt index can move rows. Never display a different term for a stale link.
-  if (row && !isDeleted(row) && rowLabel(row) === query) {
-    renderExact(pos);
+  const resolved = resolveFocus(pos, query, witness);
+  if (resolved >= 0) {
+    renderExact(resolved);
     return;
   }
   q.value = query;
   render();
 }
 
+function locationParams(url) {
+  if (url.protocol !== "file:" || !url.hash.startsWith("#?")) return url.searchParams;
+  const fragment = new URL(url.href);
+  fragment.search = url.hash.slice(1);
+  return fragment.searchParams;
+}
+
 function currentEntry(url) {
-  if (url.protocol === "file:" && typeof history.state?.query === "string") return history.state;
-  return { query: url.searchParams.get("q") || "", focus: url.searchParams.get("focus") };
+  if (url.protocol === "file:" && typeof history.state?.query === "string") return { witness: null, ...history.state };
+  const params = locationParams(url);
+  return { query: params.get("q") || "", focus: params.get("focus"), witness: params.get("entry") };
 }
 
 function restoreNavigation() {
-  const { query, focus } = currentEntry(new URL(location.href));
-  showEntry(query, focus);
+  const { query, focus, witness } = currentEntry(new URL(location.href));
+  showEntry(query, focus, witness);
 }
 
-function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `第 ${r.page} 页` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } function render() { const raw = q.value.trim(), terms = norm(raw).split(" ").filter(Boolean); clear.style.display = raw ? "block" : "none"; if (!terms.length) { meta.textContent = `共 ${activeCount} 条索引，输入关键词开始查询`; results.innerHTML = ""; return } let total = 0, visible = []; for (let i = 0; i < DATA.length; i++)if (!isDeleted(DATA[i]) && terms.every(t => DATA[i]._search.includes(t))) { total++; if (visible.length < MAX) visible.push(i) } meta.textContent = total ? `命中 ${total} 条${total > MAX ? `，显示前 ${MAX} 条` : ""}` : "未找到匹配词条"; results.innerHTML = visible.length ? visible.map(p => card(p, terms)).join("") : "<div class=\"empty\">未找到匹配词条。</div>" } let feedbackPosition = null, feedbackCloseTimer = null; function clearFeedbackCloseTimer() { if (feedbackCloseTimer !== null) { clearTimeout(feedbackCloseTimer); feedbackCloseTimer = null } } function closeFeedback() { clearFeedbackCloseTimer(); document.getElementById("feedback-dialog").close() } function openFeedback(pos) { clearFeedbackCloseTimer(); feedbackPosition = pos; const r = DATA[pos]; document.getElementById("feedback-record").textContent = [`索引 ${r.index}`, r.name_zh, r.name_en, r.code].filter(Boolean).join(" / "); document.getElementById("feedback-form").reset(); document.getElementById("feedback-status").textContent = ""; document.getElementById("feedback-submit").disabled = false; document.getElementById("feedback-dialog").showModal() }
+function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `第 ${r.page} 页` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } 
+function render() {
+  const raw = q.value.trim();
+  const query = parseSearch(raw);
+  clear.style.display = raw ? "block" : "none";
+  if (!query.terms.length) {
+    meta.textContent = `共 ${activeCount} 条索引，输入关键词开始查询`;
+    results.innerHTML = "";
+    return;
+  }
+  const matches = [];
+  DATA.forEach((row, position) => {
+    const score = searchScore(row, query);
+    if (score) matches.push({ position, score });
+  });
+  if (query.codes.length) matches.sort((a, b) => b.score - a.score || a.position - b.position);
+  const total = matches.length;
+  meta.textContent = total ? `命中 ${total} 条${total > MAX ? `，显示前 ${MAX} 条` : ""}` : "未找到匹配词条";
+  results.innerHTML = total ? matches.slice(0, MAX).map(({ position }) => card(position, query.terms)).join("") :
+    '<div class="empty">未找到匹配词条。</div>';
+}
+ let feedbackPosition = null, feedbackCloseTimer = null; function clearFeedbackCloseTimer() { if (feedbackCloseTimer !== null) { clearTimeout(feedbackCloseTimer); feedbackCloseTimer = null } } function closeFeedback() { clearFeedbackCloseTimer(); document.getElementById("feedback-dialog").close() } function openFeedback(pos) { clearFeedbackCloseTimer(); feedbackPosition = pos; const r = DATA[pos]; document.getElementById("feedback-record").textContent = [`索引 ${r.index}`, r.name_zh, r.name_en, r.code].filter(Boolean).join(" / "); document.getElementById("feedback-form").reset(); document.getElementById("feedback-status").textContent = ""; document.getElementById("feedback-submit").disabled = false; document.getElementById("feedback-dialog").showModal() }
 results.addEventListener("click", e => {
   const feedback = e.target.closest("[data-feedback-position]");
   if (feedback) {
