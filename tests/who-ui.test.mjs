@@ -107,6 +107,37 @@ test("a search must match names and codes from one version of an external cause"
   }
 });
 
+test("printed transport .- queries match the same bare categories without broadening other codes", async () => {
+  const script = getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8"));
+  const app = createHarness(script);
+  const positions = query => Array.from(app.search(query).matchAll(/data-feedback-position="(\d+)"/gu), match => match[1]);
+  let total = 0;
+  for (let vehicle = 1; vehicle <= 7; vehicle++) {
+    for (let collision = 0; collision <= 8; collision++) {
+      const code = "V" + vehicle + collision;
+      const bare = positions(code);
+      assert.ok(bare.length, code);
+      assert.deepEqual(positions(code + ".-"), bare, code);
+      total += bare.length;
+    }
+  }
+  assert.equal(total, 96);
+  const additional = {V01:1,V02:1,V03:2,V04:1,V05:1,V06:10,V81:1,V90:6,V91:3,V92:5,V94:4,V95:1,Y70:1,Y71:1,Y72:1,Y73:2,Y74:2,Y75:1,Y76:2,Y77:1,Y78:1,Y79:1,Y80:1,Y81:2,Y82:1};
+  for (const [code, expected] of Object.entries(additional)) {
+    assert.equal(positions(code + ".-").length, expected, code);
+    for (const pos of positions(code + ".-")) assert.ok(positions(code).includes(pos), code);
+  }
+  assert.equal(positions("V93.-").length, 2);
+  assert.deepEqual(positions("动物 Ｖ４０．－"), positions("动物 V40"));
+  assert.equal(positions("pedestrian V40.-").length, 1);
+  for (const query of ["V40.0", "V49.-", "V40.- V48.-", "非运输中 V93.-", "V98.-", "V99.-", "Y69.-"]) {
+    assert.deepEqual(positions(query), [], query);
+  }
+  const fixture = createHarness(getScript(template.replace("__EINDEX_DATA__", JSON.stringify([row(0, "类目", "category", "V40"), row(1, "亚目", "subcategory", "V40.0")]))));
+  assert.match(fixture.search("V40.-"), /data-feedback-position="0"/u);
+  assert.doesNotMatch(fixture.html(), /data-feedback-position="1"/u);
+});
+
 test("the built original entry finds a real WHO revision by its old code", async () => {
   const built = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
   const harness = createHarness(getScript(built), "X83 suicide");

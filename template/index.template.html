@@ -501,10 +501,14 @@ function searchScore(row, { words, codes, normalized }) {
   const previousMatch = row._previousSearch !== null && words.every(term => row._previousSearch.includes(term));
   if (!current && !previousMatch) return 0;
   if (!codes.length) return 1;
-  const all = (values, exact) => codes.every(code => values.some(value => exact ? value === code : value.startsWith(code)));
+  // The printed transport and medical-device categories below are stored as three characters.
+  // Accept the printed V40.- form only for that bare category, never V40.0.
+  const all = (values, exact, allowPrintedCategory = false) => codes.every(code => values.some(value => exact
+    ? value === code
+    : value.startsWith(code) || (allowPrintedCategory && /^(?:v(?:0[1-6]|[1-7][0-8]|81|9[0-245])|y(?:7[0-9]|8[0-2]))$/u.test(value) && code === value + ".-")));
   if (current && all(row._currentCodes, true)) return 4;
   if (previousMatch && all(row._previousCodes, true)) return 3;
-  if (current && all(row._currentCodes, false)) return 2;
+  if (current && all(row._currentCodes, false, true)) return 2;
   if (previousMatch && all(row._previousCodes, false)) return 1;
   // A complete pasted label may quote a code (e.g. "before V01.-").
   // A code alone or a partial label must still match only assigned codes.
