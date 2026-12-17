@@ -524,14 +524,19 @@ function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.paren
 // Verified index cross-references whose printed wording does not spell out the
 // full target heading. Match stable source names/ancestry, not row positions.
 const VERIFIED_REFERENCE_TARGETS = new Map;
-for (const { phrases, label, parent, code } of [
+for (const { phrases, label, chinese, parent, grandparentChinese, code } of [
   { phrases: ["Explosion", "爆炸"], label: "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", code: "W40" },
   { phrases: ["Strangulation", "勒杀"], label: "Strangulation (accidental)", code: "W76" },
   { phrases: ["Collision, pedestrian", "碰撞，行人"], label: "pedestrian (conveyance)", parent: "Bumping against, into (accidentally)(see also Contact, with)", code: "W51" },
   { phrases: ["Exposure, electric current", "暴露，电流"], label: "electric (current)", parent: "Exposure (to)", code: "W87" },
+  { phrases: ["Struck by", "击中，被"], label: "Struck (accidentally) by", chinese: "击中(意外地)，被", code: "" },
+  { phrases: ["Struck by, object, falling", "击中被，物体，坠落"], label: "falling", chinese: "坠落", parent: "object NEC", grandparentChinese: "击中(意外地)，被", code: "W20" },
+  { phrases: ["Earth falling", "泥土坠落"], label: "Earth falling (on) (with asphyxia or suffocation (by pressure)) (see also Suffocation, due to, cave-in)", code: "W77" },
 ]) {
   const matches = DATA.filter(row => !isDeleted(row) && row.name_en === label && row.code === code &&
-    (parent ? DATA[row.parent]?.name_en === parent : row.parent === null));
+    (!chinese || row.name_zh === chinese) &&
+    (parent ? DATA[row.parent]?.name_en === parent : row.parent === null) &&
+    (!grandparentChinese || DATA[DATA[row.parent]?.parent]?.name_zh === grandparentChinese));
   // An absent or ambiguous verified row must not fall back to a guessed link.
   for (const phrase of phrases) VERIFIED_REFERENCE_TARGETS.set(
     normalizeReferencePhrase(phrase), matches.length === 1 ? matches[0]._position : -1

@@ -113,6 +113,28 @@ test("verified bilingual references open the same real destination in both build
         assert.equal(app.url().searchParams.get("focus"), String(dest));
         assert.match(app.html(), new RegExp("code=" + code + '"', "u"));
       }
+      const struck = rows.findIndex(r => r.page === 1491 && r.name_zh === "击中(意外地)，被");
+      const duplicate = rows.findIndex(r => r.page === 1555 && r.name_en === "Struck (accidentally) by");
+      assert.notEqual(struck, duplicate);
+      assert.equal(rows[struck].name_en, rows[duplicate].name_en);
+      const falling = rows.findIndex(r => r.page === 1491 && r.name_en === "falling" && r.code === "W20");
+      assert.equal(rows[rows[falling].parent].parent, struck);
+      const earth = rows.findIndex(r => r.page === 1508 && r.name_en.startsWith("Earth falling") && r.code === "W77");
+      for (const [source, target] of [
+        [rows.findIndex(r => r.page === 1478 && r.name_en.startsWith("Hit, hitting")), struck],
+        [rows.findIndex(r => r.page === 1556 && r.name_en.startsWith("object (see also Struck by")), falling],
+        [rows.findIndex(r => r.page === 1556 && r.name_en.startsWith("earth (with asphyxia")), earth],
+      ]) {
+        assert.ok(source >= 0 && target >= 0);
+        const app = open(rows[source].name_zh, bundle);
+        app.click(source, "data-pos");
+        const title = app.html().split("</article>", 1)[0].split('<div><a class="code"', 1)[0];
+        assert.doesNotMatch(title, new RegExp('data-focus-position="' + duplicate + '"', "u"));
+        assert.equal((title.match(new RegExp('data-focus-position="' + target + '"', "gu")) || []).length, 2, title);
+        app.click(target, "data-focus-position");
+        assert.match(app.count(), /精准定位/u);
+        assert.equal(app.url().searchParams.get("focus"), String(target));
+      }
       const sources = rows.flatMap((r, i) => /\(see also Explosion\)/iu.test(r.name_en) ? [i] : []);
       const explosion = rows.findIndex(r => r.name_en.startsWith("Blowing up, Explosion"));
       assert.equal(sources.length, 8);

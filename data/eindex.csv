@@ -2708,11 +2708,11 @@
 1556,1,建筑物,structure,W20,0.9938333034515381
 1556,2,着火的(无控制性火焰),burning (uncontrolled fire),X00,0.9834117889404297
 1556,1,木材,timber,W20,0.9301868081092834
-1556,1,泥土(伴有窒息(被压迫))(另见泥土坠落),earth (with asphyxia or suffocation (by pressure)),W77,0.9935222864151001
-1556,1,石头,(see also Earth falling),W77,0.9885563254356384
-1556,1,树(闪电引起的),stone,W20,0.9676671028137207
-1556,1,物体(另见击中被，物体，坠落),tree (caused by lightning),W20,0.9756045341491699
-1556,1,岩石,"object (see also Struck by, object, falling) - rock",W20,0.9667955040931702
+1556,1,泥土(伴有窒息(被压迫))(另见泥土坠落),earth (with asphyxia or suffocation (by pressure)) (see also Earth falling),W77,0.9935222864151001
+1556,1,石头,stone,W20,0.9885563254356384
+1556,1,树(闪电引起的),tree (caused by lightning),W20,0.9676671028137207
+1556,1,物体(另见击中被，物体，坠落),"object (see also Struck by, object, falling)",W20,0.9756045341491699
+1556,1,岩石,rock,W20,0.9667955040931702
 1557,0,啄伤，被鸟,Pecked by bird,W64,0.9889222383499146
 1557,0,自害NEC(另见按外部原因的类型，未确定是否为意外或故意的),"Self-harm NEC (see also external cause by type, undetermined whether accidental or intentional)",Y34,0.9770410060882568
 1557,1,故意的(另见自杀),intentional (see also Suicide),X84,0.9883410334587097

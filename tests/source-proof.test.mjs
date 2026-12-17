@@ -38,3 +38,18 @@ test("printed pedestrian continuation restores intermediate ancestry and verifie
   assert(rows.some(r => r.page === 1553 && r.name_zh === "描述为" && r.name_en === "stated as"));
   assert(rows.some(r => r.page === 1553 && r.code === "W80" && r.name_zh === "粘液(吸入)，非新生儿"));
 });
+
+test("printed Fall rows retain paired English, code, and parent (1548 / PDF 1556)", () => {
+  const fall = row(1556, "Fall", "");
+  for (const [zh, en, code] of [
+    ["泥土(伴有窒息(被压迫))(另见泥土坠落)", "earth (with asphyxia or suffocation (by pressure)) (see also Earth falling)", "W77"],
+    ["石头", "stone", "W20"],
+    ["树(闪电引起的)", "tree (caused by lightning)", "W20"],
+    ["物体(另见击中被，物体，坠落)", "object (see also Struck by, object, falling)", "W20"],
+    ["岩石", "rock", "W20"],
+  ]) {
+    const record = row(1556, en, code);
+    assert.equal(record.name_zh, zh);
+    assert.equal(record.parent, fall.index);
+  }
+});
