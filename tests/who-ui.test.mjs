@@ -138,6 +138,36 @@ test("printed transport .- queries match the same bare categories without broade
   assert.doesNotMatch(fixture.html(), /data-feedback-position="1"/u);
 });
 
+test("printed place-of-occurrence categories find current bare assignments only", async () => {
+  const script = getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8"));
+  const app = createHarness(script);
+  const positions = query => Array.from(app.search(query).matchAll(/data-feedback-position="(\d+)"/gu), match => Number(match[1])).sort((a,b) => a-b);
+  const rows = JSON.parse(script.split("const DATA = ")[1].split("; (() =>")[0]);
+  const groups = new Map();
+  for (const {code, index} of rows) {
+    if (!/^(?:[WX]\d\d|Y(?:[0-2]\d|3[0-4]))$/u.test(code)) continue;
+    if (!groups.has(code)) groups.set(code, []);
+    groups.get(code).push(index);
+  }
+  assert.equal(groups.size, 185);
+  assert.equal([...groups.values()].flat().length, 1614);
+  for (const [code, expected] of groups) {
+    const literal = rows.filter(row => row.code === code + ".-").map(row => row.index);
+    assert.deepEqual(positions(code + ".-"), [...expected, ...literal].sort((a, b) => a - b), code);
+  }
+  assert.deepEqual(positions("X47.-"), [2624]);
+  const fixture = createHarness(getScript(template.replace("__EINDEX_DATA__", JSON.stringify([
+    row(0, "类目", "category", "X49"), row(1, "亚目", "subcategory", "X49.0"),
+    row(2, "新名", "changed", "X49", [], null, { action: "revise", date: "2019-01", previous: { name_zh: "旧名", name_en: "former" } }),
+  ]))));
+  assert.doesNotMatch(fixture.search("X49.-"), /data-feedback-position="1"/u);
+  assert.match(fixture.search("旧名 X49.-"), /未找到匹配词条/u);
+  assert.deepEqual(positions("阿尔卑斯山病 Ｗ９４．－"), [0]);
+  for (const query of ["W26.-", "X59.-", "Y06.-", "Y07.-", "Y35.-", "Y69.-", "Y86.-", "W94.0", "异物 误吸 W44.-"]) {
+    assert.deepEqual(positions(query), [], query);
+  }
+});
+
 test("the built original entry finds a real WHO revision by its old code", async () => {
   const built = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
   const harness = createHarness(getScript(built), "X83 suicide");
@@ -298,4 +328,25 @@ test("old feedback requests and close timers cannot affect a reopened dialog", a
   timers[0]();
   assert.equal(dialog.open, true);
   assert.equal(app.element("feedback-status").textContent, "");
+});
+
+test("external cause cards link explicit bilingual drug table references without nesting controls", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  const links = html => Array.from(html.matchAll(/<a class="crumb see-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">/gu), m => m[1]);
+  const drugs = "https://drug-index.pages.dev/";
+  const lead = drugs + "?q=" + encodeURIComponent("铅(粉尘)(烟雾)(蒸气)NEC");
+  assert.deepEqual(links(app.search("铅中毒")), [lead, lead]);
+  assert.deepEqual(links(app.search("Plumbism")), [lead, lead]);
+  assert.deepEqual(links(app.search("Anaphylactic shock")), [drugs, drugs]);
+  const custom = createHarness(getScript(template).replace("__EINDEX_DATA__", JSON.stringify([
+    row(0, "父项", "Parent", "", [1]),
+    row(1, "子项-见药物和化学制剂表", "Child - see Table of drugs and chemicals", "", [], 0),
+    row(2, "其他-见药物和化学制剂表，其他", "Other - see Table of drugs and chemicals, Other", ""),
+  ])));
+  assert.deepEqual(links(custom.search("Other")), []);
+  assert.deepEqual(links(custom.search("Parent")), []);
+  custom.click("pos", 1);
+  assert.deepEqual(links(custom.html()), [drugs, drugs]);
+  custom.go(-1);
+  assert.deepEqual(links(custom.html()), []);
 });

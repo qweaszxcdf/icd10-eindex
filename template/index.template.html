@@ -495,17 +495,23 @@ function parseSearch(raw) {
   }
   return { words, codes, terms: [...words, ...codes], normalized };
 }
+// 页1459–1553: these place-of-occurrence categories are printed with .- in the bilingual index.
+// Keep the list explicit: a concrete subcategory or historical alias must never gain that suffix.
+const printedPlaceCategories = new Set([
+  "w00 w01 w02 w03 w04 w05 w06 w07 w08 w09 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w64 w65 w66 w67 w68 w69 w70 w73 w74 w75 w76 w77 w78 w79 w80 w81 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w99",
+  "x00 x01 x02 x03 x04 x05 x06 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x35 x36 x37 x38 x39 x47 x49 x50 x51 x52 x53 x54 x57 x58 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x80 x81 x82 x83 x84 x85 x86 x87 x89 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99",
+  "y00 y01 y02 y03 y04 y05 y08 y09 y20 y21 y22 y23 y24 y25 y26 y27 y28 y29 y30 y31 y32 y33 y34",
+].join(" ").split(" "));
 function searchScore(row, { words, codes, normalized }) {
   if (isDeleted(row)) return 0;
   const current = words.every(term => row._search.includes(term));
   const previousMatch = row._previousSearch !== null && words.every(term => row._previousSearch.includes(term));
   if (!current && !previousMatch) return 0;
   if (!codes.length) return 1;
-  // The printed transport and medical-device categories below are stored as three characters.
-  // Accept the printed V40.- form only for that bare category, never V40.0.
   const all = (values, exact, allowPrintedCategory = false) => codes.every(code => values.some(value => exact
     ? value === code
-    : value.startsWith(code) || (allowPrintedCategory && /^(?:v(?:0[1-6]|[1-7][0-8]|81|9[0-245])|y(?:7[0-9]|8[0-2]))$/u.test(value) && code === value + ".-")));
+    : value.startsWith(code) || (allowPrintedCategory && code === value + ".-" &&
+        (printedPlaceCategories.has(value) || /^(?:v(?:0[1-6]|[1-7][0-8]|81|9[0-245])|y(?:7[0-9]|8[0-2]))$/u.test(value)))));
   if (current && all(row._currentCodes, true)) return 4;
   if (previousMatch && all(row._previousCodes, true)) return 3;
   if (current && all(row._currentCodes, false, true)) return 2;
@@ -807,6 +813,14 @@ function extractReferenceRanges(value, language, sourcePosition = -1) {
   }
   return ranges
 }
+function drugTableUrl(target) {
+  const table = "https://drug-index.pages.dev/";
+  if (target === "药物和化学制剂表" || target === "Table of drugs and chemicals") return table;
+  if (target === "药物和化学制剂表，铅" || target === "Table of drugs and chemicals, Lead") {
+    return table + "?q=" + encodeURIComponent("铅(粉尘)(烟雾)(蒸气)NEC");
+  }
+  return "";
+}
 function renderReferenceLinks(value, terms, language, linkTag = "button", sourcePosition = -1) {
   const source = String(value ?? "");
   if (!source) return "";
@@ -821,7 +835,11 @@ function renderReferenceLinks(value, terms, language, linkTag = "button", source
       output += linkTag === "span"
         ? '<span class="crumb see-link" data-focus-position="' + range.position + '">' + label + '</span>'
         : '<button class="crumb see-link" type="button" data-focus-position="' + range.position + '">' + label + '</button>'
-    } else output += label;
+    } else {
+      // Child labels are already inside a button. Open the linked table from the full card.
+      const href = linkTag === "button" && drugTableUrl(range.target);
+      output += href ? `<a class="crumb see-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+    }
     cursor = range.end
   }
   return output + hi(source.slice(cursor), terms)
