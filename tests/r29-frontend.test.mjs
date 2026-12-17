@@ -100,10 +100,10 @@ test("verified bilingual references open the same real destination in both build
     for (const bundle of [script, original]) {
       const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
       const samples = [
-        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "原书第 1510 页"],
-        [/^Strangling /u, "Strangulation (accidental)", "W76", "原书第 1498 页"],
-        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "原书第 1502 页"],
-        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "原书第 1469 页"],
+        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "第 1510 页"],
+        [/^Strangling /u, "Strangulation (accidental)", "W76", "第 1498 页"],
+        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "第 1502 页"],
+        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "第 1469 页"],
       ];
       for (const [sourceName, destName, code, page] of samples) {
         const source = rows.findIndex(r => sourceName.test(r.name_en));
