@@ -363,3 +363,22 @@ test("narrow references reach their real branches in both languages, not an inci
     }
   }
 }));
+
+test("standalone E and O pages are searchable and their bilingual references converge", () => {
+  for (const [zh, en, page, code, target] of [
+    ["恶劣天气下暴露", "Weather exposure", 1475, "X39", "Exposure (to)"],
+    ["反刍食物", "regurgitated food", 1501, "W78", "air passage (causing injury)"],
+  ]) {
+    for (const query of [zh, en]) {
+      const view = open(query);
+      const html = view.html();
+      assert.ok(html.includes('页' + page));
+      assert.ok(html.includes('code=' + code + '"'));
+      const links = [...html.matchAll(/data-focus-position="(\d+)"/g)].map(match => match[1]);
+      assert.equal(links.length, 2);
+      assert.equal(links[0], links[1]);
+      view.click(links[0], "data-focus-position");
+      assert.ok(view.html().includes(target));
+    }
+  }
+});

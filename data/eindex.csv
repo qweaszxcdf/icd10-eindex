@@ -484,6 +484,7 @@
 1482,0,断头[砍头](意外事件) NEC,Decapitation (accidental circumstances) NEC,X59.9,0.9779545664787292
 1482,1,他杀,homicide,X99,0.9205920100212097
 1482,1,依法处死(用断头台),legal execution (by guillotine),Y35.5,0.980968177318573
+1483,0,恶劣天气下暴露 NEC(另见暴露),Weather exposure NEC (see also Exposure),X39,
 1484,0,发射(意外的),Discharge (accidental),,0.9336481690406799
 1484,1,BB手枪[滑膛气枪](另见发射，火器),"BB gun (see also Discharge, firearm)",W34,0.9787128567695618
 1484,1,步枪(军用)(狩猎)(另见发射，火器，较大型的),"rifle (army) (hunting) (see also Discharge, firearm, larger)",W33,0.9823076725006104
@@ -1082,6 +1083,7 @@
 1501,3,工具,tool,X17,0.8947852849960327
 1501,3,管,pipe,X16,0.8901445865631104
 1501,3,壶,kettle,X15,0.8499720692634583
+1501,3,机器,machinery,X17,
 1501,3,家用电器NEC,household appliance NEC,X15,0.9508195519447327
 1501,3,加热器,heating appliance,X16,0.917853593826294
 1501,3,金属(液体)(熔化的)NEC,metal (liquid) (molten) NEC,X18,0.9514442086219788
@@ -1267,6 +1269,7 @@
 1508,2,配偶或伴侣,spouse or partner,Y07.0,0.9697460532188416
 1508,2,熟人或朋友,acquaintance or friend,Y07.2,0.9732577800750732
 1508,2,特指的人员 NEC,specified person(s) NEC,Y07.8,0.9859486222267151
+1509,0,呕吐物、胃内容物、反刍食物，在气道中(伴有梗阻或窒息)(另见异物，气道),"Vomitus, gastric contents, regurgitated food in air passages (with asphyxia, obstruction or suffocation) (see also Foreign body, air passage)",W78,
 1510,0,抛掷(意外地),Thrown (accidentally),,0.9993550181388855
 1510,1,向运输车辆的(任何)部分或运输车辆中的物体(行驶中) NEC - 见 意外事故，运输,"against part (any) of or object in transport vehicle (in motion) NEC - see Accident, transport",,0.9124516248703003
 1510,1,自，离开,"from, off",,0.9616324305534363
@@ -1610,6 +1613,7 @@
 1522,1,描述为,stated as,,0.9733750224113464
 1522,2,不能确定是意外还是故意造成的(被),undetermined whether accidentally or purposely inflicted (by),Y34,0.9875167012214661
 1522,3,爆炸物(发射物),explosive(s) (missile),Y25,0.9667436480522156
+1522,3,沉没,submersion,Y21,
 1522,3,穿刺，刺(身体任何部位),"puncture, stab (any part of body)",Y28,0.968815267086029
 1522,3,刀子,knife,Y28,0.9037760496139526
 1522,3,勒杀,strangulation,Y20,0.9452126026153564

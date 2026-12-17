@@ -59,3 +59,15 @@ test("incline and ramp fall wording retains the printed qualifier", () => {
   assert.equal(record.name_zh, "斜坡、斜道(涉及冰或雪)");
   assert.equal(record.level, 2);
 });
+
+test("restored machinery and submersion entries retain their parent and sibling order", () => {
+  for (const [page, name, code, parent, before, after] of [
+    [1501, "machinery", "X17", "heat, hot NEC", "kettle", "household appliance NEC"],
+    [1522, "submersion", "Y21", "undetermined whether accidentally or purposely inflicted (by)", "explosive(s) (missile)", "puncture, stab (any part of body)"],
+  ]) {
+    const item = row(page, name, code);
+    assert.equal(rows[item.parent].name_en, parent);
+    assert.equal(rows[item.index - 1].name_en, before);
+    assert.equal(rows[item.index + 1].name_en, after);
+  }
+});
