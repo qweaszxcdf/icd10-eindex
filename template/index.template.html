@@ -525,7 +525,11 @@ function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.paren
 // Verified index cross-references whose printed wording does not spell out the
 // full target heading. Match stable source names/ancestry, not row positions.
 const VERIFIED_REFERENCE_TARGETS = new Map;
-for (const { phrases, label, chinese, parent, grandparentChinese, code } of [
+const MISADVENTURE_ROOT = "Misadventure(s) to patient(s) during surgical or medical care – see also Accident";
+for (const { phrases, label, chinese, parent, grandparentChinese, grandparent, code, page, level } of [
+  { phrases: ["意外[医疗]事故，切割，按操作类型", "Misadventure, cut, by type of procedure"], label: "cut, cutting, puncture, perforation or hemorrhage (accidental) (inadvertent) (unintentional) (during)", chinese: "切割、穿刺、穿孔或出血(意外的)(不慎)(无意)(在...期间)", parent: MISADVENTURE_ROOT, code: "Y60.9", page: 1534, level: 1 },
+  { phrases: ["意外[医疗]事故，失败，无菌预防措施，按操作类型", "Misadventure, failure, sterile precautions, by type of procedure"], label: "sterile precautions (during procedure)", chinese: "无菌预防措施(在操作中)", parent: "failure", grandparent: MISADVENTURE_ROOT, code: "Y62.9", page: 1535, level: 2 },
+  { phrases: ["意外[医疗]事故，异物,按操作的特指类型", "Misadventure, foreign object, by specified type of procedure"], label: "foreign object left in body (during procedure)", chinese: "异物遗留在身体中(在操作中)", parent: MISADVENTURE_ROOT, code: "Y61.9", page: 1537, level: 1 },
   { phrases: ["Explosion", "爆炸"], label: "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", code: "W40" },
   { phrases: ["Strangulation", "勒杀"], label: "Strangulation (accidental)", code: "W76" },
   { phrases: ["Collision, pedestrian", "碰撞，行人"], label: "pedestrian (conveyance)", parent: "Bumping against, into (accidentally)(see also Contact, with)", code: "W51" },
@@ -536,6 +540,8 @@ for (const { phrases, label, chinese, parent, grandparentChinese, code } of [
 ]) {
   const matches = DATA.filter(row => !isDeleted(row) && row.name_en === label && row.code === code &&
     (!chinese || row.name_zh === chinese) &&
+    (page === undefined || row.page === page) && (level === undefined || row.level === level) &&
+    (!grandparent || DATA[DATA[row.parent]?.parent]?.name_en === grandparent) &&
     (parent ? DATA[row.parent]?.name_en === parent : row.parent === null) &&
     (!grandparentChinese || DATA[DATA[row.parent]?.parent]?.name_zh === grandparentChinese));
   // An absent or ambiguous verified row must not fall back to a guessed link.
@@ -588,6 +594,95 @@ function bestReferenceMatch(positions, parts, startIndex) {
 function locateReferenceTarget(target, sourcePosition = -1) {
   const phrase = normalizeReferencePhrase(target);
   if (!phrase) return -1;
+  const source = DATA[sourcePosition];
+  const warMissileSource = source?.level === 2 && (
+    (source.page === 1558 && source.code === "Y36.2" &&
+      source.name_en === "missile (explosive) NEC (see also War operations, missile)") ||
+    (source.page === 1491 && source.code === "" &&
+      source.name_en === "in war operations – see War operations, missile"));
+  if (warMissileSource &&
+      ["War operations, missile", "作战行动，发射物"].some(label => normalizeReferencePhrase(label) === phrase)) {
+    const matches = DATA.filter(row => !isDeleted(row) && row.page === 1559 && row.level === 1 &&
+      row.code === "Y36.2" && row.name_zh === "导弹(爆炸)(碎片)" &&
+      row.name_en === "missile (guided) (explosion)(fragments)" &&
+      DATA[row.parent]?.name_en === "War operations (during hostilities)(injury) (by) (in)" &&
+      DATA[row.parent]?.parent === null);
+    return matches.length === 1 ? matches[0]._position : -1;
+  }
+  const scopedReference = [
+    {
+      from: [1501, 3, "X12", "liquid NEC (see also Burn)"],
+      phrases: ["燃烧", "Burn"],
+      to: [1514, 0, "X09", "Burn, burned, burning (accidental) (by) (from) (on)", "燃烧，着火(意外的)(被)(由于)(在...上)"]
+    },
+    {
+      from: [1516, 1, "X97", "homicide (attempt) (see also Assault, burning)"],
+      phrases: ["加害，燃烧", "Assault, burning"],
+      to: [1494, 1, "X97", "burning, burns (by fire) NEC", "燃烧[腐蚀](被火) NEC"],
+      parent: "Assault (homicidal) (by) (in)"
+    },
+    {
+      from: [1512, 0, "X57", "Destitution (see also Privation)"],
+      phrases: ["缺乏", "Privation"],
+      to: [1513, 0, "X57", "Lack of, Deprivation, Privation", "缺乏"]
+    },
+    {
+      from: [1539, 2, "X13", "steam (see also Burning, steam)"],
+      phrases: ["燃烧，蒸汽", "Burning, steam"],
+      to: [1516, 1, "X13", "steam, vapor (hot)", "蒸气(热的)"],
+      parent: "Burn, burned, burning (accidental) (by) (from) (on)"
+    },
+    {
+      from: [1514, 1, "X03", "trash fire (controlled) (see also Burn, bonfire)"],
+      phrases: ["燃烧，篝火", "Burn, bonfire"],
+      to: [1514, 1, "X03", "bonfire, campfire (controlled)", "篝火、帐篷失火(受控制的)"],
+      parent: "Burn, burned, burning (accidental) (by) (from) (on)"
+    },
+    {
+      from: [1524, 2, "W13", [
+        "building (see also Jumped, from, high place)",
+        "structure (see also Jumped, from, high place)"
+      ]],
+      phrases: ["跳跃，从，高处", "Jumped, from, high place"],
+      to: [1524, 2, "W17", "high place NEC", "高处NEC"],
+      parent: "from",
+      root: "Jumped, jumping"
+    },
+    {
+      from: [1469, 3, "X06", "with ignition (of) clothing (see also Ignition, clothes)"],
+      phrases: ["着火，衣服", "Ignition, clothes"],
+      to: [1552, 1, "X06", "clothes, clothing, apparel NEC (from controlled fire)", "衣服NEC(由于受控制的火)"],
+      parent: "Ignition, Catching fire (accidental) (see also Exposure, fire)"
+    },
+    {
+      from: [1533, 1, "W44", "mouth (see also Foreign body, alimentary canal, mouth)"],
+      phrases: ["异物，消化道，口腔", "Foreign body, alimentary canal, mouth"],
+      to: [1534, 2, "W44", "mouth", "口"],
+      parent: "alimentary canal (causing injury) (with obstruction)",
+      root: "Foreign body, object or material (entrance into (accidental))"
+    },
+    {
+      from: [1522, 4, "Y34", "undetermined whether accidental or intentional (see also Injury, stated as, undetermined)"],
+      phrases: ["损伤，描述为，不确定的", "Injury, stated as, undetermined"],
+      to: [1522, 2, "Y34", "undetermined whether accidentally or purposely inflicted (by)", "不能确定是意外还是故意造成的(被)"],
+      parent: "stated as",
+      root: "Injury, injured (accidental(ly)) NEC"
+    },
+  ].find(({ from: [page, level, code, english], phrases }) =>
+    source?.page === page && source.level === level && source.code === code && [english].flat().includes(source.name_en) &&
+    phrases.some(label => normalizeReferencePhrase(label) === phrase));
+  if (scopedReference) {
+    const { to: [page, level, code, english, chinese], parent: parentName, root: rootName } = scopedReference;
+    const matches = DATA.filter(row => {
+      const parent = DATA[row.parent];
+      const root = DATA[parent?.parent];
+      return !isDeleted(row) && row.page === page && row.level === level &&
+        row.code === code && row.name_en === english && row.name_zh === chinese &&
+        (parentName ? parent?.name_en === parentName &&
+          (rootName ? root?.name_en === rootName && root.parent === null : parent.parent === null) : row.parent === null);
+    });
+    return matches.length === 1 ? matches[0]._position : -1;
+  }
   if (VERIFIED_REFERENCE_TARGETS.has(phrase)) {
     const position = VERIFIED_REFERENCE_TARGETS.get(phrase);
     return position === sourcePosition ? -1 : position;

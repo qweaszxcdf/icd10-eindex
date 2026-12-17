@@ -208,3 +208,86 @@ test("printed Chinese translation errors are corrected only in display and searc
     assert.match(curbSearch, /carpet, curb, kerb, rug/u);
   }
 }));
+
+test("p1478 Radiation owns X-rays and its other printed one-dash entries", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const radiationPos = rows.findIndex(r => r.page === 1486 && r.name_en === "Radiation (exposure to)");
+    const radiation = rows[radiationPos];
+    assert.equal(radiation.code, "W91");
+    assert.equal(radiation.parent, null);
+    const direct = radiation.children.map(i => rows[i]);
+    assert.equal(direct.length, 25);
+    const xrays = direct.find(r => r.name_en === "X-rays (hard) (soft)");
+    assert.equal(xrays.name_zh, "X线(硬性)(软性)");
+    assert.equal(xrays.level, 1);
+    assert.equal(xrays.code, "W88");
+    assert.deepEqual(xrays.children, []);
+    for (const name of ["gamma rays", "radioactive isotopes (any)"]) {
+      assert.equal(direct.find(r => r.name_en === name)?.parent, radiationPos);
+    }
+    const isotopes = direct.find(r => r.name_en === "radioactive isotopes (any)");
+    assert.deepEqual(isotopes.children.map(i => rows[i].code), ["Y63.2", "W88"]);
+    const overlaid = rows.find(r => r.page === 1486 && r.name_en === "Overlaid");
+    assert.equal(overlaid.parent, null);
+    assert.equal(overlaid.code, "W75");
+  }
+}));
+
+test("printed turnings and War operations reference in both builds", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const turnings = rows.find(r => r.page === 1496 && r.name_en === "turnings");
+    assert.equal(turnings.name_zh, "镟屑");
+    assert.equal(turnings.code, "W45");
+    const source = rows.findIndex(r => r.page === 1558 && r.name_en === "missile (explosive) NEC (see also War operations, missile)");
+    const target = rows.findIndex(r => r.page === 1559 && r.name_en === "missile (guided) (explosion)(fragments)" && r.code === "Y36.2");
+    assert.ok(source >= 0 && target >= 0 && source !== target);
+    assert.match(rows[source].name_zh, /另见作战行动，发射物/u);
+    assert.match(rows[rows[target].parent].name_en, /^War operations /u);
+    const app = open(rows[source].name_zh, bundle);
+    app.click(source, "data-pos");
+    const title = app.html().split("</article>", 1)[0].split('<div><a class="code"', 1)[0];
+    assert.equal((title.match(new RegExp('data-focus-position="' + target + '"', "gu")) || []).length, 2, title);
+    app.click(target, "data-focus-position");
+    assert.match(app.count(), /精准定位/u);
+    assert.equal(app.url().searchParams.get("focus"), String(target));
+  }
+}));
+
+test("verified references select coded descendants, not ancestors", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    for (const [fromPage, from, toPage, to, code, level = 2] of [
+      [1501, /^liquid NEC \(see also Burn\)$/u, 1514, "Burn, burned, burning (accidental) (by) (from) (on)", "X09", 0],
+      [1491, /^in war operations – see War operations, missile$/u, 1559, "missile (guided) (explosion)(fragments)", "Y36.2", 1],
+      [1475, /^sterile precautions .*see also Misadventure, failure, sterile precautions, by type of procedure/u, 1535, "sterile precautions (during procedure)", "Y62.9", 2],
+      [1477, /^Perforation .*see also Misadventure, cut, by type of procedure/u, 1534, "cut, cutting, puncture, perforation or hemorrhage (accidental) (inadvertent) (unintentional) (during)", "Y60.9", 1],
+      [1534, /^hemorrhage .*see also Misadventure, cut, by type of procedure/u, 1534, "cut, cutting, puncture, perforation or hemorrhage (accidental) (inadvertent) (unintentional) (during)", "Y60.9", 1],
+      [1533, /^operation wound .*see also Misadventure, foreign object, by specified type of procedure/u, 1537, "foreign object left in body (during procedure)", "Y61.9", 1],
+      [1516, /^homicide \(attempt\) \(see also Assault, burning/u, 1494, "burning, burns (by fire) NEC", "X97", 1],
+      [1512, /^Destitution \(see also Privation/u, 1513, "Lack of, Deprivation, Privation", "X57", 0],
+      [1539, /^steam \(see also Burning, steam/u, 1516, "steam, vapor (hot)", "X13", 1],
+      [1514, /^trash fire \(controlled\) \(see also Burn/u, 1514, "bonfire, campfire (controlled)", "X03", 1],
+      [1524, /^building \(see also Jumped, from, high place/u, 1524, "high place NEC", "W17"],
+      [1524, /^structure \(see also Jumped, from, high place/u, 1524, "high place NEC", "W17"],
+      [1469, /^with ignition \(of\) clothing/u, 1552, "clothes, clothing, apparel NEC (from controlled fire)", "X06", 1],
+      [1533, /^mouth \(see also Foreign body/u, 1534, "mouth", "W44"],
+      [1522, /^undetermined whether accidental or intentional \(see also Injury/u, 1522, "undetermined whether accidentally or purposely inflicted (by)", "Y34"],
+    ]) {
+      const source = rows.findIndex(r => r.page === fromPage && from.test(r.name_en));
+      const target = rows.findIndex(r => r.page === toPage && r.name_en === to && r.code === code && r.level === level);
+      assert.ok(source >= 0 && target >= 0 && source !== target);
+      if (fromPage === 1524) assert.equal(rows[source].code, "W13");
+      if (fromPage === 1501) assert.equal(rows[source].code, "X12");
+      if (fromPage === 1491) assert.equal(rows[source].code, "");
+      const app = open(rows[source].name_zh, bundle);
+      app.click(source, "data-pos");
+      const title = app.html().split("</article>", 1)[0].split('<div><a class="code"', 1)[0];
+      assert.equal((title.match(new RegExp('data-focus-position="' + target + '"', "gu")) || []).length, 2, title);
+      app.click(target, "data-focus-position");
+      assert.match(app.count(), /精准定位/u);
+      assert.equal(app.url().searchParams.get("focus"), String(target));
+    }
+  }
+}));

@@ -552,7 +552,7 @@
 1485,1,毒物-见药物和化学制剂表,poison – see Table of drugs and chemicals,,0.9856921434402466
 1485,1,用药过量(药物)-见药物和化学制剂表,overdose (drug) – see Table of drugs and chemicals,,0.9694550037384033
 1486,0,辐射(暴露于),Radiation (exposure to),W91,0.9712094068527222
-1486,0,－X线(硬性)(软性),X-rays (hard) (soft),W88,0.9370332956314087
+1486,1,X线(硬性)(软性),X-rays (hard) (soft),W88,0.9370332956314087
 1486,1,γ射线,gamma rays,W88,0.9534798860549927
 1486,1,病人不慎暴露于(接受检验或治疗),inadvertent exposure of patient (receiving test or therapy),Y63.3,0.9940390586853027
 1486,1,电磁、电离,"electromagnetic, ionizing",W88,0.9912663698196411
@@ -907,7 +907,7 @@
 1496,3,农业操作,agricultural operations,W30,0.9634835124015808
 1496,2,铲子,spade,W27,0.955807089805603
 1496,2,车床(金属制造用)(木工用),lathe (metalworking) (woodworking),W31,0.9529284834861755
-1496,3,璇屑,turnings,W45,0.9389562606811523
+1496,3,镟屑,turnings,W45,0.9389562606811523
 1496,2,车辆,vehicle,,0.9183098077774048
 1496,3,工业用的(运输)-见意外事故，运输，工业车辆,"industrial use (transport) – see Accident, transport, industrial vehicle",,0.9562152028083801
 1496,4,固定使用或维修中的,in stationary use or maintenance,W31,0.9623697400093079
@@ -2777,7 +2777,7 @@
 1558,2,由于核爆炸,from nuclear explosion,Y36.5,0.9662976264953613
 1558,2,水下,underwater,Y36.0,0.9096864461898804
 1558,1,爆炸(炮弹)(枪闩)(炮闩),explosion (artillery shell) (breech-block) (cannon block),Y36.2,0.9755749702453613
-1558,2,发射物(爆炸性)NEC(另见作战行动发射物),"missile (explosive) NEC (see also War operations, missile)",Y36.2,0.969353973865509
+1558,2,发射物(爆炸性)NEC(另见作战行动，发射物),"missile (explosive) NEC (see also War operations, missile)",Y36.2,0.969353973865509
 1558,2,地雷,land-mine,Y36.2,0.9208171367645264
 1558,2,地雷(陆地的),mine (land),Y36.2,0.9569470286369324
 1558,3,水中(水雷),marine,Y36.0,0.9726014137268066
