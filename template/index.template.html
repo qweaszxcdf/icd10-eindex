@@ -487,7 +487,11 @@ function codeTokens(value) {
   return norm(value).match(/(?<![a-z\d.])[vwxy]\d{2}(?:\.(?:[a-z\d]+|-))?(?![a-z\d.])/gu) || [];
 }
 function parseSearch(raw) {
-  const words = [], codes = [], normalized = norm(raw);
+  // Copied category ranges may have a typographical dash or a space after the dot.
+  // Limit the substitution to complete category tokens, not name punctuation.
+  const words = [], codes = [], normalized = norm(raw).replace(
+    /(?<![a-z\d.])([vwxy]\d{2}\.)\s*[-−‐‑‒–—](?![a-z\d.])/gu, "$1-"
+  );
   for (const term of normalized.split(" ").filter(Boolean)) {
     const pieces = term.split(/[+\/]+/u).filter(Boolean);
     if (pieces.length && pieces.every(piece => /^[vwxy]\d{1,2}(?:\.[\da-z]*|\.-)?$/u.test(piece))) codes.push(...pieces);

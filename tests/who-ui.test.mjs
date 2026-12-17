@@ -412,3 +412,16 @@ test("operating machinery results use corrected Chinese labels at their original
     assert.ok(result.includes("页" + page), query);
   }
 });
+
+test("copied ICD category dashes and dot spacing preserve category search", async () => {
+  const html = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+  const app = createHarness(getScript(html));
+  const compound = app.search("砂光机 W29.-");
+  assert.match(compound, /data-feedback-position="1095"/);
+  for (const query of ["砂光机 W29.−", "砂光机 W29.–", "砂光机 W29.—", "砂光机 W29. -", "砂光机 Ｗ２９． −"]) {
+    assert.equal(app.search(query), compound, query);
+  }
+  assert.match(app.search("砂光机 W29.0"), /未找到匹配词条/);
+  assert.match(app.search("砂光机 W290.−"), /未找到匹配词条/);
+  assert.match(app.search("砂光机 W29.−2"), /未找到匹配词条/);
+});
