@@ -388,3 +388,27 @@ test("a feedback draft keeps its opening URL across history navigation", async (
   assert.equal(app.payload().position, Number(position));
   assert.equal(app.payload().message, "draft text");
 });
+
+test("jellyfish can be found by the same Chinese name under Contact and Sting", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  const results = app.search("海蜇 X26");
+  assert.equal((results.match(/<article class="card">/gu) || []).length, 2);
+  for (const page of [1490, 1512]) assert.ok(results.includes("页" + page));
+  assert.match(results, />jellyfish</u);
+  assert.match(results, />jelly fish</u);
+});
+
+test("operating machinery results use corrected Chinese labels at their original pages", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  for (const [query, english, page] of [
+    ["金属加工用动力压力机 W31", "power press, metal", 1491],
+    ["原动机 W31", "prime mover", 1491],
+    ["燃气轮机 W31", "gas turbine", 1492],
+    ["砂光机 W29", "sander", 1492],
+    ["肉类", "meat", 1494],
+  ]) {
+    const result = app.search(query);
+    assert.ok(result.includes(">" + english + "<"), query);
+    assert.ok(result.includes("页" + page), query);
+  }
+});
