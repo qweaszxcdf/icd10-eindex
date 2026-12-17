@@ -385,3 +385,13 @@ test("standalone E and O pages are searchable and their bilingual references con
     }
   }
 });
+
+test("transport references in both languages open the same land transport matrix as the header", async () => {
+  const html = open("陆地运输意外事故表").html().split("</article>", 1)[0];
+  assert.match(html, /code=V99"/u);
+  const href = entry.match(/href="([^"]+)"[^>]*>显示：陆地运输意外事故表/u)[1];
+  assert.ok((await readFile(new URL("../dist/" + href, import.meta.url))).length);
+  const labels = [...html.matchAll(/<a class="crumb see-link" href="([^"]+)"[^>]*>(.*?)<\/a>/gu)]
+    .filter(match => match[1] === href).map(match => match[2].replace(/<\/?mark>/gu, ""));
+  assert.deepEqual(labels, ["陆地运输意外事故表", "Table of land transport accidents"]);
+});

@@ -813,7 +813,8 @@ function extractReferenceRanges(value, language, sourcePosition = -1) {
   }
   return ranges
 }
-function drugTableUrl(target) {
+function referenceTableUrl(target) {
+  if (target === "陆地运输意外事故表" || target === "Table of land transport accidents") return "target_page_1541.jpg";
   const table = "https://drug-index.pages.dev/";
   if (target === "药物和化学制剂表" || target === "Table of drugs and chemicals") return table;
   if (target === "药物和化学制剂表，铅" || target === "Table of drugs and chemicals, Lead") {
@@ -837,7 +838,7 @@ function renderReferenceLinks(value, terms, language, linkTag = "button", source
         : '<button class="crumb see-link" type="button" data-focus-position="' + range.position + '">' + label + '</button>'
     } else {
       // Child labels are already inside a button. Open the linked table from the full card.
-      const href = linkTag === "button" && drugTableUrl(range.target);
+      const href = linkTag === "button" && referenceTableUrl(range.target);
       output += href ? `<a class="crumb see-link" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
     }
     cursor = range.end
