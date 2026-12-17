@@ -350,3 +350,14 @@ test("external cause cards link explicit bilingual drug table references without
   custom.go(-1);
   assert.deepEqual(links(custom.html()), []);
 });
+
+test("full current and former labels survive the display cap before substring matches", () => {
+  const rows = Array.from({ length: 201 }, (_, i) => row(i, "物体坠落", "falling", "W20"));
+  rows.push(row(201, "旧项", "drop", "W19", [], null, {
+    action: "revise", date: "2019-01", previous: { name_en: "Fall" },
+  }), row(202, "坠落", "Fall", "W19"));
+  const script = getScript(template).replace("__EINDEX_DATA__", JSON.stringify(rows));
+  const order = q => [...createHarness(script, q).html().matchAll(/data-feedback-position="(\d+)"/g)].map(m => Number(m[1]));
+  assert.deepEqual(order("fall").slice(0, 4), [202, 201, 0, 1]);
+  assert.deepEqual(order("坠落").slice(0, 3), [202, 0, 1]);
+});

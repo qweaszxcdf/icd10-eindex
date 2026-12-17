@@ -507,7 +507,12 @@ function searchScore(row, { words, codes, normalized }) {
   const current = words.every(term => row._search.includes(term));
   const previousMatch = row._previousSearch !== null && words.every(term => row._previousSearch.includes(term));
   if (!current && !previousMatch) return 0;
-  if (!codes.length) return 1;
+  if (!codes.length) {
+    // Rank full labels before the display cap; short labels like "in" also occur in hundreds of words.
+    if (norm(displayChinese(row)) === normalized || norm(row.name_en) === normalized) return 3;
+    const old = row.who?.action === "revise" ? row.who.previous : undefined;
+    return old && (norm(old.name_zh) === normalized || norm(old.name_en) === normalized) ? 2 : 1;
+  }
   const all = (values, exact, allowPrintedCategory = false) => codes.every(code => values.some(value => exact
     ? value === code
     : value.startsWith(code) || (allowPrintedCategory && code === value + ".-" &&
@@ -999,7 +1004,7 @@ function render() {
     const score = searchScore(row, query);
     if (score) matches.push({ position, score });
   });
-  if (query.codes.length) matches.sort((a, b) => b.score - a.score || a.position - b.position);
+  if (query.codes.length || matches.length > MAX) matches.sort((a, b) => b.score - a.score || a.position - b.position);
   const total = matches.length;
   meta.textContent = total ? `命中 ${total} 条${total > MAX ? `，显示前 ${MAX} 条` : ""}` : "未找到匹配词条";
   results.innerHTML = total ? matches.slice(0, MAX).map(({ position }) => card(position, query.terms)).join("") :
