@@ -420,6 +420,7 @@
             }
         }
         .who-previous { color: var(--muted); overflow-wrap: anywhere; }
+        .edition-note { display: inline-block; margin-inline: 6px; color: var(--muted); font-size: .8rem; }
         .who-historical-code { color: inherit; text-decoration: underline; }
         .who-arrow { margin-inline: .35em; }
         .who-date { margin-inline-start: .4rem; color: var(--muted); font-size: .78rem; white-space: nowrap; }
@@ -470,7 +471,7 @@
                     class="primary-btn">提交反馈</button></div>
         </form>
     </dialog>
-    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), foldNameTypography = s => s.replace(/’/gu, "'").replace(/(?<=[a-z])[‐‑](?=[a-z])/giu, "-"), norm = v => foldNameTypography(String(v ?? "").normalize("NFKC")).toLowerCase().replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
+    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), foldNameTypography = s => s.replace(/’/gu, "'").replace(/(?<=[a-z])[‐‑](?=[a-z]|\s+or\s+)/giu, "-").replace(/(?<=\banimal)[‐‑](?=\s+drawn\b)/giu, "-").replace(/(?<=\bright-of)[‐‑](?=\s+way\b)/giu, "-"), norm = v => foldNameTypography(String(v ?? "").normalize("NFKC")).toLowerCase().replace(/\bright-of-\s+way\b/gu, "right-of-way").replace(/\banimal-\s+drawn\b/gu, "animal-drawn").replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
 const displayChinese = row => row.display_zh || row.name_zh;
 const isDeleted = row => row?.who?.action === "delete";
 DATA.forEach((r, i) => {
@@ -533,7 +534,11 @@ function searchScore(row, { words, codes, normalized }) {
 }
 function hi(v, terms) {
   const source = String(v ?? "");
-  const pattern = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length).map(rx).join("|");
+  const pattern = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length)
+    // Two p1529/p1532 bilingual-print word breaks differ from WHO spelling.
+    // Highlight the original glyphs and space without altering their offsets.
+    .map(term => rx(term).replace(/\bright-of-way\b/gu, "right-of-\\s*way")
+      .replace(/\banimal-drawn\b/gu, "animal-\\s*drawn")).join("|");
   if (!pattern) return esc(source);
   let output = "", cursor = 0;
   for (const match of foldNameTypography(source).matchAll(new RegExp(pattern, "giu"))) {
@@ -559,6 +564,9 @@ for (const { phrases, label, chinese, parent, grandparentChinese, grandparent, c
   { phrases: ["意外[医疗]事故，切割，按操作类型", "Misadventure, cut, by type of procedure"], label: "cut, cutting, puncture, perforation or hemorrhage (accidental) (inadvertent) (unintentional) (during)", chinese: "切割、穿刺、穿孔或出血(意外的)(不慎)(无意)(在...期间)", parent: MISADVENTURE_ROOT, code: "Y60.9", page: 1534, level: 1 },
   { phrases: ["意外[医疗]事故，失败，无菌预防措施，按操作类型", "Misadventure, failure, sterile precautions, by type of procedure"], label: "sterile precautions (during procedure)", chinese: "无菌预防措施(在操作中)", parent: "failure", grandparent: MISADVENTURE_ROOT, code: "Y62.9", page: 1535, level: 2 },
   { phrases: ["意外[医疗]事故，异物,按操作的特指类型", "Misadventure, foreign object, by specified type of procedure"], label: "foreign object left in body (during procedure)", chinese: "异物遗留在身体中(在操作中)", parent: MISADVENTURE_ROOT, code: "Y61.9", page: 1537, level: 1 },
+  { phrases: ["Cataclysm, by type", "自然灾害，按类型"], label: "Cataclysm, cataclysmic (any injury) NEC", chinese: "自然灾害(任何损伤) NEC", code: "X39", page: 1557, level: 0 },
+  { phrases: ["Fall, by type", "跌落，按类型", "坠落，按类型"], label: "Fall, falling (accidental)", chinese: "跌落，跌倒(意外)-另见坠落", code: "W19", page: 1478, level: 0 },
+  { phrases: ["Complication, by type of procedure", "Complication, by type of operation", "并发症，按操作类型", "并发症，按手术类型"], label: "Complication (delayed) (of or following) (laparoscopic) (laser) (medical or surgical procedure)", chinese: "并发症(迟延)(当时或随后)(腹腔镜检查)(激光)(医疗或手术操作)", code: "Y84.9", page: 1472, level: 0 },
   { phrases: ["Legal intervention", "依法处置"], label: "intervention (by)(injury from)", parent: "Legal", code: "Y35.7", page: 1532, level: 1 },
   { phrases: ["Injury", "损伤"], label: "Injury, injured (accidental(ly)) NEC", code: "X59.9", page: 1521, level: 0 },
   { phrases: ["Burn", "燃烧"], label: "Burn, burned, burning (accidental) (by) (from) (on)", code: "X09", page: 1514, level: 0 },
@@ -566,11 +574,12 @@ for (const { phrases, label, chinese, parent, grandparentChinese, grandparent, c
   { phrases: ["War operations, explosion", "作战行动，爆炸"], label: "explosion (artillery shell) (breech-block) (cannon block)", parent: "War operations (during hostilities)(injury) (by) (in)", code: "Y36.2", page: 1558, level: 1 },
   { phrases: ["Foreign body, aspiration", "Foreign body, object or material, aspiration", "异物，误吸", "异物，进入"], label: "aspiration (without asphyxia, obstruction of respiratory passage, suffocation)", parent: "Foreign body, object or material (entrance into (accidental))", code: "W44", page: 1532, level: 1 },
   { phrases: ["Accident, transport, animal rider or animal-drawn vehicle occupant", "意外事故，运输，骑动物人员或畜挽车乘员"], label: "animal-rider or animal-drawn vehicle occupant (in)", parent: "transport (involving injury to) (see also Table of land transport accidents)", grandparent: "Accident (to)", code: "V80.9", page: 1548, level: 2 },
-  { phrases: ["Explosion", "爆炸"], label: "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", code: "W40" },
+  { phrases: ["Explosion", "爆炸", "Explosion, by type", "爆炸，按类型", "Explosion, by type of vessel", "爆炸，按容器类型", "Explosion, by type of device", "爆炸，按装置类型"], label: "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", chinese: "爆炸(意外)(在...中)(...的)(在...上)(伴有继发的火)", code: "W40", page: 1471, level: 0 },
   { phrases: ["Strangulation", "勒杀"], label: "Strangulation (accidental)", code: "W76" },
   { phrases: ["Collision, pedestrian", "碰撞，行人"], label: "pedestrian (conveyance)", parent: "Bumping against, into (accidentally)(see also Contact, with)", code: "W51" },
   { phrases: ["Exposure, electric current", "暴露，电流"], label: "electric (current)", parent: "Exposure (to)", code: "W87" },
   { phrases: ["Struck by", "击中，被"], label: "Struck (accidentally) by", chinese: "击中(意外地)，被", code: "" },
+  { phrases: ["Struck by, by type of animal", "击中被，按动物类型"], label: "Struck (accidentally) by", chinese: "抓咬(意外地)，被", code: "", page: 1555, level: 0 },
   { phrases: ["Struck by, object, falling", "击中被，物体，坠落"], label: "falling", chinese: "坠落", parent: "object NEC", grandparentChinese: "击中(意外地)，被", code: "W20" },
   { phrases: ["Earth falling", "泥土坠落"], label: "Earth falling (on) (with asphyxia or suffocation (by pressure)) (see also Suffocation, due to, cave-in)", code: "W77" },
 ]) {
@@ -876,10 +885,14 @@ function whoName(row, key, terms, linkTag = "button") {
   return whoPrevious(row, key, terms) + (isDeleted(row) ? hi(value, terms) :
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
+function codeEditionNote(row) {
+  return row.editionSupplement === "reservoir-fifth-edition"
+    ? '<span class="edition-note">中文版原栏空白；编码见 WHO 英文第 5 版（2016）。</span>' : "";
+}
 function whoCode(row, terms, className = "code", empty = "—") {
   if (isDeleted(row)) return row.code ? '<span class="' + className + '">' + historicalCodeLinks(row.code, terms, "已删除条目的编码") + '</span>' : "";
   return whoPrevious(row, "code", terms) + (row.code ? codeLink(row.code, terms, className) :
-    '<span class="' + className + '">' + empty + '</span>');
+    '<span class="' + className + '">' + empty + '</span>') + codeEditionNote(row);
 }
 function whoDate(row) {
   const date = row.who?.date;
@@ -899,7 +912,7 @@ function children(r) {
         return '<div class="child' + (deleted ? ' who-deleted' : '') + '">' +
           (deleted ? '<div class="child-main">' + title + '</div>' :
             '<button class="child-main" data-pos="' + p + '">' + title + '</button>') +
-          (c.who
+          (c.who || c.editionSupplement
             ? '<span class="who-code-group">' + whoCode(c, [], "child-code", hasReference ? "" : "—") + whoDate(c) + '</span>'
             : whoCode(c, [], "child-code", hasReference ? "" : "—")) + '</div>';
       }).join("") + '</div></div>'

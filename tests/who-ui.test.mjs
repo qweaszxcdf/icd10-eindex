@@ -99,10 +99,10 @@ test("root index renders revised values inline and links old codes as historical
 
 test("a search must match names and codes from one version of an external cause", async () => {
   const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
-  for (const query of ["异物 误吸 W44", "异物 误吸 W4", "腐蚀性 X88.9", "非运输中 V93.-"]) {
+  for (const query of ["异物 误吸 W44", "异物 误吸 W4", "腐蚀性 X88.9", "非运输中 V93.0"]) {
     assert.match(app.search(query), /未找到匹配词条/u, query);
   }
-  for (const query of ["异物 误吸 W80", "异物 进入 W44", "非运输中 V93", "腐蚀性 X88"]) {
+  for (const query of ["异物 误吸 W80", "异物 进入 W44", "腐蚀性 X88"]) {
     assert.match(app.search(query), /class="who-historical-code"/u, query);
   }
 });
@@ -127,10 +127,10 @@ test("printed transport .- queries match the same bare categories without broade
     assert.equal(positions(code + ".-").length, expected, code);
     for (const pos of positions(code + ".-")) assert.ok(positions(code).includes(pos), code);
   }
-  assert.equal(positions("V93.-").length, 2);
+  assert.equal(positions("V93.-").length, 4);
   assert.deepEqual(positions("动物 Ｖ４０．－"), positions("动物 V40"));
   assert.equal(positions("pedestrian V40.-").length, 1);
-  for (const query of ["V40.0", "V49.-", "V40.- V48.-", "非运输中 V93.-", "V98.-", "V99.-", "Y69.-"]) {
+  for (const query of ["V40.0", "V49.-", "V40.- V48.-", "非运输中 V93.0", "V98.-", "V99.-", "Y69.-"]) {
     assert.deepEqual(positions(query), [], query);
   }
   const fixture = createHarness(getScript(template.replace("__EINDEX_DATA__", JSON.stringify([row(0, "类目", "category", "V40"), row(1, "亚目", "subcategory", "V40.0")]))));

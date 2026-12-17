@@ -112,6 +112,23 @@ function applyChineseDisplayCorrections(records) {
     }
   }
 }
+// Printed Chinese p. 1522 leaves reservoir uncoded. WHO English fifth
+// edition (2016), p. 685, prints W73 under the same drowning/in branch.
+// This edition supplement is not a dated WHO amendment.
+function supplementFifthEdition(records) {
+  for (const row of records) {
+    const parent = records[row.parent];
+    const root = records[parent?.parent];
+    if (!row.who && row.page === 1530 && row.level === 2 && row.name_zh === "水库" &&
+        row.name_en === "reservoir" && row.code === "" &&
+        parent?.page === 1530 && parent.name_en === "in" &&
+        root?.page === 1529 && root.name_en === "Drowning (accidental)") {
+      row.code = "W73";
+      row.editionSupplement = "reservoir-fifth-edition";
+    }
+  }
+}
+
 function inline(value) { return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"); }
 const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.readFile(templatePath, "utf8")]);
 if (!template.includes(PLACEHOLDER)) throw new Error(`模板缺少 ${PLACEHOLDER}`);
@@ -119,6 +136,7 @@ const parsed = parseCsv(csvText);
 const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
 const data = hierarchy(normalize(rows));
 applyChineseDisplayCorrections(data);
+if (!original) supplementFifthEdition(data);
 const output = template.replace(PLACEHOLDER, inline(data));
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
 const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));

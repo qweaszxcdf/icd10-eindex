@@ -395,3 +395,159 @@ test("transport references in both languages open the same land transport matrix
     .filter(match => match[1] === href).map(match => match[2].replace(/<\/?mark>/gu, ""));
   assert.deepEqual(labels, ["陆地运输意外事故表", "Table of land transport accidents"]);
 });
+
+test("printed by-type cross-references open their bilingual index branches", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    for (const [sourcePhrase, targetName, code, page, count] of [
+      [/see Cataclysm, by type/u, "Cataclysm, cataclysmic (any injury) NEC", "X39", 1557, 5],
+      [/see (?:also )?Fall, by type/u, "Fall, falling (accidental)", "W19", 1478, 3],
+      [/see also Complication, by type of (?:procedure|operation)/u, "Complication (delayed) (of or following) (laparoscopic) (laser) (medical or surgical procedure)", "Y84.9", 1472, 6],
+      [/see also Explosion, by type/u, "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", "W40", 1471, 3],
+      [/see also Struck by, by type of animal/u, "Struck (accidentally) by", "", 1555, 1],
+    ]) {
+      const target = rows.findIndex(r => r.page === page && r.name_en === targetName && r.code === code);
+      assert.ok(target >= 0 && rows[target].children.length > 0, targetName);
+      const sources = rows.flatMap((r, i) => sourcePhrase.test(r.name_en) ? [i] : []);
+      assert.equal(sources.length, count, targetName);
+      for (const source of sources) {
+        const app = open(rows[source].name_zh, bundle);
+        app.click(source, "data-pos");
+        const card = app.html().split('<div class="children"', 1)[0];
+        const link = '<button class="crumb see-link" type="button" data-focus-position="' + target + '">';
+        assert.equal(card.split(link).length - 1, 2, rows[source].name_en);
+        app.click(target, "data-focus-position");
+        assert.match(app.count(), /精准定位/u);
+        assert.equal(app.url().searchParams.get("focus"), String(target));
+        if (code) assert.match(app.html(), new RegExp("在 ICD-10 类目表中打开 " + code.replace(".", "\\."), "u"));
+        else {
+          assert.match(app.html(), /抓咬|marine animal/u);
+          assert.match(app.html(), /狗/u);
+          assert.doesNotMatch(app.html(), /冰雹/u);
+        }
+      }
+    }
+  }
+}));
+
+test("all four V93.- print witnesses retain the category and the 2019 edit changes only the label", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const categoryRows = rows.flatMap((row, i) => row.code === "V93.-" ? [i] : []);
+    assert.deepEqual(categoryRows.map(i => rows[i].page), [1470, 1522, 1554, 1555]);
+    for (const query of ["V93", "V93.-", "V93.−", "V93. –"]) {
+      const result = open(query, bundle);
+      assert.deepEqual(
+        Array.from(result.html().matchAll(/data-feedback-position="(\d+)"/gu), m => +m[1]),
+        categoryRows,
+        query,
+      );
+      assert.equal((result.html().match(/title="在 ICD-10 类目表中打开 V93.-"/gu) || []).length, 4, query);
+    }
+    const oldName = open("非运输中 V93.-", bundle).html();
+    assert.deepEqual(
+      Array.from(oldName.matchAll(/data-feedback-position="(\d+)"/gu), m => +m[1]),
+      categoryRows.slice(2),
+    );
+    assert.match(open("非运输中 V93.0", bundle).count(), /未找到匹配词条/u);
+    assert.doesNotMatch(oldName, /who-historical-code/u);
+    assert.ok(categoryRows.slice(0, 2).every(i => !rows[i].who));
+    for (const i of categoryRows.slice(2)) {
+      if (bundle === original) {
+        assert.match(rows[i].name_en, /\(not in transit\)/u);
+        assert.equal(rows[i].who, undefined);
+      } else {
+        assert.doesNotMatch(rows[i].name_en, /\(not in transit\)/u);
+        assert.equal(rows[i].who.date, "2019-01");
+        assert.match(rows[i].who.previous.name_en, /\(not in transit\)/u);
+        assert.equal(rows[i].who.previous.code, undefined);
+      }
+    }
+  }
+}));
+
+test("transport terms retain printed spacing while WHO spelling and copied hyphens are searchable", () => withOriginalBuild(original => {
+  for (const bundle of [script, original]) {
+    const term = "operating on own right-of-way V81.-";
+    const printed = open("operating on own right-of- way V81.-", bundle);
+    assert.match(printed.count(), /命中 1 条/u);
+    const normalized = open(term, bundle);
+    const copied = open("operating on own right‑of‑way V81.-", bundle);
+    assert.equal(normalized.html(), printed.html());
+    assert.equal(copied.html(), printed.html());
+    assert.match(copied.html(), /<mark>right-of- way<\/mark>/u);
+    assert.match(copied.html(), /行驶在自己的车道上，不对外开放/u);
+    assert.doesNotMatch(copied.html(), /railway right of way/u);
+
+    const ordinary = open("two- or three-wheeled motor vehicle", bundle);
+    assert.match(ordinary.count(), /命中 \d+ 条/u);
+    const typography = open("two‑ or three‐wheeled motor vehicle", bundle);
+    assert.equal(typography.count(), ordinary.count());
+    assert.equal(typography.html(), ordinary.html());
+    assert.match(typography.html(), /<mark>two-<\/mark> <mark>or<\/mark> <mark>three-wheeled<\/mark>/u);
+  }
+}));
+
+test("animal-drawn headword highlights the printed break independently of its redirect", () => withOriginalBuild(original => {
+  for (const bundle of [script, original]) {
+    const printed = open("animal- drawn NEC V80.9", bundle);
+    const official = open("animal-drawn NEC V80.9", bundle);
+    const copied = open("animal‑drawn NEC V80.9", bundle);
+    const copiedPrint = open("animal‑ drawn NEC V80.9", bundle);
+    assert.match(printed.count(), /命中 \d+ 条/u);
+    for (const result of [official, copied, copiedPrint]) {
+      assert.equal(result.html(), printed.html());
+    }
+    const card = printed.html().split("</article>").find(entry => entry.includes("页1529") && /畜挽<mark>NEC<\/mark>\(另见/u.test(entry));
+    assert.match(card, /<mark>animal- drawn<\/mark> <mark>NEC<\/mark> \(see also/u);
+    assert.match(card, /<button [^>]*data-focus-position[^>]*>[^<]*.*<mark>animal-drawn<\/mark> vehicle occupant<\/button>/u);
+    assert.match(card, /在 ICD-10 类目表中打开 V80\.9/u);
+  }
+}));
+
+test("the reservoir retains its Chinese blank and explicitly attributed WHO fifth-edition code", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const merged = bundle === script;
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const sources = rows.filter(row => row.name_en === "reservoir");
+    assert.equal(sources.length, 1);
+    const [reservoir] = sources;
+    const parent = rows[reservoir.parent];
+    const root = rows[parent.parent];
+    assert.deepEqual([reservoir.page, reservoir.level, reservoir.name_zh, parent.name_en, root.name_en],
+      [1530, 2, "水库", "in", "Drowning (accidental)"]);
+    assert.equal(reservoir.code, merged ? "W73" : "");
+    assert.equal(reservoir.who, undefined);
+    const editionNote = /中文版原栏空白；编码见 WHO 英文第 5 版（2016）。/u;
+    for (const query of ["水库", "reservoir"]) {
+      const app = open(query, bundle);
+      assert.match(app.count(), /命中 1 条/u);
+      assert.equal(/code=W73"/u.test(app.html()), merged);
+      assert.equal(editionNote.test(app.html()), merged);
+      assert.doesNotMatch(app.html(), /<time /u);
+      app.click(reservoir.parent, "data-pos");
+      const childCard = app.html().split('data-pos="' + reservoir.index + '"')[1].split('</div>', 1)[0];
+      assert.equal(editionNote.test(childCard), merged);
+    }
+    assert.equal(/命中 1 条/u.test(open("reservoir W73", bundle).count()), merged);
+  }
+}));
+
+test("the printed p1479 respiratory Obstruction branches retain both uncoded 被 qualifiers", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const sources = rows.filter(row => row.page === 1487 && row.level === 2 && row.name_en === "by");
+    assert.equal(sources.length, 4);
+    for (const title of ["respiration", "air passages, larynx, respiratory passages"]) {
+      const row = sources.find(child => rows[child.parent].name_en === title);
+      assert.ok(row);
+      assert.equal(rows[rows[row.parent].parent].name_en, "Obstruction");
+      assert.equal(row.name_zh, "被");
+      assert.equal(row.code, "");
+      assert.ok(row.children.length >= 3);
+      const app = open(title, bundle);
+      app.click(row.parent, "data-pos");
+      assert.match(app.html(), /<span class="child-zh">被<\/span><span class="child-en">by<\/span>/u);
+    }
+  }
+}));
