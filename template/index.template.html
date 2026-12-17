@@ -1010,7 +1010,7 @@ function render() {
   results.innerHTML = total ? matches.slice(0, MAX).map(({ position }) => card(position, query.terms)).join("") :
     '<div class="empty">未找到匹配词条。</div>';
 }
-let feedbackPosition = null, feedbackCloseTimer = null, feedbackSession = 0;
+let feedbackPosition = null, feedbackUrl = "", feedbackCloseTimer = null, feedbackSession = 0;
 function clearFeedbackCloseTimer() {
   if (feedbackCloseTimer !== null) {
     clearTimeout(feedbackCloseTimer);
@@ -1025,6 +1025,7 @@ function openFeedback(pos) {
   clearFeedbackCloseTimer();
   feedbackSession++;
   feedbackPosition = pos;
+  feedbackUrl = location.href;
   const r = DATA[pos];
   document.getElementById("feedback-record").textContent = [`索引 ${r.index}`, displayChinese(r), r.name_en, r.code].filter(Boolean).join(" / ");
   document.getElementById("feedback-form").reset();
@@ -1090,7 +1091,7 @@ document.getElementById("feedback-cancel").addEventListener("click", closeFeedba
           code: row.code,
           confidence: row.confidence
         },
-        url: location.href
+        url: feedbackUrl
       })
     });
     const result = await response.json();

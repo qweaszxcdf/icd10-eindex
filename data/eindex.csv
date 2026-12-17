@@ -137,7 +137,7 @@
 1471,2,故意的，他杀(企图),"intentional, homicide (attempt)",X96,0.9902592301368713
 1471,1,丙烷,propane,W40,0.9450430274009705
 1471,1,仓库(军火),dump (munitions),W40,0.9724201560020447
-1471,1,产生舞台效果的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
+1471,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
 1471,1,车辆轮胎 NEC,vehicle tire NEC,W37,0.9522416591644287
 1471,1,发射物NEC,missile NEC,W40,0.9831179976463318
 1471,1,地雷,mine,W40,0.9643208980560303
@@ -2543,7 +2543,7 @@
 1552,0,"着火(意外的)(另见暴露,火)","Ignition, Catching fire (accidental) (see also Exposure, fire)",X09,0.9689934253692627
 1552,1,爆炸物(另见爆炸),explosive material (see also Explosion),W40,0.9885739684104919
 1552,1,床上用品(床垫)(枕头)(床单)(铺垫),bed linen (mattress) (pillows) (sheets) (spreads),X08,0.9622400403022766
-1552,1,麻醉性气体，操纵舞台效果的,anesthetic gas in operating theatre,W40,0.9799867868423462
+1552,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9799867868423462
 1552,1,煤油,kerosene,X04,0.9641013741493225
 1552,1,汽油,"gasoline, petrol",X04,0.9755821228027344
 1552,1,石蜡,paraffin,X04,0.9774994254112244

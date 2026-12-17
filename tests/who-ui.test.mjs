@@ -361,3 +361,30 @@ test("full current and former labels survive the display cap before substring ma
   assert.deepEqual(order("fall").slice(0, 4), [202, 201, 0, 1]);
   assert.deepEqual(order("坠落").slice(0, 3), [202, 0, 1]);
 });
+
+test("both W40 operating theatre entries are searchable as operating-room anesthetic gas", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  const results = app.search("手术室 W40");
+  assert.equal((results.match(/<article class="card">/gu) || []).length, 2);
+  for (const page of [1463, 1544]) assert.ok(results.includes("页" + page));
+  assert.equal((results.match(/anesthetic gas in operating theatre/gu) || []).length, 2);
+  assert.match(app.search("舞台效果 W40"), /未找到匹配词条/u);
+});
+
+test("a feedback draft keeps its opening URL across history navigation", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")), "X01");
+  const dialog = app.element("feedback-dialog"), form = app.element("feedback-form");
+  form.reset = () => {};
+  dialog.showModal = () => { dialog.open = true; };
+  const position = app.search("W40").match(/data-feedback-position="(\d+)"/u)[1];
+  const sourceURL = app.url().href;
+  app.element("results").handlers.click({ target: { closest: selector =>
+    selector === "[data-feedback-position]" ? { dataset: { feedbackPosition: position } } : null } });
+  app.element("feedback-message").value = "draft text";
+  app.go(-1);
+  assert.equal(app.url().searchParams.get("q"), "X01");
+  await form.handlers.submit({ preventDefault() {} });
+  assert.equal(app.payload().url, sourceURL);
+  assert.equal(app.payload().position, Number(position));
+  assert.equal(app.payload().message, "draft text");
+});
