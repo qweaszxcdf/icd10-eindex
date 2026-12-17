@@ -425,3 +425,16 @@ test("copied ICD category dashes and dot spacing preserve category search", asyn
   assert.match(app.search("砂光机 W290.−"), /未找到匹配词条/);
   assert.match(app.search("砂光机 W29.−2"), /未找到匹配词条/);
 });
+
+test("typographic titles match copied names without rewriting their displayed spelling", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  for (const [plain, copied, id] of [
+    ["Aviator's disease", "Aviator’s disease", 548],
+    ["X-rays W88", "X‑rays W88", 562],
+  ]) {
+    const expected = app.search(plain);
+    assert.match(expected, new RegExp(`data-feedback-position="${id}"`, "u"));
+    assert.equal(app.search(copied), expected, copied);
+    assert.match(app.html(), /<mark>/u);
+  }
+});

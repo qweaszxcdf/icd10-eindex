@@ -470,7 +470,7 @@
                     class="primary-btn">提交反馈</button></div>
         </form>
     </dialog>
-    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), norm = v => String(v ?? "").normalize("NFKC").toLowerCase().replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
+    <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), foldNameTypography = s => s.replace(/’/gu, "'").replace(/(?<=[a-z])[‐‑](?=[a-z])/giu, "-"), norm = v => foldNameTypography(String(v ?? "").normalize("NFKC")).toLowerCase().replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
 const displayChinese = row => row.display_zh || row.name_zh;
 const isDeleted = row => row?.who?.action === "delete";
 DATA.forEach((r, i) => {
@@ -536,8 +536,8 @@ function hi(v, terms) {
   const pattern = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length).map(rx).join("|");
   if (!pattern) return esc(source);
   let output = "", cursor = 0;
-  for (const match of source.matchAll(new RegExp(pattern, "giu"))) {
-    output += esc(source.slice(cursor, match.index)) + "<mark>" + esc(match[0]) + "</mark>";
+  for (const match of foldNameTypography(source).matchAll(new RegExp(pattern, "giu"))) {
+    output += esc(source.slice(cursor, match.index)) + "<mark>" + esc(source.slice(match.index, match.index + match[0].length)) + "</mark>";
     cursor = match.index + match[0].length;
   }
   return output + esc(source.slice(cursor));
