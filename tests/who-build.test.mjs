@@ -21,6 +21,43 @@ test("the real root build applies the audited changes, preserves the source and 
   try {
     const original = build(["--original"]);
     assert.equal(original.length, plan.counts.original);
+    // Printed p1504 and p1547: right-column bleed and 一 mistaken for a dash.
+    for (const rows of [original, merged]) {
+      // Printed pp1534–1535: the two cable-car subtrees have distinct parents.
+      const cableCars = rows.filter(r => r.name_en === "cable car (on rails)" && r.code === "V82.9");
+      assert.deepEqual(cableCars.map(r => [r.page, r.level]), [[1542, 3], [1543, 4]]);
+      const [direct, nested] = cableCars;
+      assert.equal(rows[direct.parent].name_en, "occupant (of)");
+      assert.equal(rows[nested.parent].name_en, "car");
+      assert.equal(rows[nested.parent].parent, direct.parent);
+      for (const cable of cableCars) {
+        assert.deepEqual(cable.children.map(i => [rows[i].name_en, rows[i].code, rows[i].level, rows[i].parent]),
+          [["not on rails", "V98", cable.level + 1, cable.index]]);
+      }
+      assert(rows.some(r => r.page === 1543 && r.parent === direct.parent && r.name_zh === "人力车-另见意外事故，运输，骑脚踏车人员"));
+      // Printed pp1536, 1542 and 1544: code fragments are not labels, and Y20 spans two lines.
+      for (const [page, level, zh, en, code] of [
+        [1544, 2, "工业车辆(非交通性)", "industrial vehicle (nontraffic)", "V83.9"],
+        [1550, 4, "小汽车、轻型货车或篷车", "car, pick-up truck or van", "V63"],
+        [1552, 1, "描述为不能确定是意外还是故意造成的", "stated as undetermined whether accidentally or purposely inflicted", "Y20"],
+      ]) {
+        const matches = rows.filter(row => row.page === page && row.level === level && row.code === code && row.name_zh === zh && row.name_en === en);
+        assert.equal(matches.length, 1, code);
+        assert.equal(matches[0].who, undefined);
+      }
+      const cut = rows.filter(row => row.page === 1512 && row.name_en.startsWith("Cut, cutting"));
+      assert.equal(cut.length, 1);
+      assert.equal(cut[0].name_zh, "切割(身体任何部位)(意外的)(被)(另见接触,与,被物体或机器)");
+      assert.equal(cut[0].code, "W26.9");
+      const carbon = rows.filter(row => row.page === 1555 && row.level === 1 && row.name_en.startsWith("carbon monoxide"));
+      assert.equal(carbon.length, 1);
+      assert.equal(carbon[0].name_zh, rows === original ? "一氧化碳" : "一氧化碳NEC");
+      assert.equal(carbon[0].code, rows === original ? "" : "X47.4");
+      if (rows === merged) {
+        assert.equal(carbon[0].who.previous.name_zh, "一氧化碳");
+        assert.equal(carbon[0].who.date, "2019-01");
+      }
+    }
     assert.ok(original.every(row => !row.who));
     assert.equal(merged.length, plan.counts.active + plan.counts.retired);
     assert.equal(merged.filter(row => row.who?.action === "delete").length, plan.counts.retired);

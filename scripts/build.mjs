@@ -79,11 +79,26 @@ function hierarchy(records) {
   return records;
 }
 
-// Display-only corrections for two translation errors in the printed bilingual index.
+// Display-only corrections for translation errors in the printed bilingual index.
 function applyChineseDisplayCorrections(records) {
   for (const row of records) {
     const parent = records[row.parent];
     const root = records[parent?.parent];
+    // WHO Vol. 3, Contact > with: "plane" is a hand tool (W27);
+    // "overhead plane" is also indexed as its machinery child (W31).
+    if (root?.name_en === "Contact (accidental)" && parent?.name_en === "with" && row.level === 2) {
+      if (row.page === 1498 && row.code === "W27" && row.name_zh === "飞机(金属)(木制)" &&
+          row.name_en === "plane (metal) (wood)") {
+        row.display_zh = "刨子(金属)(木制)";
+        for (const i of row.children) {
+          const child = records[i];
+          if (child.page === 1498 && child.code === "W31" && child.name_en === "overhead" &&
+              child.name_zh === "在空中") child.display_zh = "上置式";
+        }
+      }
+      if (row.page === 1503 && row.code === "W31" && row.name_zh === "在空中的飞机" &&
+          row.name_en === "overhead plane") row.display_zh = "上置式刨机";
+    }
     if (row.page === 1469 && row.level === 2 && row.code === "X01" &&
         row.name_zh === "地雷(无控制的)" && row.name_en === "mine (uncontrolled)" &&
         parent?.name_en.startsWith("fire (accidental)") && root?.name_en === "Exposure (to)") {

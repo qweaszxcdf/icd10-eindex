@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 
 const template = await readFile(new URL("../template/index.template.html", import.meta.url), "utf8");
 const getScript = html => html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const createHarness = (script, query = "", initialUrl = "https://eindex.invalid/?q=" + encodeURIComponent(query)) => {
+const createHarness = (script, query = "", initialUrl = "https://eindex.invalid/?q=" + encodeURIComponent(query), overrides = {}) => {
   const nodes = new Map();
   const element = id => {
     if (!nodes.has(id)) nodes.set(id, {
@@ -27,9 +27,15 @@ const createHarness = (script, query = "", initialUrl = "https://eindex.invalid/
     },
   };
   const window = element("window");
-  runInNewContext(script, { document, URL, location, history, window, scrollTo() {} });
+  let payload;
+  const fetch = async (_, options) => {
+    payload = JSON.parse(options.body);
+    return { ok: false, json: async () => ({ error: "test" }) };
+  };
+  runInNewContext(script, { document, URL, location, history, window, fetch, scrollTo() {}, ...overrides });
   return {
     html: () => element("results").innerHTML,
+    payload: () => payload,
     element,
     url: () => new URL(location.href),
     count: () => entries.length,
@@ -76,6 +82,10 @@ test("root index renders revised values inline and links old codes as historical
   assert.doesNotMatch(revised, /<del\b|实施/);
   assert.match(revised, /datetime="2019-01">2019-01<\/time>/);
   assert.match(harness.search("旧词"), /修订词/);
+  assert.match(harness.search("旧词 term W20.0"), /修订词/);
+  assert.match(harness.search("旧词 W20.1"), /未找到匹配词条/);
+  assert.match(harness.search("旧词 修订词"), /未找到匹配词条/);
+  assert.match(harness.search("修订词 W20.0"), /未找到匹配词条/);
   assert.match(harness.search("Y02"), /未找到匹配词条/);
   const branch = harness.search("父级条目");
   assert.match(branch, /who-deleted/);
@@ -85,6 +95,16 @@ test("root index renders revised values inline and links old codes as historical
   const appended = harness.search("X34.1");
   assert.match(appended, /datetime="2019-01"/);
   assert.doesNotMatch(appended, /第 123 页/);
+});
+
+test("a search must match names and codes from one version of an external cause", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  for (const query of ["异物 误吸 W44", "异物 误吸 W4", "腐蚀性 X88.9", "非运输中 V93.-"]) {
+    assert.match(app.search(query), /未找到匹配词条/u, query);
+  }
+  for (const query of ["异物 误吸 W80", "异物 进入 W44", "非运输中 V93", "腐蚀性 X88"]) {
+    assert.match(app.search(query), /class="who-historical-code"/u, query);
+  }
 });
 
 test("the built original entry finds a real WHO revision by its old code", async () => {
@@ -161,4 +181,90 @@ test("historical ranges and grouped codes link individually, not as invented cod
   const html = createHarness(getScript(template).replace("__EINDEX_DATA__", JSON.stringify(rows)), "范围").html();
   assert.deepEqual([...html.matchAll(/class="who-historical-code" href="[^"]*\?code=([^"]+)"/g)].map(m => m[1]), ["V01", "V09", "X34"]);
   assert.match(html, /X34\.-<\/a> \/ —/);
+});
+
+test("feedback uses the displayed label; search shortcuts respect the dialog and IME", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  const dialog = app.element("feedback-dialog");
+  const form = app.element("feedback-form");
+  form.reset = () => {};
+  dialog.showModal = () => { dialog.open = true; };
+  let focused = 0, prevented = 0;
+  app.element("q").focus = () => { focused++; };
+  const shortcut = options => app.element("window").handlers.keydown({
+    key: "k", preventDefault() { prevented++; }, ...options,
+  });
+  shortcut({ ctrlKey: true });
+  shortcut({ metaKey: true, key: "K" });
+  shortcut({ ctrlKey: true, isComposing: true });
+  shortcut({ ctrlKey: true, shiftKey: true });
+  shortcut({});
+  for (const [query, label, original] of [
+    ["矿井 X01", "矿井", "地雷"], ["路缘石 W22", "路缘石", "勒马绳"],
+    ["刨子 W27", "刨子", "飞机"], ["刨机 W31", "上置式刨机", "飞机"],
+  ]) {
+    const position = app.search(query).match(/data-feedback-position="(\d+)"/u)[1];
+    app.element("results").handlers.click({ target: { closest: selector =>
+      selector === "[data-feedback-position]" ? { dataset: { feedbackPosition: position } } : null } });
+    shortcut({ metaKey: true });
+    await form.handlers.submit({ preventDefault() {} });
+    for (const text of [app.element("feedback-record").textContent, app.payload().record.name_zh]) {
+      assert.ok(text.includes(label) && !text.includes(original));
+    }
+    dialog.open = false;
+  }
+  assert.equal(focused, 2);
+  assert.equal(prevented, 2);
+});
+
+test("the full transport Note 6 label is searchable but V01 alone remains code-only", async () => {
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")));
+  const label = "in transit - see Note 6, Volume 1, Classification and coding instructions for transport accidents before V01.-";
+  assert.equal((app.search(label).match(/<article class="card">/gu) || []).length, 2);
+  assert.doesNotMatch(app.search("V01"), /see Note 6/u);
+  assert.match(app.search("in transit V01.-"), /未找到匹配词条/u);
+});
+
+test("old feedback requests and close timers cannot affect a reopened dialog", async () => {
+  const pending = [], timers = [];
+  const app = createHarness(getScript(await readFile(new URL("../dist/index.html", import.meta.url), "utf8")), "", undefined, {
+    fetch: () => new Promise((resolve, reject) => pending.push({ resolve, reject })),
+    setTimeout(fn) { return timers.push(fn); },
+    clearTimeout() {}, // Simulate a timer that is already queued.
+  });
+  const dialog = app.element("feedback-dialog"), form = app.element("feedback-form");
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; };
+  form.reset = () => {};
+  const report = query => {
+    const position = app.search(query).match(/data-feedback-position="(\d+)"/u)[1];
+    app.element("results").handlers.click({ target: { closest: selector =>
+      selector === "[data-feedback-position]" ? { dataset: { feedbackPosition: position } } : null } });
+  };
+  const submit = () => form.handlers.submit({ preventDefault() {} });
+  const ok = { ok: true, json: async () => ({}) };
+  report("矿井 X01");
+  const first = submit();
+  app.element("feedback-cancel").handlers.click();
+  report("路缘石 W22");
+  pending[0].resolve(ok);
+  await first;
+  assert.equal(app.element("feedback-status").textContent, "");
+  assert.equal(timers.length, 0);
+  const second = submit();
+  dialog.close(); // Escape; reopen even the same row.
+  report("路缘石 W22");
+  const third = submit();
+  pending[1].reject(new Error("stale"));
+  await second;
+  assert.equal(app.element("feedback-status").textContent, "正在提交……");
+  assert.equal(app.element("feedback-submit").disabled, true);
+  pending[2].resolve(ok);
+  await third;
+  assert.equal(app.element("feedback-status").textContent, "反馈已提交");
+  dialog.close();
+  report("矿井 X01");
+  timers[0]();
+  assert.equal(dialog.open, true);
+  assert.equal(app.element("feedback-status").textContent, "");
 });

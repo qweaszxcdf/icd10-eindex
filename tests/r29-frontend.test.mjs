@@ -100,10 +100,10 @@ test("verified bilingual references open the same real destination in both build
     for (const bundle of [script, original]) {
       const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
       const samples = [
-        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "原书第 1510 页（PDF 第 1518 页）"],
-        [/^Strangling /u, "Strangulation (accidental)", "W76", "原书第 1498 页（PDF 第 1506 页）"],
-        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "原书第 1502 页（PDF 第 1510 页）"],
-        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "原书第 1469 页（PDF 第 1477 页）"],
+        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "原书第 1510 页"],
+        [/^Strangling /u, "Strangulation (accidental)", "W76", "原书第 1498 页"],
+        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "原书第 1502 页"],
+        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "原书第 1469 页"],
       ];
       for (const [sourceName, destName, code, page] of samples) {
         const source = rows.findIndex(r => sourceName.test(r.name_en));
@@ -112,7 +112,8 @@ test("verified bilingual references open the same real destination in both build
         const app = open(rows[source].name_zh, bundle);
         app.click(source, "data-pos");
         const card = app.html().split("</article>", 1)[0];
-        assert.ok(card.includes(page), page);
+        assert.ok(card.includes(`<div class="page">${page}</div>`), page);
+        assert.doesNotMatch(card, /PDF/u);
         const title = card.split('<div><a class="code"', 1)[0];
         assert.equal((title.match(new RegExp('data-focus-position="' + dest + '"', "gu")) || []).length, 2, title);
         app.click(dest, "data-focus-position");
@@ -191,7 +192,29 @@ test("p1546/p1547 Note 6 references do not add V01 codes or historical search ma
 test("printed Chinese translation errors are corrected only in display and search", () => withOriginalBuild(original => {
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
-    assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [[1468, "W22"], [1469, "X01"]]);
+    assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [
+      [1468, "W22"], [1469, "X01"], [1498, "W27"], [1498, "W31"], [1503, "W31"],
+    ]);
+    const plane = rows.find(r => r.display_zh === "刨子(金属)(木制)");
+    assert.equal(plane.name_zh, "飞机(金属)(木制)");
+    const machine = rows.find(r => r.display_zh === "上置式刨机");
+    assert.equal(machine.name_zh, "在空中的飞机");
+    const child = rows[plane.children[0]];
+    assert.equal(child.name_zh, "在空中");
+    assert.equal(child.display_zh, "上置式");
+    assert.equal(child.code, "W31");
+    const tool = open("刨子 W27", bundle);
+    assert.match(tool.html(), /<mark>刨子<\/mark>\(金属\)\(木制\)/u);
+    assert.match(tool.html(), /code=W27"/u);
+    assert.match(tool.html(), /上置式/u);
+    tool.click(child.index, "data-pos");
+    assert.match(tool.html(), /刨子\(金属\)\(木制\)/u);
+    assert.match(tool.html(), /code=W31"/u);
+    assert.equal(tool.url().searchParams.get("q"), "上置式");
+    assert.match(open("刨机 W31", bundle).html(), /overhead plane/u);
+    assert.match(open("overhead plane", bundle).html(), /上置式刨机/u);
+    for (const code of ["W27", "W31"]) assert.equal(open("飞机 " + code, bundle).count(), "未找到匹配词条");
+    assert.match(open("飞机 V96.8", bundle).html(), /风筝式/u);
     const mine = rows.find(r => r.display_zh === "矿井(无控制的)");
     assert.equal(mine.name_zh, "地雷(无控制的)");
     const mineSearch = open("矿井 X01", bundle).html();
@@ -288,6 +311,36 @@ test("verified references select coded descendants, not ancestors", () => withOr
       app.click(target, "data-focus-position");
       assert.match(app.count(), /精准定位/u);
       assert.equal(app.url().searchParams.get("focus"), String(target));
+    }
+  }
+}));
+
+test("narrow references reach their real branches in both languages, not an incidental alias", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    for (const [from, to, code, count = 2] of [
+      [/^Intervention, legal /u, "intervention (by)(injury from)", "Y35.7"],
+      [/^Wound \(accidental\) NEC/u, "Injury, injured (accidental(ly)) NEC", "X59.9"],
+      [/^Burn$/u, "Burn, burned, burning (accidental) (by) (from) (on)", "X09", 1],
+      [/^agricultural use \(transport\)/u, "agricultural vehicle (nontraffic)", "V84.9"],
+      [/^from, off watercraft/u, "boat (into water) voluntarily, without accident (to boat), with injury (other than drowning or submersion)", "W16"],
+      [/^Entry of foreign body or material/u, "Foreign body, object or material (entrance into (accidental))", ""],
+      [/^inhalation \(see also Foreign body, aspiration/u, "aspiration (without asphyxia, obstruction of respiratory passage, suffocation)", "W44"],
+      [/^revolver \(see also Discharge/u, "pistol, handgun (see also Discharge, handgun)", "W32"],
+      [/^war operations \(see also War operations, explosion/u, "explosion (artillery shell) (breech-block) (cannon block)", "Y36.2"],
+      [/^animal- drawn NEC/u, "animal-rider or animal-drawn vehicle occupant (in)", "V80.9"],
+    ]) {
+      const source = rows.find(r => from.test(r.name_en));
+      const target = rows.find(r => r.name_en === to && r.code === code);
+      assert.ok(source && target, String(from));
+      if (from.test("from, off watercraft")) assert.equal(source.name_zh, "自，离开船舶-见跳，自，小船");
+      const app = open("", bundle);
+      app.click(source.index, "data-pos");
+      const title = app.html().split('<div class="children">', 1)[0];
+      assert.equal(title.split('data-focus-position="' + target.index + '"').length - 1, count, title);
+      app.click(target.index, "data-focus-position");
+      assert.match(app.count(), /精准定位/u);
+      assert.equal(app.url().searchParams.get("focus"), String(target.index));
     }
   }
 }));
