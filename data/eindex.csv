@@ -547,7 +547,7 @@
 1485,1,衣服 NEC,"apparel, clothes, clothing NEC",X06,0.9766308665275574
 1485,2,睡衣,nightwear,X05,0.9558345675468445
 1485,1,珠宝，塑料的,"jewelry, plastic",X06,0.9723444581031799
-1485,1,装置或家具(着火的的建筑物)(无控制性火焰),fittings or furniture (burning building) (uncontrolled fire),X00,0.9719780683517456
+1485,1,装置或家具(着火的建筑物)(无控制性火焰),fittings or furniture (burning building) (uncontrolled fire),X00,0.9719780683517456
 1485,0,封闭于低氧环境,Confined in low-oxygen environment,W81,0.9929410815238953
 1485,0,服用,Took,,0.9999723434448242
 1485,1,毒物-见药物和化学制剂表,poison – see Table of drugs and chemicals,,0.9856921434402466
