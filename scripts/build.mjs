@@ -84,6 +84,9 @@ function applyChineseDisplayCorrections(records) {
   for (const row of records) {
     const parent = records[row.parent];
     const root = records[parent?.parent];
+    if (row.page === 1485 && row.code === "X00" && row.name_zh === "装置或家具(着火的的建筑物)(无控制性火焰)") {
+      row.display_zh = row.name_zh.replace("着火的的", "着火的");
+    }
     // WHO Vol. 3, Contact > with: "plane" is a hand tool (W27);
     // "overhead plane" is also indexed as its machinery child (W31).
     if (root?.name_en === "Contact (accidental)" && parent?.name_en === "with" && row.level === 2) {

@@ -21,6 +21,16 @@ function build(args = []) {
 test("the real root build applies the audited changes, preserves the source and supports --original", () => {
   const merged = build();
   try {
+    // WHO V3 rows 5, 39 and 45 underline the new subterms. Row 4 only revises the lead term.
+    const dated = merged.filter(row => row.who?.action === "append" &&
+      ["cumulative:2:5", "cumulative:2:39", "cumulative:2:45"].includes(row.who.source));
+    assert.equal(dated.length, plan.operations.filter(op => op.op === "append" &&
+      ["cumulative:2:5", "cumulative:2:39", "cumulative:2:45"].includes(op.source)).length + 38);
+    assert.ok(dated.every(row => row.who.date === "2019-01"));
+    const aspiration = merged.filter(row => row.who?.action === "append" && row.who.source === "cumulative:2:4");
+    assert.equal(aspiration.length, 6);
+    assert.equal(aspiration[0].who.date, "2016-01");
+    assert.ok(aspiration.slice(1).every(row => !row.who.date));
     const original = build(["--original"]);
     assert.equal(original.length, plan.counts.original);
     // Printed p1504 and p1547: right-column bleed and 一 mistaken for a dash.

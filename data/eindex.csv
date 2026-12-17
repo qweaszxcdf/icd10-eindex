@@ -99,7 +99,7 @@
 1470,3,作战行动(被起火装置或常规武器),war operations (by fire-producing device or conventional weapon),Y36.3,0.9739945530891418
 1470,4,由于核爆炸,from nuclear explosion,Y36.5,0.9719861149787903
 1470,2,帐篷失火,campfire,X03,0.9354895353317261
-1470,2,装置或家具(大楼中的)(无控制的),fittings or furniture (in building or structure),X00,0.9787506461143494
+1470,2,装置或家具(大楼中的)(无控制的),fittings or furniture (in building or structure) (uncontrolled),X00,0.9787506461143494
 1470,2,自己造成的(未特指是意外或故意的),self-inflicted (unspecified whether accidental or intentional),Y26,0.9842355847358704
 1470,3,描述为故意的、有目的的，自杀(企图),"stated as intentional, purposeful, suicide (attempt)",X76,0.9851659536361694
 1470,2,自杀(企图),suicide (attempt),X76,0.9757810831069946
@@ -1070,7 +1070,7 @@
 1500,2,喷沙机,sander,W29,0.9918707013130188
 1500,3,工业,industrial,W31,0.8902166485786438
 1500,2,平路机-见意外事故，运输，建筑车辆,"road scraper – see Accident, transport, construction vehicle",,0.9657595753669739
-1500,2,起重机(链式)(轴式) NEC,hoist (chain) (shaft) NEC,W24,0.9824064373970032
+1500,2,起重机(链式)(轴式) NEC,"hoist, crane, derrick (chain) (shaft) NEC",W24,0.9824064373970032
 1500,3,农业操作,agricultural operations,W30,0.9858406186103821
 1501,2,千足虫,millipede,W57,0.9145669341087341
 1501,3,有毒的(热带),venomous (tropical),X24,0.975601077079773

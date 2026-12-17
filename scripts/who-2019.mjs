@@ -79,7 +79,7 @@ export function applyWho2019(rows, csvText, manifest, section) {
       hierarchy(pack.map((r) => ({ ...r, level: Number(r.level) - baseLevel })), name);
       const groups = appended.get(end) || [];
       groups.push({ parent, baseLevel, pack: pack.map((row, i) => ({
-        ...row, who: i === 0 ? who : { action: "append", source: who.source },
+        ...row, who: i === 0 || op.dateDescendants === true ? who : { action: "append", source: who.source },
       })) });
       appended.set(end, groups);
       continue;

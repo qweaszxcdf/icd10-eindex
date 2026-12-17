@@ -212,8 +212,11 @@ test("printed Chinese translation errors are corrected only in display and searc
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
     assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [
-      [1468, "W22"], [1469, "X01"], [1498, "W27"], [1498, "W31"], [1503, "W31"],
+      [1468, "W22"], [1469, "X01"], [1485, "X00"], [1498, "W27"], [1498, "W31"], [1503, "W31"],
     ]);
+    assert.equal(rows.find(r => r.page === 1485 && r.code === "X00" && r.display_zh).display_zh, "装置或家具(着火的建筑物)(无控制性火焰)");
+    assert.ok(rows.some(r => r.page === 1500 && r.code === "W24" && r.name_en === "hoist, crane, derrick (chain) (shaft) NEC"));
+    assert.ok(rows.some(r => r.page === 1470 && r.code === "X00" && r.name_en === "fittings or furniture (in building or structure) (uncontrolled)"));
     const plane = rows.find(r => r.display_zh === "刨子(金属)(木制)");
     assert.equal(plane.name_zh, "飞机(金属)(木制)");
     const machine = rows.find(r => r.display_zh === "上置式刨机");
