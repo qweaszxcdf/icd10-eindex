@@ -82,7 +82,7 @@ test("external focus survives moved duplicate-name rows; reference never reopens
   }
 });
 
-test("verified bilingual references open the same real destination in both builds", async () => {
+async function withOriginalBuild(check) {
   const dir = await mkdtemp(join(tmpdir(), "eindex-verified-references-"));
   try {
     for (const name of ["data", "scripts", "template", "target_page_1541.jpg"]) {
@@ -90,6 +90,13 @@ test("verified bilingual references open the same real destination in both build
     }
     execFileSync(process.execPath, ["scripts/build.mjs", "--original"], { cwd: dir });
     const original = (await readFile(join(dir, "dist/index.html"), "utf8")).match(/<script>\s*([\s\S]+?)<\/script>/u)[1];
+    await check(original);
+  } finally {
+    await rm(dir, { force: true, recursive: true });
+  }
+}
+
+test("verified bilingual references open the same real destination in both builds", () => withOriginalBuild(original => {
     for (const bundle of [script, original]) {
       const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
       const samples = [
@@ -145,7 +152,38 @@ test("verified bilingual references open the same real destination in both build
         assert.match(english, new RegExp('data-focus-position="' + explosion + '"', "u"));
       }
     }
-  } finally {
-    await rm(dir, { force: true, recursive: true });
+}));
+
+test("p1546/p1547 Note 6 references do not add V01 codes or historical search matches", () => withOriginalBuild(original => {
+  for (const [bundle, isOriginal] of [[original, true], [script, false]]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const search = open("V01", bundle);
+    assert.match(search.html(), /pedal cycle/u); // This is a real V01 entry.
+    assert.doesNotMatch(search.html(), /motor vehicle \(not in transit\)|see Note 6/u);
+    assert.doesNotMatch(search.html(), /who-historical-code[^>]*code=V01/u);
+    for (const [page, category] of [[1554, "exhaust gas"], [1555, "carbon monoxide"]]) {
+      const r = rows.find(row => row.page === page && row.name_en.startsWith("motor vehicle"));
+      assert.ok(r, String(page));
+      const branch = rows[rows[r.parent].parent];
+      assert.equal(branch.who?.previous?.name_en ?? branch.name_en, category);
+      const base = isOriginal ? r : r.who.previous;
+      assert.equal(base.code, "");
+      assert.match(base.name_zh, /第一卷V01\.-前面的/u);
+      assert.match(base.name_en, /before V01\.-$/u);
+      if (!isOriginal) {
+        assert.equal(r.code, "X47.0");
+        assert.equal(r.who.date, "2019-01");
+        assert.equal(r.who.source, "cumulative:2:39");
+        const transit = rows[r.children[0]];
+        assert.equal(transit.code, "");
+        assert.match(transit.name_en, /^in transit - see Note 6.*before V01\.-$/u);
+        assert.equal(transit.who.date, "2019-01");
+      }
+      const app = open(r.name_zh, bundle);
+      app.click(r.index, "data-pos");
+      assert.match(app.count(), /精准定位/u);
+      assert.match(app.html(), /before V01\.-/u);
+      assert.doesNotMatch(app.html(), /href="[^"]*code=V01/u);
+    }
   }
-});
+}));
