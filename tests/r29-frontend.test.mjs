@@ -187,3 +187,24 @@ test("p1546/p1547 Note 6 references do not add V01 codes or historical search ma
     }
   }
 }));
+
+test("printed Chinese translation errors are corrected only in display and search", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [[1468, "W22"], [1469, "X01"]]);
+    const mine = rows.find(r => r.display_zh === "矿井(无控制的)");
+    assert.equal(mine.name_zh, "地雷(无控制的)");
+    const mineSearch = open("矿井 X01", bundle).html();
+    assert.match(mineSearch, /<mark>矿井<\/mark>\(无控制的\)/u);
+    assert.match(mineSearch, /code=X01"/u);
+    assert.doesNotMatch(open("地雷 X01", bundle).html(), /mine \(uncontrolled\)/u);
+    assert.match(open("地雷 Y36.2", bundle).html(), /code=Y36\.2"/u);
+    const curb = rows.find(r => r.display_zh?.includes("路缘石"));
+    assert.match(curb.name_zh, /勒马绳、街头的边石/u);
+    const curbSearch = open("路缘石 W22", bundle).html();
+    assert.match(curbSearch, /地毯、<mark>路缘石<\/mark>、旅行毯/u);
+    assert.match(curbSearch, /code=W22"/u);
+    assert.doesNotMatch(curbSearch, /勒马绳|街头的边石/u);
+    assert.match(curbSearch, /carpet, curb, kerb, rug/u);
+  }
+}));

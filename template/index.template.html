@@ -471,11 +471,12 @@
         </form>
     </dialog>
     <script>const DATA = __EINDEX_DATA__; (() => { "use strict"; const MAX = 200, q = document.getElementById("q"), clear = document.getElementById("clear"), meta = document.getElementById("meta"), results = document.getElementById("results"), norm = v => String(v ?? "").normalize("NFKC").toLowerCase().replace(/[,、;]+/g, " ").replace(/\s+/g, " ").trim(), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[c])), rx = v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), codeUrl = v => `https://icd10.pages.dev/?code=${encodeURIComponent(String(v ?? "").trim().replace(/\.\-$/, ""))}`, codeLink = (v, terms = [], className = "code") => v ? `<a class="${className}" href="${codeUrl(v)}" target="_blank" rel="noopener noreferrer" title="在 ICD-10 类目表中打开 ${esc(v)}">${hi(v, terms)}</a>` : "—";
+const displayChinese = row => row.display_zh || row.name_zh;
 const isDeleted = row => row?.who?.action === "delete";
 DATA.forEach((r, i) => {
   r._position = i;
   const previous = r.who?.action === "revise" ? r.who.previous : undefined;
-  r._search = norm([r.name_zh, r.name_en, previous?.name_zh, previous?.name_en].join(" "));
+  r._search = norm([displayChinese(r), r.name_en, previous?.name_zh, previous?.name_en].join(" "));
   r._currentCodes = codeTokens(r.code);
   r._previousCodes = codeTokens(previous?.code);
   if (!Array.isArray(r.children)) r.children = [];
@@ -512,7 +513,7 @@ function hi(v, terms) {
   }
   return output + esc(source.slice(cursor));
 }
-function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.parent; while (Number.isInteger(p) && p >= 0 && p < DATA.length && !seen.has(p)) { seen.add(p); a.unshift(p); p = DATA[p]?.parent } return a } function breadcrumb(pos) { const a = ancestors(pos); return a.length ? `<div class="crumbs">${a.map((p, i) => `<button class="crumb" data-pos="${p}">${esc(DATA[p].name_zh || DATA[p].name_en)}</button>${i < a.length - 1 ? " › " : ""}`).join("")}</div>` : "" } function normalizeReferencePhrase(value) {
+function ancestors(pos) { const a = [], seen = new Set; let p = DATA[pos]?.parent; while (Number.isInteger(p) && p >= 0 && p < DATA.length && !seen.has(p)) { seen.add(p); a.unshift(p); p = DATA[p]?.parent } return a } function breadcrumb(pos) { const a = ancestors(pos); return a.length ? `<div class="crumbs">${a.map((p, i) => `<button class="crumb" data-pos="${p}">${esc(displayChinese(DATA[p]) || DATA[p].name_en)}</button>${i < a.length - 1 ? " › " : ""}`).join("")}</div>` : "" } function normalizeReferencePhrase(value) {
   return String(value ?? "")
     .normalize("NFKC")
     .toLocaleLowerCase()
@@ -725,7 +726,7 @@ function whoPrevious(row, key, terms) {
     '<span class="who-arrow" aria-label="修改为">→</span>';
 }
 function whoName(row, key, terms, linkTag = "button") {
-  const value = row[key] || (key === "name_zh" ? "（无中文名）" : "");
+  const value = key === "name_zh" ? (displayChinese(row) || "（无中文名）") : (row[key] || "");
   return whoPrevious(row, key, terms) + (isDeleted(row) ? hi(value, terms) :
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
@@ -759,7 +760,7 @@ function children(r) {
     : "";
 }
 function rowLabel(row) {
-  return row.name_zh || row.name_en || row.code || "";
+  return displayChinese(row) || row.name_en || row.code || "";
 }
 
 function focusWitness(position) {

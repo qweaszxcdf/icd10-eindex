@@ -79,12 +79,31 @@ function hierarchy(records) {
   return records;
 }
 
+// Display-only corrections for two translation errors in the printed bilingual index.
+function applyChineseDisplayCorrections(records) {
+  for (const row of records) {
+    const parent = records[row.parent];
+    const root = records[parent?.parent];
+    if (row.page === 1469 && row.level === 2 && row.code === "X01" &&
+        row.name_zh === "地雷(无控制的)" && row.name_en === "mine (uncontrolled)" &&
+        parent?.name_en.startsWith("fire (accidental)") && root?.name_en === "Exposure (to)") {
+      row.display_zh = "矿井(无控制的)";
+    }
+    if (row.page === 1468 && row.level === 2 && row.code === "W22" &&
+        row.name_zh === "地毯、勒马绳、街头的边石、旅行毯或(小)物体(另见撞在...上,物体)" &&
+        row.name_en === "carpet, curb, kerb, rug or (small) object (see also Striking against, object)" &&
+        parent?.name_en === "over" && root?.name_en === "Stumbling, Tripping") {
+      row.display_zh = row.name_zh.replace("勒马绳、街头的边石", "路缘石");
+    }
+  }
+}
 function inline(value) { return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"); }
 const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.readFile(templatePath, "utf8")]);
 if (!template.includes(PLACEHOLDER)) throw new Error(`模板缺少 ${PLACEHOLDER}`);
 const parsed = parseCsv(csvText);
 const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
 const data = hierarchy(normalize(rows));
+applyChineseDisplayCorrections(data);
 const output = template.replace(PLACEHOLDER, inline(data));
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
 const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));
