@@ -94,7 +94,7 @@ test("root index renders revised values inline and links old codes as historical
   assert.match(branch, /href="[^"]*\?code=Y02"[^>]*title="已删除条目的编码：Y02/);
   const appended = harness.search("X34.1");
   assert.match(appended, /datetime="2019-01"/);
-  assert.doesNotMatch(appended, /第 123 页/);
+  assert.doesNotMatch(appended, /页123/);
 });
 
 test("a search must match names and codes from one version of an external cause", async () => {

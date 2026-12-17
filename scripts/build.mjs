@@ -42,7 +42,7 @@ function parseCsv(text) {
 }
 
 function number(value, field, rowNumber, { integer = false, required = false, min = -Infinity, max = Infinity } = {}) {
-  if (value === "" && !required) return null;
+  if (!required && (value === "" || value == null)) return null;
   const result = Number(value);
   if (!Number.isFinite(result) || (integer && !Number.isInteger(result)) || result < min || result > max) {
     throw new Error(`第 ${rowNumber} 行 ${field} 无效：${value}`);

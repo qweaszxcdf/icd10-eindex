@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { applyWho2019 } from "../scripts/who-2019.mjs";
 
@@ -59,6 +61,11 @@ test("the real root build applies the audited changes, preserves the source and 
       }
     }
     assert.ok(original.every(row => !row.who));
+    const added = merged.filter(row => row.who?.action === "append");
+    assert.equal(added.length, 84);
+    assert.ok(added.every(row => row.confidence === null));
+    assert.deepEqual(merged.filter(row => row.who?.action !== "append").map(row => row.confidence),
+      original.map(row => row.confidence));
     assert.equal(merged.length, plan.counts.active + plan.counts.retired);
     assert.equal(merged.filter(row => row.who?.action === "delete").length, plan.counts.retired);
     assert.ok(merged.some(row => row.who?.action === "append" && row.page === null && row.who.date));
@@ -81,4 +88,20 @@ test("a truncated amendment list cannot pass on unchanged active/retired totals"
   const truncated = { ...rest, operations: operations.filter((_, i) => i !== replace) };
   const rows = Array.from({ length: plan.counts.original }, () => ({}));
   assert.throws(() => applyWho2019(rows, csvBefore.toString("utf8"), truncated, plan.section), /operation count mismatch/);
+});
+
+test("a measured confidence of zero is distinct from a missing score", () => {
+  const dir = mkdtempSync(join(tmpdir(), "external-confidence-"));
+  try {
+    for (const name of ["template", "target_page_1541.jpg"]) {
+      cpSync(new URL(name, root), join(dir, name), { recursive: true });
+    }
+    mkdirSync(join(dir, "data"));
+    writeFileSync(join(dir, "data/eindex.csv"),
+      "image_page,level,chinese,english,code,confidence\n1467,0,甲,A,W94,0\n1467,0,乙,B,W94,\n");
+    execFileSync(process.execPath, [new URL("scripts/build.mjs", root).pathname, "--original"], { cwd: dir });
+    const html = readFileSync(join(dir, "dist/index.html"), "utf8");
+    const rows = JSON.parse(html.match(/const DATA = (\[.*?\]);\s*\(\(\) =>/u)[1]);
+    assert.deepEqual(rows.map(row => row.confidence), [0, null]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

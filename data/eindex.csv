@@ -44,12 +44,12 @@
 1469,3,描述为故意的、有目的的，自杀(企图),"stated as intentional, purposeful, suicide (attempt)",X83,0.9893642663955688
 1469,2,自杀(企图),suicide (attempt),X83,0.943928599357605
 1469,1,辐射(另见辐射),radiation (see also Radiation),W91,0.9767069220542908
-1469,1,高压喷射(水力)(气体).,high-pressure jet (hydraulic) (pneumatic),W41,0.9687957763671875
+1469,1,高压喷射(水力)(气体),high-pressure jet (hydraulic) (pneumatic),W41,0.9687957763671875
 1469,1,过度,excessive,,0.9991726875305176
-1469,2,寒冷(另见暴露，寒冷).,"cold (see also Exposure, cold)",X31,0.983913779258728
+1469,2,寒冷(另见暴露，寒冷),"cold (see also Exposure, cold)",X31,0.983913779258728
 1469,2,热(自然) NEC,heat (natural) NEC,X30,0.9346081614494324
 1469,3,人为的,man-made,W92,0.9707958102226257
-1469,1,寒冷(意外)(过度)(极度)(自然)(地方).,cold (accidental) (excessive) (extreme) (natural) (place),X31,0.9586088061332703
+1469,1,寒冷(意外)(过度)(极度)(自然)(地方),cold (accidental) (excessive) (extreme) (natural) (place),X31,0.9586088061332703
 1469,2,由于,due to,,0.784143328666687
 1469,3,人为情况,man-made conditions,W93,0.9784752130508423
 1469,3,天气(情况),weather (conditions),X31,0.9425042271614075
@@ -68,7 +68,7 @@
 1469,2,其他人员引起,started by other person,,0.9037545323371887
 1469,3,描述为,stated as,,0.8182418942451477
 1469,4,故意的，他杀(企图),"intentional, homicide (attempt)",X97,0.9818547368049622
-1469,4,未确定是否故意伤害或杀害.,undetermined whether or not with intent to injure or kill,Y26,0.9896462559700012
+1469,4,未确定是否故意伤害或杀害,undetermined whether or not with intent to injure or kill,Y26,0.9896462559700012
 1469,2,森林(无控制的),forest (uncontrolled),X01,0.9633923172950745
 1469,2,受控制的(...中),controlled (in),,0.9176085591316223
 1469,3,伴有衣服着火(另见着火，衣服),"with ignition (of) clothing (see also Ignition, clothes)",X06,0.9888402819633484
@@ -83,7 +83,7 @@
 1470,2,他杀(企图),homicide (attempt),X97,0.9659335613250732
 1470,2,特指的 NEC,specified NEC,X08,0.9661051034927368
 1470,2,无控制的,uncontrolled,,0.8986687660217285
-1470,3,不在大楼或建筑物中的(任何).,not in building or structure (any),X01,0.9598232507705688
+1470,3,不在大楼或建筑物中的(任何),not in building or structure (any),X01,0.9598232507705688
 1470,3,在大楼或建筑物中的,in building or structure,X00,0.9873027801513672
 1470,2,由于...引起,resulting from,,0.90263432264328
 1470,3,爆炸(另见爆炸),explosion (see also Explosion),W40,0.9955547451972961
@@ -111,7 +111,7 @@
 1470,1,气体喷射,pneumatic jet,W41,0.985246479511261
 1470,1,热(自然)NEC(另见 热),heat (natural) NEC (see also Heat),X30,0.9389557838439941
 1470,1,日光 NEC,sunlight NEC,X32,0.9537871479988098
-1471,1,输电线路.,"transmission line(s), electric",W85,0.9980452060699463
+1471,1,输电线路,"transmission line(s), electric",W85,0.9980452060699463
 1471,1,闪电,lightning,X33,0.9385389685630798
 1471,1,水力喷射,hydraulic jet,W41,0.9551902413368225
 1471,1,特指的因素 NEC,specified factors NEC,X58,0.9394677877426147
@@ -160,7 +160,7 @@
 1472,1,喷雾剂罐,aerosol can,W36,0.9806936383247375
 1472,1,气体,gas,W40,0.9321355819702148
 1472,2,汽缸或压力罐(机器中),cylinder or pressure tank (in machinery),W36,0.9776446223258972
-1472,1,汽油(烟雾)(罐)，不在行驶的机动车中.,gasoline (fumes) (tank) not in moving motor vehicle,W40,0.9865443110466003
+1472,1,汽油(烟雾)(罐)，不在行驶的机动车中,gasoline (fumes) (tank) not in moving motor vehicle,W40,0.9865443110466003
 1472,1,热水器，罐(机器中),"hot water heater, tank (in machinery)",W35,0.9808555245399475
 1472,1,手榴弹NEC,grenade NEC,W40,0.9737979173660278
 1472,1,他杀(企图),homicide (attempt),X96,0.9705521464347839
@@ -185,7 +185,7 @@
 1472,0,冰冻(另见暴露，寒冷),"Freezing (see also Exposure, cold)",X31,0.9966001510620117
 1472,0,并发症(迟延)(当时或随后)(腹腔镜检查)(激光)(医疗或手术操作),Complication (delayed) (of or following) (laparoscopic) (laser) (medical or surgical procedure),Y84.9,0.9764074087142944
 1472,1,伴有意外[医疗]事故(另见意外[医疗]事故),with misadventure (see also Misadventure),Y69,0.9506052732467651
-1473,1,穿刺术(腹部)(胸部)(抽吸).,paracentesis (abdominal) (thoracic) (aspirative),Y84.4,0.9843047261238098
+1473,1,穿刺术(腹部)(胸部)(抽吸),paracentesis (abdominal) (thoracic) (aspirative),Y84.4,0.9843047261238098
 1473,1,导管插入术(泌尿道),catheterization (urinary),Y84.6,0.9757296442985535
 1473,2,心脏,cardiac,Y84.0,0.9392989873886108
 1473,1,低温(医疗导致的),hypothermia (medically induced),Y84.8,0.9839730262756348
@@ -252,7 +252,7 @@
 1474,1,旅行(晕车),travel,X51,0.9158632755279541
 1474,1,山地,"mountain, range",W94,0.9838340878486633
 1474,1,运动,motion,X51,0.9774191379547119
-1474,1,晕车.,car,X51,0.9819502234458923
+1474,1,晕车,car,X51,0.9819502234458923
 1474,1,晕船,sea,X51,0.9475551843643188
 1474,0,不当,Failure,,0.9999898672103882
 1474,1,的,to,,0.9999898672103882
@@ -277,7 +277,7 @@
 1476,0,残疾，损伤的晚期效应或后遗症(另见后遗症),"Disability, late effect or sequela of injury (see also Sequelae)",Y89.9,0.9863588809967041
 1476,0,残余的(效应)(另见后遗症),Residual (effect) (see also Sequelae),Y89.9,0.9942784905433655
 1476,0,缠绕，被,Entanglement in,,0.9997245073318481
-1476,1,床单，引起窒息.,"bed linen, causing suffocation",W75,0.9901177287101746
+1476,1,床单，引起窒息,"bed linen, causing suffocation",W75,0.9901177287101746
 1476,1,脚踏车车轮,wheel of pedal cycle,V19.8,0.9692501425743103
 1476,0,长期逗留在,Prolonged stay in,,0.9998993873596191
 1476,1,高海拔环境，作为缺氧、气压性牙痛、气压性耳炎或缺氧症的原因,"high altitude as cause of anoxia, barodontalgia, barotitis or hypoxia",W94,0.9954113960266113
@@ -337,7 +337,7 @@
 1478,1,水坝或人造建筑物(引起地层移动),dam or man-made structure (causing earth movement),X36,0.9993810057640076
 1478,0,低,Low,,0.999908447265625
 1478,1,温(效应)(另见暴露，寒冷),"temperature (effects) (see also Exposure, cold)",X31,0.9823582768440247
-1478,1,压(效应).,pressure (effects),W94,0.9540691375732422
+1478,1,压(效应),pressure (effects),W94,0.9540691375732422
 1478,0,低气压病,"Hypobarism, hypobaropathy",W94,0.9565315246582031
 1478,0,地层（表面）移动 NEC,Earth (surface) movement NEC,X36,0.98676997423172
 1478,0,地震(任何损伤),Earthquake (any injury),X34,0.9879689812660217
@@ -345,7 +345,7 @@
 1478,0,掉落，(意外地)被其他人员运送或搀扶[支撑]时,Dropped (accidentally) while being carried or supported by other person,W04,0.9793400764465332
 1478,0,跌落，跌倒(意外)-另见坠落,"Fall, falling (accidental)",W19,0.9704002737998962
 1478,1,被其他人员运送或搀扶[支撑]时,while being carried or supported by other person(s),W04,0.9763129353523254
-1478,1,穿过地板、屋顶或窗户.,"through floor, roof or window",W13,0.9733708500862122
+1478,1,穿过地板、屋顶或窗户,"through floor, roof or window",W13,0.9733708500862122
 1478,1,进入,into,,0.9001590013504028
 1478,2,暴雨水沟,storm drain,W17,0.9681870937347412
 1478,2,采石场(石坑),quarry,W17,0.9385066032409668
@@ -429,7 +429,7 @@
 1480,3,故意的、有目的的，自杀(企图),"intentional, purposeful, suicide (attempt)",X80,0.9670372009277344
 1480,3,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y30,0.9798893332481384
 1481,2,大楼,building,W13,0.9074726104736328
-1481,3,着火的(无控制性火焰),burning (uncontrolled fire).,X00,0.975329577922821
+1481,3,着火的(无控制性火焰),burning (uncontrolled fire),X00,0.975329577922821
 1481,2,堤坝,embankment,W17,0.9637851715087891
 1481,2,飞行器 NEC(伴有意外的飞行器事故NEC),aircraft NEC (with accident to aircraft NEC),V97.0,0.971238911151886
 1481,3,在上或下时,while boarding or alighting,V97.1,0.984538733959198
@@ -462,7 +462,7 @@
 1481,2,屋顶,roof,W13,0.9779078364372253
 1481,2,小船、船、船舶NEC(伴有淹溺或沉没),"boat, ship, watercraft NEC (with drowning or submersion)",V92,0.9825273156166077
 1481,3,伴有船舶意外事故,with accident to watercraft,V90,0.9711107611656189
-1481,2,斜坡、斜道(涉及冰或雪),"incline, ramp (involvingice or snow)",W10,0.9876828789710999
+1481,2,斜坡、斜道(涉及冰或雪),"incline, ramp (involving ice or snow)",W10,0.9876828789710999
 1481,2,悬崖,cliff,W15,0.9580204486846924
 1481,2,阳台,balcony,W13,0.8675662279129028
 1481,2,椅,chair,W07,0.9582644701004028
@@ -479,7 +479,7 @@
 1482,0,斗殴(手)(拳)(脚)(另见加害，斗殴),"Fight (hand) (fists) (foot) (see also Assault, fight)",Y04,0.976193368434906
 1482,0,豆子堵在鼻中,Bean in nose,W79,0.9930338263511658
 1482,0,断裂(意外的)(部分的),Breakage (accidental) (part of),,0.9973331689834595
-1482,1,脚手架(引起跌落).,scaffolding (causing fall),W12,0.9760149121284485
+1482,1,脚手架(引起跌落),scaffolding (causing fall),W12,0.9760149121284485
 1482,1,梯子(引起跌落),ladder (causing fall),W11,0.9413450956344604
 1482,0,断头[砍头](意外事件) NEC,Decapitation (accidental circumstances) NEC,X59.9,0.9779545664787292
 1482,1,他杀,homicide,X99,0.9205920100212097
@@ -587,11 +587,11 @@
 1486,1,紫外线(光)(人造的),ultraviolet (light) (man-made),W89,0.9775382280349731
 1486,2,自然,natural,X32,0.9196889996528625
 1486,1,自然NEC,natural NEC,X39,0.9727771878242493
-1486,0,覆盖(被单).,Overlaid,W75,0.9954417943954468
+1486,0,覆盖(被单),Overlaid,W75,0.9954417943954468
 1487,0,高,High,,0.9996902942657471
 1487,1,放射性水平，效应-见辐射,"level of radioactivity, effects - see Radiation",,0.9686359763145447
 1487,1,海拔(效应),altitude (effects),W94,0.9356507062911987
-1487,1,温，效应(另见热).,"temperature, effects (see also Heat)",X30,0.8617636561393738
+1487,1,温，效应(另见热),"temperature, effects (see also Heat)",X30,0.8617636561393738
 1487,1,压(效应),pressure (effects),W94,0.9500032067298889
 1487,0,高空病,Altitude sickness,W94,0.9862188100814819
 1487,0,高山病,Mountain sickness,W94,0.974492073059082
@@ -798,13 +798,13 @@
 1493,1,刀子,knife,X99,0.94632488489151
 1493,1,的后遗症,sequelae of,Y87.1,0.9950486421585083
 1493,1,的晚期效应,late effect of,Y87.1,0.9668527245521545
-1494,1,斗殴(手)(拳)(脚)(徒手).,fight (hand) (fists) (foot) (unarmed),Y04,0.9478318095207214
+1494,1,斗殴(手)(拳)(脚)(徒手),fight (hand) (fists) (foot) (unarmed),Y04,0.9478318095207214
 1494,2,用武器NEC,with weapon NEC,Y09,0.9915429353713989
 1494,3,钝的,blunt,Y00,0.9199991822242737
 1494,3,火器(另见发射，按火器类型，他杀),"firearm (see also Discharge, by type of firearm, homicide)",X95,0.9830552935600281
 1494,3,切割或穿刺,cutting or piercing,X99,0.9699386954307556
 1494,1,扼杀(绑扎),ligature,X91,0.9951309561729431
-1494,1,放在运动物体、火车、车辆之前.,"placing before moving object, train, vehicle",Y02,0.9913464188575745
+1494,1,放在运动物体、火车、车辆之前,"placing before moving object, train, vehicle",Y02,0.9913464188575745
 1494,1,肥料,fertilizer,X89,0.9972951412200928
 1494,1,化学性,chemical,X90,0.9746553301811218
 1494,2,特指的 NEC,specified NEC,X89,0.9545913934707642
@@ -812,7 +812,7 @@
 1494,1,火器(另见发射，按火器类型，他杀),"firearm(s) (see also Discharge, by type of firearm, homicide)",X95,0.9680940508842468
 1494,1,机动车的碰撞,crashing of motor vehicle,Y03,0.963789701461792
 1494,1,绞杀,garrotting,X91,0.9524400234222412
-1494,1,苛性、腐蚀性物质(吞咽).,"caustic, corrosive substance (swallowed)",X86,0.9941848516464233
+1494,1,苛性、腐蚀性物质(吞咽),"caustic, corrosive substance (swallowed)",X86,0.9941848516464233
 1494,2,气体,gas,X88,0.9510567784309387
 1494,1,勒杀,strangulation,X91,0.982428789138794
 1494,1,硫酸(吞咽),vitriol (swallowed),X86,0.9863165616989136
@@ -836,7 +836,7 @@
 1494,2,刺,"puncture, piercing, stab",X99,0.8964470624923706
 1494,2,刀,knife,X99,0.9789638519287109
 1494,2,切割,cutting,X99,0.9859354496002197
-1494,2,射击(另见发射，按火器类型，他杀).,"gunshot (see also Discharge, by type of firearm, homicide)",X95,0.9801393151283264
+1494,2,射击(另见发射，按火器类型，他杀),"gunshot (see also Discharge, by type of firearm, homicide)",X95,0.9801393151283264
 1495,1,"射击(伤)NEC(另见发射，按火器类型,他杀)","gunshot, shooting (wound) NEC (see also Discharge, by type of firearm, homicide)",X95,0.9666741490364075
 1495,1,酸(吞咽),acid (swallowed),X86,0.9505965113639832
 1495,1,损伤 NEC,injury NEC,Y09,0.9580786228179932
@@ -850,14 +850,14 @@
 1495,2,钝的,blunt,Y00,0.9360928535461426
 1495,2,火器(另见发射，按火器类型，他杀),"firearm (see also Discharge, by type of firearm, homicide)",X95,0.9718441963195801
 1495,2,切割或穿刺,cutting or piercing,X99,0.9576871395111084
-1495,1,性的(被(身体)暴力).,sexual (by bodily force),Y05,0.9893160462379456
+1495,1,性的(被(身体)暴力),sexual (by bodily force),Y05,0.9893160462379456
 1495,1,悬吊,hanging,X91,0.973831295967102
 1495,1,淹溺,drowning,X92,0.9172407984733582
 1495,1,咬伤(被人),bite (of human being),Y08,0.9835636019706726
 1495,1,药物或生物制品,drugs or biological substances,X85,0.9640727639198303
 1495,1,引发装置,incendiary device,X97,0.9960201382637024
 1495,1,有害物质,noxious substance,X90,0.9391524791717529
-1495,1,炸弹(杀伤性炸弹)(信)(汽油).,bomb (antipersonnel) (letter) (petrol),X96,0.9725129008293152
+1495,1,炸弹(杀伤性炸弹)(信)(汽油),bomb (antipersonnel) (letter) (petrol),X96,0.9725129008293152
 1495,1,炸药,dynamite,X96,0.909826934337616
 1495,1,蒸汽,steam,X98,0.9661849141120911
 1495,1,争吵(手)(拳)(脚)(徒手),brawl (hand) (fists) (foot) (unarmed),Y04,0.9582576155662537
@@ -877,9 +877,9 @@
 1495,2,物体 NEC,object NEC,W23,0.9730348587036133
 1495,2,洗衣机的甩干机,washing-machine wringer,W23,0.9337025880813599
 1496,1,在...之间,between,,0.9958842396736145
-1496,2,滑动门或门框.,sliding door and door frame,W23,0.9803603291511536
+1496,2,滑动门或门框,sliding door and door frame,W23,0.9803603291511536
 1496,2,物体(运动)(静止和运动),objects (moving) (stationary and moving),W23,0.9737541675567627
-1496,3,和机器(另见接触，与，按机器类型).,"and machinery (see also Contact, with, by type of machine)",W31,0.9628450274467468
+1496,3,和机器(另见接触，与，按机器类型),"and machinery (see also Contact, with, by type of machine)",W31,0.9628450274467468
 1496,2,折叠物体,folding object,W23,0.9690201282501221
 1496,0,减少,Reduction in,,0.9611075520515442
 1496,1,大气压力,atmospheric pressure,W94,0.9534851312637329
@@ -940,12 +940,12 @@
 1497,3,搅拌器,beater,W29,0.9927278161048889
 1497,3,毯子[电热毯],blanket,X16,0.9719588756561279
 1497,2,电加热器,hotplate,X15,0.9635383486747742
-1497,2,电梯、升降(装置)(竖井).,"lift, lifting (devices) (shaft)",W24,0.9630751609802246
+1497,2,电梯、升降(装置)(竖井),"lift, lifting (devices) (shaft)",W24,0.9630751609802246
 1497,3,农业操作,agricultural operations,W30,0.9934718608856201
 1497,2,钉子,nail,W45,0.9651521444320679
 1497,2,动力的,powered,,0.8864529728889465
 1497,3,花园(果园、菜园)耕田机,garden cultivator,W29,0.9663361310958862
-1497,3,家用电器、工具或机器.,"household appliance, implement, or machine",W29,0.9666159152984619
+1497,3,家用电器、工具或机器,"household appliance, implement, or machine",W29,0.9666159152984619
 1497,3,锯(工业用),saw (industrial),W31,0.9446760416030884
 1497,4,手,hand,W29,0.8895483016967773
 1497,2,动物(无毒的)NEC,animal (nonvenomous) NEC,W64,0.9883057475090027
@@ -966,7 +966,7 @@
 1498,2,斧头,axe,W27,0.9436887502670288
 1498,2,干冰,dry ice,W93,0.9451915621757507
 1498,2,干草叉,pitchfork,W27,0.9582870006561279
-1498,2,干草起重机、割草机或耙草机.,"hay-derrick, -mover or -rake",W30,0.975261926651001
+1498,2,干草起重机、割草机或耙草机,"hay-derrick, -mover or -rake",W30,0.975261926651001
 1498,2,钢丝索(升降和传送装置用)NEC,wire (for lifting and transmission devices) NEC,W24,0.9659896492958069
 1498,3,农业操作,agricultural operations,W30,0.9086093306541443
 1498,2,割草机(动力的)(驾驶的),lawnmower (powered) (ridden),W28,0.9378234148025513
@@ -993,7 +993,7 @@
 1498,2,胡蜂(黄蜂),wasp(s),X23,0.9833451509475708
 1499,2,花园(果园、菜园),garden,,0.9353115558624268
 1499,3,叉子,fork,W27,0.8685501217842102
-1499,3,耕田机(动力的).,cultivator (powered),W29,0.9765779972076416
+1499,3,耕田机(动力的),cultivator (powered),W29,0.9765779972076416
 1499,4,行驶的,riding,W30,0.9471613168716431
 1499,2,滑轮(传送),pulley (block) (transmission),W24,0.9702737331390381
 1499,3,农业操作,agricultural operations,W30,0.986287534236908
@@ -1087,7 +1087,7 @@
 1501,3,金属(液体)(熔化的)NEC,metal (liquid) (molten) NEC,X18,0.9514442086219788
 1501,3,烤面包器,toaster,X15,0.9487276077270508
 1501,3,空气,air,X14,0.9125872850418091
-1501,3,来自(家用)(电)器具.,from appliance (electrical) (household),X15,0.9333293437957764
+1501,3,来自(家用)(电)器具,from appliance (electrical) (household),X15,0.9333293437957764
 1501,4,加热,heating,X16,0.9576242566108704
 1501,3,炉子(厨房的),stove (kitchen),X15,0.967333197593689
 1501,3,气体,gases,X14,0.8768895864486694
@@ -1151,7 +1151,7 @@
 1502,3,依法处置,legal intervention,Y35.3,0.9860114455223083
 1503,2,物质，热的 NEC,"substance, hot NEC",X19,0.960288405418396
 1503,3,熔化的(金属),molten (metal),X18,0.9614967703819275
-1503,2,蜥蜴(无毒的).,lizard (nonvenomous),W59,0.9901677370071411
+1503,2,蜥蜴(无毒的),lizard (nonvenomous),W59,0.9901677370071411
 1503,3,有毒的,venomous,X20,0.9771295189857483
 1503,2,洗衣机(动力的),washing-machine (powered),W29,
 1503,2,鲜黄色胡蜂,yellow jacket,X23,0.9560509920120239
@@ -1281,7 +1281,7 @@
 1510,1,畜挽车NEC(另见意外事故，运输),"animal-drawn vehicle NEC (see also Accident, transport)",V80.9,0.9640910029411316
 1510,0,跑，奔跑,Running,,0.9999338388442993
 1510,1,过度的,excessive,X50,0.9633113741874695
-1510,1,在火车、车辆或其他运动物体之前(未特指是意外或故意的).,"before train, vehicle or other moving object (unspecified whether accidental or intentional)",Y31,0.9975030422210693
+1510,1,在火车、车辆或其他运动物体之前(未特指是意外或故意的),"before train, vehicle or other moving object (unspecified whether accidental or intentional)",Y31,0.9975030422210693
 1510,2,描述为故意的、有目的的，自杀(企图),"stated as intentional, purposeful, suicide (attempt)",X81,0.9909569025039673
 1510,0,配错血，输血中,Mismatched blood in transfusion,Y65.0,0.9879851341247559
 1510,0,碰撞(意外的)NEC(另见意外事故，运输),"Collision (accidental) NEC (see also Accident, transport)",V89.9,0.9701370596885681
@@ -1324,8 +1324,8 @@
 1512,1,被他人造成的,inflicted by other person,,0.9996610283851624
 1512,2,描述为,stated as,,0.8937481641769409
 1512,3,不能确定是意外或故意的,undetermined whether accidental or intentional,Y28,0.9753972291946411
-1512,3,故意的，他杀(企图).,"intentional, homicide (attempt)",X99,0.9635154604911804
-1512,1,机器NEC(另见接触，与，按机器类型).,"machine NEC (see also Contact, with, by type of machine)",W31,0.9705381393432617
+1512,3,故意的，他杀(企图),"intentional, homicide (attempt)",X99,0.9635154604911804
+1512,1,机器NEC(另见接触，与，按机器类型),"machine NEC (see also Contact, with, by type of machine)",W31,0.9705381393432617
 1512,1,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y28,0.9776431322097778
 1512,1,他杀(企图),homicide (attempt),X99,0.987010657787323
 1512,1,依法,legal,,0.9841912388801575
@@ -1401,7 +1401,7 @@
 1515,2,金属(液体)(熔化的) NEC,metal (liquid) (molten) NEC,X18,0.9414035677909851
 1515,2,烤面包器,toaster,X15,0.9604926705360413
 1515,2,空气,air,X14,0.8989843726158142
-1515,2,炉子(厨房的).,stove (kitchen),X15,0.9791968464851379
+1515,2,炉子(厨房的),stove (kitchen),X15,0.9791968464851379
 1515,2,气体,gases,X14,0.8688424825668335
 1515,2,散热器,radiator,X16,0.9392858147621155
 1515,2,食物,food,X10,0.9719192981719971
@@ -1530,7 +1530,7 @@
 1520,0,事件，有害的,"Incident, adverse",,0.9995658993721008
 1520,1,装置,device,,0.9807071685791016
 1520,2,产科,obstetric,Y76,0.9151215553283691
-1520,2,耳鼻咽喉科学.,otorhinolaryngological,Y72,0.9856883883476257
+1520,2,耳鼻咽喉科学,otorhinolaryngological,Y72,0.9856883883476257
 1520,2,放射学,radiological,Y78,0.9616361856460571
 1520,2,妇科学,gynecological,Y76,0.9393503665924072
 1520,2,个人用,personal use,Y74,0.9119036197662354
@@ -1583,7 +1583,7 @@
 1521,0,鼠咬伤,Rat bite,W53,0.9846189022064209
 1521,0,树倒在或击中(意外地)(人员),Tree falling on or hitting (accidentally) (person),W20,0.991258442401886
 1521,0,衰竭，虚脱,Exhaustion,,0.9985248446464539
-1521,1,寒冷(另见暴露，寒冷).,"cold (see also Exposure, cold)",X31,0.9849619269371033
+1521,1,寒冷(另见暴露，寒冷),"cold (see also Exposure, cold)",X31,0.9849619269371033
 1521,1,热(另见热),heat (see also Heat),X30,0.9950777888298035
 1521,1,由于过度用力,due to excessive exertion,X50,0.9712569713592529
 1521,0,摔落，被,Fallen on by,,0.9954155087471008
@@ -1600,12 +1600,12 @@
 1521,2,自杀(企图)(另见自杀),suicide (attempt) (see also Suicide),X84,0.9622830748558044
 1521,1,打击(被),inflicted (by),,0.9858323931694031
 1521,2,执法机构在(试图)逮捕、平息骚乱、维护秩序的过程中(另见依法处置),"in course of arrest (attempted), suppression of disturbance, maintenance of order, by law-enforcement agents (see also Legal intervention)",Y35.7,0.9632470011711121
-1521,1,故意(加害)被其他人员(另见加害).,purposely (inflicted) by other person(s) (see also Assault),Y09,0.9941036701202393
+1521,1,故意(加害)被其他人员(另见加害),purposely (inflicted) by other person(s) (see also Assault),Y09,0.9941036701202393
 1522,1,加害(被),inflicted (by),,0.9909041523933411
 1522,2,其他人员,other person,,0.8768166899681091
 1522,3,描述为,stated as,,0.8535819053649902
 1522,4,不能确定是意外或故意的(另见损伤，描述为，不确定的),"undetermined whether accidental or intentional (see also Injury, stated as, undetermined)",Y34,0.958346962928772
-1522,4,故意的，他杀(企图)(另见加害).,"intentional, homicide (attempt) (see also Assault)",Y09,0.9659179449081421
+1522,4,故意的，他杀(企图)(另见加害),"intentional, homicide (attempt) (see also Assault)",Y09,0.9659179449081421
 1522,4,意外的,accidental,X59.9,0.8953847289085388
 1522,1,描述为,stated as,,0.9733750224113464
 1522,2,不能确定是意外还是故意造成的(被),undetermined whether accidentally or purposely inflicted (by),Y34,0.9875167012214661
@@ -1622,7 +1622,7 @@
 1522,3,悬吊,hanging,Y20,0.9563204050064087
 1522,3,淹溺,drowning,Y21,0.9829225540161133
 1522,3,窒息,suffocation,Y20,0.9652252197265625
-1522,3,自高处跌落.,falling from high place,Y30,0.9901557564735413
+1522,3,自高处跌落,falling from high place,Y30,0.9901557564735413
 1522,1,他杀(另见加害),homicide (see also Assault),Y09,0.9892754554748535
 1522,1,特指的原因 NEC,specified cause NEC,X58,0.9750146865844727
 1522,1,由于,"due to, in",,0.9757686853408813
@@ -1638,7 +1638,7 @@
 1523,0,塌方(引起窒息(被压)),"Cave-in (causing asphyxia, suffocation (by pressure))",W77,0.9721955060958862
 1523,1,不伴有窒息,without asphyxia or suffocation,W20,0.9906063079833984
 1523,1,地层表面移动或喷发引起的自然灾害,caused by cataclysmic earth surface movement or eruption,X36,0.9844709634780884
-1523,0,烫伤(意外的)(被)(由于)(在...中).,"Scald, scalding (accidental) (by) (from) (in)",X19,0.9733942747116089
+1523,0,烫伤(意外的)(被)(由于)(在...中),"Scald, scalding (accidental) (by) (from) (in)",X19,0.9733942747116089
 1523,1,被他人造成的,inflicted by other person,,0.9703294038772583
 1523,2,描述为,stated as,,0.8733202219009399
 1523,3,不能确定是意外或故意的,undetermined whether accidental or intentional,Y27,0.9539819955825806
@@ -1682,9 +1682,9 @@
 1524,2,建筑物(另见跳跃，从，高处),"structure (see also Jumped, from, high place)",W13,0.9795055389404297
 1524,3,着火的(无控制性火焰),burning (uncontrolled fire),X00,0.9592288136482239
 1524,2,小船(跳入水中，自愿地)，不伴有意外事故(小船)，伴有损伤(除外淹溺或沉没),"boat (into water) voluntarily, without accident (to boat), with injury (other than drowning or submersion)",W16,0.9706230163574219
-1524,3,伴有淹溺或沉没.,with drowning or submersion,W69,0.9896713495254517
+1524,3,伴有淹溺或沉没,with drowning or submersion,W69,0.9896713495254517
 1524,0,投掷酸(加害),Acid throwing (assault),X86,0.9880734086036682
-1524,0,推(意外的)(损伤)(用力过度).,"Pushed, pushing (accidental) (injury in)(overexertion)",X50,0.9821408987045288
+1524,0,推(意外的)(损伤)(用力过度),"Pushed, pushing (accidental) (injury in)(overexertion)",X50,0.9821408987045288
 1524,1,被其他人员(意外的),by other person(s) (accidental),W51,0.9817226529121399
 1524,2,伴有跌倒,with fall,W03,0.9502164721488953
 1524,2,由于蜂拥人群所致的(伴有跌倒),"as, or caused by, a crowd or human stampede (with fall)",W52,0.9774422645568848
@@ -1720,7 +1720,7 @@
 1526,2,火器(另见发射，按火器类型),"firearm (see also Discharge, by type of firearm)",W34,0.9856840968132019
 1526,2,机器(另见接触，与，按机器类型),"machine(ry) (see also Contact, with, by type of machine)",W31,0.991542398929596
 1526,2,意外的爆炸或压力容器破裂NEC,accidental explosion or rupture of pressure vessel NEC,W38,0.9886729121208191
-1526,1,自机器上、机器内坠落的，击中(另见接触，与，按机器类型).,"falling from, in, on, hitting, machinery (see also Contact, with, by type of machine)",W31,0.9919033050537109
+1526,1,自机器上、机器内坠落的，击中(另见接触，与，按机器类型),"falling from, in, on, hitting, machinery (see also Contact, with, by type of machine)",W31,0.9919033050537109
 1527,0,吸入,"Aspiration, Inhalation",W84,0.9697372913360596
 1527,1,过冷的物质，人造的,"excessively cold substance, man-made",W93,0.9629859328269958
 1527,1,粘痰，非新生儿(伴有呼吸道梗阻，窒息),"phlegm, not of newborn (with asphyxia, obstruction respiratory passage, suffocation)",W80,0.9857589602470398
@@ -1757,7 +1757,7 @@
 1528,2,描述为,stated as,,0.8933748006820679
 1528,3,不能确定是意外或故意的,undetermined whether accidental or intentional,Y20,0.975530743598938
 1528,3,故意的，他杀(企图),"intentional, homicide (attempt)",X91,0.9748640656471252
-1528,2,意外事件中.,in accidental circumstances,W76,0.9827280044555664
+1528,2,意外事件中,in accidental circumstances,W76,0.9827280044555664
 1528,1,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y20,0.9832178354263306
 1528,1,他杀(企图),homicide (attempt),X91,0.9412913918495178
 1528,1,依法处死,legal execution,Y35.5,0.9605264663696289
@@ -1793,7 +1793,7 @@
 1529,2,入,into,,0.8182287812232971
 1529,3,采石场(坑),quarry,W70,0.947157084941864
 1529,3,水 NEC,water NEC,W74,0.9410015344619751
-1529,4,自然(湖)(公海)(河)(溪).,natural (lake) (open sea) (river) (stream),W70,0.9580945372581482
+1529,4,自然(湖)(公海)(河)(溪),natural (lake) (open sea) (river) (stream),W70,0.9580945372581482
 1529,3,游泳池,swimming-pool,W68,0.97292160987854
 1529,3,浴缸,bathtub,W66,0.9379974603652954
 1529,1,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y21,0.9985347390174866
@@ -1871,7 +1871,7 @@
 1531,2,有毒的,venomous,X20,0.9787389636039734
 1531,1,响尾蛇,rattlesnake,X20,0.9862744808197021
 1531,1,眼镜蛇,cobra,X20,0.9710547924041748
-1531,1,有毒的(另见接触，与，按咬伤类型).,"venomous (see also Contact, with, by type of bite)",X29,0.9902218580245972
+1531,1,有毒的(另见接触，与，按咬伤类型),"venomous (see also Contact, with, by type of bite)",X29,0.9902218580245972
 1531,1,蜘蛛(有毒的),spider (venomous),X21,0.9889125823974609
 1531,2,无毒的,nonvenomous,W57,0.9876648783683777
 1531,0,液体(非腐蚀性)进入眼,Liquid (noncorrosive) in eye,W44,0.9998564720153809
@@ -1930,11 +1930,11 @@
 1533,2,伴有梗阻，窒息,"with asphyxia, obstruction, suffocation",W80,0.9699454307556152
 1533,3,呕吐物,vomitus,W78,0.9565087556838989
 1533,3,食物,food,W79,0.9336140751838684
-1533,2,鼻(不伴有梗阻，窒息).,"nose (without asphyxia, obstruction, suffocation)",W44,0.9706239104270935
+1533,2,鼻(不伴有梗阻，窒息),"nose (without asphyxia, obstruction, suffocation)",W44,0.9706239104270935
 1533,3,伴有梗阻，窒息,"with asphyxia, obstruction, suffocation",W80,0.9822713732719421
 1533,4,呕吐物,vomitus,W78,0.9489588141441345
 1533,4,食物,food,W79,0.9616499543190002
-1533,3,引起其他损伤.,causing other injury,W44,0.9571346640586853
+1533,3,引起其他损伤,causing other injury,W44,0.9571346640586853
 1533,1,气管,trachea,W44,0.9504326581954956
 1533,2,引起窒息 NEC,causing suffocation NEC,W80,0.9570428729057312
 1533,3,呕吐物,vomitus,W78,0.9668008089065552
@@ -1949,7 +1949,7 @@
 1533,2,伴有窒息，呼吸道压迫,"with asphyxia, compression of respiratory passage, suffocation",W80,0.9765251874923706
 1533,3,呕吐物,vomitus,W78,0.9808123707771301
 1534,2,口,mouth,W44,0.8598197102546692
-1534,3,伴有梗阻，窒息.,"with asphyxia, obstruction, suffocation",W80,0.9808414578437805
+1534,3,伴有梗阻，窒息,"with asphyxia, obstruction, suffocation",W80,0.9808414578437805
 1534,4,呕吐物,vomitus,W78,0.9584230184555054
 1534,2,咽,pharynx,W44,0.9422822594642639
 1534,3,伴有梗阻，窒息,"with asphyxia, obstruction, suffocation",W80,0.9445604085922241
@@ -2132,7 +2132,7 @@
 1539,2,热(过度的)(另见热),heat (excessive) (see also Heat),X30,0.9737540483474731
 1539,2,闪电NEC,lightning NEC,X33,0.9614831209182739
 1539,2,升降装置(另见接触，与，按升降装置的类型),"lifting device (see also Contact, with, by type of lifting device)",W24,0.9531331658363342
-1539,2,蒸汽(另见燃烧，蒸汽).,"steam (see also Burning, steam)",X13,0.9872918128967285
+1539,2,蒸汽(另见燃烧，蒸汽),"steam (see also Burning, steam)",X13,0.9872918128967285
 1539,2,着火(另见着火),ignition (see also Ignition),X09,0.9820705056190491
 1539,2,自然因素NEC,natural factor NEC,X58,0.9569692015647888
 1539,1,运输(涉及损伤)(另见陆地运输意外事故表),transport (involving injury to) (see also Table of land transport accidents),V99,0.9911317229270935
@@ -2154,7 +2154,7 @@
 1539,5,司机,driver,V39.4,0.8758814930915833
 1540,4,脚踏车,pedal cycle,V31,0.9088686108589172
 1540,4,两轮或三轮机动车,two- or three-wheeled motor vehicle,V32,0.9444034099578857
-1540,4,小汽车、轻型货车或篷车.,"car, pick-up truck or van",V33,0.9773514866828918
+1540,4,小汽车、轻型货车或篷车,"car, pick-up truck or van",V33,0.9773514866828918
 1540,4,行人,pedestrian,V30,0.9254661798477173
 1540,4,畜挽车,animal-drawn vehicle,V36,0.9655155539512634
 1540,3,特指的 NEC,specified NEC,V39.8,0.9739320874214172
@@ -2274,7 +2274,7 @@
 1544,4,非交通性,nontraffic,V79.2,0.9510900378227234
 1544,5,乘客,passenger,V79.1,0.9362936615943909
 1544,5,司机,driver,V79.0,0.9131544828414917
-1544,4,公共汽车或重型运输车.,bus or heavy transport vehicle,V74,0.9742183089256287
+1544,4,公共汽车或重型运输车,bus or heavy transport vehicle,V74,0.9742183089256287
 1544,4,固定或静止的物体,fixed or stationary object,V77,0.9497429132461548
 1544,4,火车或铁路车辆,railway train or vehicle,V75,0.9416064023971558
 1544,4,交通性,traffic,V79.6,0.9191395044326782
@@ -2445,7 +2445,7 @@
 1548,5,司机,driver,V49.4,0.9256319999694824
 1548,4,脚踏车,pedal cycle,V41,0.9947324395179749
 1548,4,两轮或三轮机动车,two- or three-wheeled motor vehicle,V42,0.9491061568260193
-1548,4,小汽车、轻型货车或篷车.,"car, pick-up truck or van",V43,0.9590891599655151
+1548,4,小汽车、轻型货车或篷车,"car, pick-up truck or van",V43,0.9590891599655151
 1548,4,行人,pedestrian,V40,0.9121668934822083
 1548,4,畜挽车,animal-drawn vehicle,V46,0.9922378659248352
 1549,3,特指的 NEC,specified NEC,V49.8,0.9456505179405212
@@ -2594,7 +2594,7 @@
 1553,2,毯子,blanket,W75,0.9931508302688599
 1553,2,特指的方式 NEC,specified means NEC,W83,0.9726370573043823
 1553,2,围兜,bib,W76,0.9483475089073181
-1553,2,物质或物体，除外食物或呕吐物.,material or object except food or vomitus,W80,0.9866610765457153
+1553,2,物质或物体，除外食物或呕吐物,material or object except food or vomitus,W80,0.9866610765457153
 1553,2,雪崩,avalanche,X36,0.9305703639984131
 1553,2,异物，除外食物或呕吐物,"foreign body, except food or vomitus",W80,0.9749584197998047
 1553,2,在意外事件中,in accidental circumstances,W84,0.9818484783172607
@@ -2611,7 +2611,7 @@
 1554,2,冷藏库,refrigerator,W81,0.9854305982589722
 1554,2,塑料袋(在意外事件中),plastic bag (in accidental circumstances),W83,0.9647209644317627
 1554,3,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y20,0.9746702909469604
-1554,3,他杀(企图).,homicide (attempt),X91,0.931074857711792
+1554,3,他杀(企图),homicide (attempt),X91,0.931074857711792
 1554,3,自己造成的(未特指是意外或故意的),self-inflicted (unspecified whether accidental or intentional),Y20,0.9555686116218567
 1554,4,描述为故意的、有目的的，自杀(企图),"stated as intentional, purposeful, suicide (attempt)",X70,0.9582321047782898
 1554,4,在意外的事件中,in accidental circumstances,W83,0.9897438883781433
@@ -2704,7 +2704,7 @@
 1556,2,自杀(企图),suicide (attempt),X83,0.9791396856307983
 1556,0,坠落，倒塌-另见跌落,Fall,,0.9938552975654602
 1556,1,大楼,building,W20,0.994793176651001
-1556,2,着火的(无控制性火焰).,burning (uncontrolled fire),X00,0.9831147789955139
+1556,2,着火的(无控制性火焰),burning (uncontrolled fire),X00,0.9831147789955139
 1556,1,建筑物,structure,W20,0.9938333034515381
 1556,2,着火的(无控制性火焰),burning (uncontrolled fire),X00,0.9834117889404297
 1556,1,木材,timber,W20,0.9301868081092834
@@ -2754,7 +2754,7 @@
 1557,2,热的物体或蒸气,"hot object, steam or vapor",X77,0.9666001200675964
 1558,1,热的物体,hot object,X77,0.9761351346969604
 1558,1,射击(另见发射，按火器类型，自杀),"shooting (see also Discharge, by type of firearm, suicide)",X74,0.993578314781189
-1558,1,躺在运动物体、火车、车辆之前.,"lying before moving object, train, vehicle",X81,0.9746161699295044
+1558,1,躺在运动物体、火车、车辆之前,"lying before moving object, train, vehicle",X81,0.9746161699295044
 1558,1,烫伤,scald,X77,0.9439178109169006
 1558,1,特指的方式 NEC,specified means NEC,X83,0.9739149808883667
 1558,1,跳(下),jumping,,0.9311408400535583
@@ -2781,7 +2781,7 @@
 1558,2,地雷,land-mine,Y36.2,0.9208171367645264
 1558,2,地雷(陆地的),mine (land),Y36.2,0.9569470286369324
 1558,3,水中(水雷),marine,Y36.0,0.9726014137268066
-1558,3,在海上或在港口内.,at sea or in harbor,Y36.0,0.9834064245223999
+1558,3,在海上或在港口内,at sea or in harbor,Y36.0,0.9834064245223999
 1558,2,飞行器,aircraft,Y36.1,0.9760345220565796
 1558,2,海军基地炮弹,sea-based artillery shell,Y36.0,0.9788614511489868
 1558,2,核(武器),nuclear (weapon),Y36.5,0.9727997183799744

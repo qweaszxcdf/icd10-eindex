@@ -53,3 +53,9 @@ test("printed Fall rows retain paired English, code, and parent (1548 / PDF 1556
     assert.equal(record.parent, fall.index);
   }
 });
+
+test("incline and ramp fall wording retains the printed qualifier", () => {
+  const record = row(1481, "incline, ramp (involving ice or snow)", "W10");
+  assert.equal(record.name_zh, "斜坡、斜道(涉及冰或雪)");
+  assert.equal(record.level, 2);
+});

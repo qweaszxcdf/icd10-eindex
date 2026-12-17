@@ -100,10 +100,10 @@ test("verified bilingual references open the same real destination in both build
     for (const bundle of [script, original]) {
       const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
       const samples = [
-        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "第 1510 页"],
-        [/^Strangling /u, "Strangulation (accidental)", "W76", "第 1498 页"],
-        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "第 1502 页"],
-        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "第 1469 页"],
+        [/^Flash burns from explosion/u, "Blowing up, Explosion", "W40", "页1510"],
+        [/^Strangling /u, "Strangulation (accidental)", "W76", "页1498"],
+        [/^person\(s\).*see also Collision, pedestrian/u, "pedestrian (conveyance)", "W51", "页1502"],
+        [/^Electrocution \(accidental\)/u, "electric (current)", "W87", "页1469"],
       ];
       for (const [sourceName, destName, code, page] of samples) {
         const source = rows.findIndex(r => sourceName.test(r.name_en));
@@ -120,6 +120,25 @@ test("verified bilingual references open the same real destination in both build
         assert.match(app.count(), /精准定位/u);
         assert.equal(app.url().searchParams.get("focus"), String(dest));
         assert.match(app.html(), new RegExp("code=" + code + '"', "u"));
+      }
+      const firearm = rows.findIndex(r => r.page === 1484 && r.name_en === "firearm NEC" && r.code === "W34");
+      const homicide = rows.findIndex(r => r.parent === firearm && r.name_en === "homicide (attempt)" && r.code === "X95");
+      assert.ok(firearm >= 0 && homicide >= 0);
+      assert.equal(rows[rows[firearm].parent].name_en, "Discharge (accidental)");
+      for (const [sourceText, target] of [
+        ["homicide (attempt) (see also Discharge, firearm, by type, homicide)", homicide],
+        ["airgun (see also Discharge, firearm)", firearm],
+      ]) {
+        const source = rows.findIndex(r => r.name_en === sourceText);
+        assert.ok(source >= 0);
+        const app = open("", bundle);
+        app.click(source, "data-pos");
+        const title = app.html().split('<div><a class="code"', 1)[0];
+        assert.equal((title.match(new RegExp('data-focus-position="' + target + '"', "gu")) || []).length, 2, title);
+        app.click(target, "data-focus-position");
+        assert.equal(app.url().searchParams.get("focus"), String(target));
+        assert.match(app.html(), /<div class="page">页1476<\/div>/u);
+        assert.match(app.html(), new RegExp('class="code" href="[^"]*code=' + rows[target].code + '"', "u"));
       }
       const struck = rows.findIndex(r => r.page === 1491 && r.name_zh === "击中(意外地)，被");
       const duplicate = rows.findIndex(r => r.page === 1555 && r.name_en === "Struck (accidentally) by");

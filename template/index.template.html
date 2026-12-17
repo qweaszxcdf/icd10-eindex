@@ -628,6 +628,13 @@ function locateReferenceTarget(target, sourcePosition = -1) {
   }
   const scopedReference = [
     {
+      from: [1519, 1, "X95", "homicide (attempt) (see also Discharge, firearm, by type, homicide)"],
+      phrases: ["发射，火器，按类型，他杀", "Discharge, firearm, by type, homicide"],
+      to: [1484, 2, "X95", "homicide (attempt)", "他杀(企图)"],
+      parent: "firearm NEC",
+      root: "Discharge (accidental)"
+    },
+    {
       from: [1516, 1, "X97", "homicide (attempt) (see also Assault, burning)"],
       phrases: ["加害，燃烧", "Assault, burning"],
       to: [1494, 1, "X97", "burning, burns (by fire) NEC", "燃烧[腐蚀](被火) NEC"],
@@ -954,7 +961,7 @@ function restoreNavigation() {
   showEntry(query, focus, witness);
 }
 
-function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `第 ${r.page - 8} 页` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } 
+function card(pos, terms) { const r = DATA[pos]; return `<article class="card">${breadcrumb(pos)}<div class="title-row"><div class="zh">${whoName(r, "name_zh", terms)}</div><div class="page">${r.page ? `页${r.page - 8}` : ""}</div>${renderReport(pos)}</div><div class="en">${whoName(r, "name_en", terms)}</div><div>${whoCode(r, terms)}${whoDate(r)}<span class="level">层级 ${r.level}</span></div>${children(r)}</article>` } function renderReport(pos) { return `<button class="card-feedback" type="button" data-feedback-position="${pos}">Report</button>` } 
 function render() {
   const raw = q.value.trim();
   const query = parseSearch(raw);
