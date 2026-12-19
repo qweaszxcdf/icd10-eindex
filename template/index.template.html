@@ -503,8 +503,8 @@ function parseSearch(raw) {
 // 页1459–1553: these place-of-occurrence categories are printed with .- in the bilingual index.
 // Keep the list explicit: a concrete subcategory or historical alias must never gain that suffix.
 const printedPlaceCategories = new Set([
-  "w00 w01 w02 w03 w04 w05 w06 w07 w08 w09 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w64 w65 w66 w67 w68 w69 w70 w73 w74 w75 w76 w77 w78 w79 w80 w81 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w99",
-  "x00 x01 x02 x03 x04 x05 x06 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x35 x36 x37 x38 x39 x47 x49 x50 x51 x52 x53 x54 x57 x58 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x80 x81 x82 x83 x84 x85 x86 x87 x89 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99",
+  "w00 w01 w02 w03 w04 w05 w06 w07 w08 w09 w10 w11 w12 w13 w14 w15 w16 w17 w18 w19 w20 w21 w22 w23 w24 w25 w26 w27 w28 w29 w30 w31 w32 w33 w34 w35 w36 w37 w38 w39 w40 w41 w42 w43 w44 w45 w46 w49 w50 w51 w52 w53 w54 w55 w56 w57 w58 w59 w60 w64 w65 w66 w67 w68 w69 w70 w73 w74 w75 w76 w77 w78 w79 w80 w81 w83 w84 w85 w86 w87 w88 w89 w90 w91 w92 w93 w94 w99",
+  "x00 x01 x02 x03 x04 x05 x06 x08 x09 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x47 x49 x50 x51 x52 x53 x54 x57 x58 x70 x71 x72 x73 x74 x75 x76 x77 x78 x79 x80 x81 x82 x83 x84 x85 x86 x87 x88 x89 x90 x91 x92 x93 x94 x95 x96 x97 x98 x99",
   "y00 y01 y02 y03 y04 y05 y08 y09 y20 y21 y22 y23 y24 y25 y26 y27 y28 y29 y30 y31 y32 y33 y34",
 ].join(" ").split(" "));
 function searchScore(row, { words, codes, normalized }) {
@@ -570,6 +570,7 @@ for (const { phrases, label, chinese, parent, grandparentChinese, grandparent, c
   { phrases: ["Legal intervention", "依法处置"], label: "intervention (by)(injury from)", parent: "Legal", code: "Y35.7", page: 1532, level: 1 },
   { phrases: ["Injury", "损伤"], label: "Injury, injured (accidental(ly)) NEC", code: "X59.9", page: 1521, level: 0 },
   { phrases: ["Burn", "燃烧"], label: "Burn, burned, burning (accidental) (by) (from) (on)", code: "X09", page: 1514, level: 0 },
+  { phrases: ["Discharge, by type of firearm", "发射，按火器类型"], label: "Discharge (accidental)", chinese: "发射(意外的)", code: "", page: 1484, level: 0 },
   { phrases: ["Discharge, handgun", "发射，手枪"], label: "pistol, handgun (see also Discharge, handgun)", parent: "Discharge (accidental)", code: "W32", page: 1484, level: 1 },
   { phrases: ["War operations, explosion", "作战行动，爆炸"], label: "explosion (artillery shell) (breech-block) (cannon block)", parent: "War operations (during hostilities)(injury) (by) (in)", code: "Y36.2", page: 1558, level: 1 },
   { phrases: ["Foreign body, aspiration", "Foreign body, object or material, aspiration", "异物，误吸", "异物，进入"], label: "aspiration (without asphyxia, obstruction of respiratory passage, suffocation)", parent: "Foreign body, object or material (entrance into (accidental))", code: "W44", page: 1532, level: 1 },
@@ -886,6 +887,7 @@ function whoName(row, key, terms, linkTag = "button") {
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
 function codeEditionNote(row) {
+  if (row.editionSupplement === "venomous-bite-fifth-edition") return '<span class="edition-note">中文版此行 X29；WHO 英文第 5 版（2016）此行列 X25。</span>';
   if (row.editionSupplement === "vehicle-fifth-edition") return '<span class="edition-note">中文版原栏 V89.3；WHO 英文第 5 版（2016）为 V89.9。</span>';
   if (row.editionSupplement === "rickshaw-fifth-edition") return '<span class="edition-note">中文版原栏 V09.9；WHO 英文第 5 版（2016）此行未列编码。</span>';
   return row.editionSupplement === "reservoir-fifth-edition"

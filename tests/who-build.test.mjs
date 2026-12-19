@@ -33,6 +33,14 @@ test("the real root build applies the audited changes, preserves the source and 
     assert.ok(aspiration.slice(1).every(row => !row.who.date));
     const original = build(["--original"]);
     assert.equal(original.length, plan.counts.original);
+    const rider = rows => rows.filter(r => r.name_en.includes("being ridden") && r.name_zh.includes("被驱赶"));
+    assert.equal(rider(original).length, 23);
+    assert.equal(rider(merged).length, 23);
+    assert.ok(rider(original).every(r => !r.display_zh));
+    for (const r of rider(merged)) {
+      assert.equal(r.display_zh, r.name_zh.replace("不被驱赶", "无人骑乘").replace("被驱赶", "有人骑乘"));
+      assert.equal(r.display_zh.includes("无人骑乘"), r.name_en.includes("not being ridden"));
+    }
     // Printed p1504 and p1547: right-column bleed and 一 mistaken for a dash.
     for (const rows of [original, merged]) {
       // Printed pp1534–1535: the two cable-car subtrees have distinct parents.
@@ -74,9 +82,13 @@ test("the real root build applies the audited changes, preserves the source and 
     const added = merged.filter(row => row.who?.action === "append");
     assert.equal(added.length, 84);
     assert.ok(added.every(row => row.confidence === null));
-    assert.deepEqual(merged.filter(row => row.who?.action !== "append").map(row => row.confidence),
-      original.map(row => row.confidence));
-    assert.equal(merged.length, plan.counts.active + plan.counts.retired);
+    const nonAppended = merged.filter(row => row.who?.action !== "append" && !row.editionOnly);
+    const moved = new Set([0.9716626405715942, 0.9526557922363281, 0.9774422645568848, 0.9096864461898804]);
+    for (const src of [original,nonAppended]) assert.equal(src.filter(r=>moved.has(r.confidence)).length,4);
+    const stable = src => src.filter(r=>!moved.has(r.confidence)).map(r=>r.confidence);
+    assert.deepEqual(stable(nonAppended),stable(original));
+    assert.equal(merged.filter(row => row.editionOnly).length, 1);
+    assert.equal(merged.length, plan.counts.active + plan.counts.retired + 1);
     assert.equal(merged.filter(row => row.who?.action === "delete").length, plan.counts.retired);
     assert.ok(merged.some(row => row.who?.action === "append" && row.page === null && row.who.date));
     for (const op of plan.operations.filter(op => op.op !== "append")) {

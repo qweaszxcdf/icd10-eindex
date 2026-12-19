@@ -626,7 +626,7 @@
 1487,3,食物，任何类型,"food, any type",W44,0.9873635768890381
 1487,3,异物(任何),foreign body (any),W44,0.969170868396759
 1488,1,咽,pharynx,,0.9435334205627441
-1488,2,由,by,,
+1488,2,被,by,,
 1488,3,呕吐物,vomitus,W78,0.9224507808685303
 1488,3,食物，任何类型,"food, any type",W79,0.9531525373458862
 1488,3,物质或物体，除外食物或呕吐物,material or object except food or vomitus,W80,0.9529656171798706
@@ -673,7 +673,7 @@
 1489,1,医疗或手术操作引起的意外[医疗]事故,"medical or surgical procedure, resulting from misadventure",Y88.1,0.9935628771781921
 1489,1,依法处置,legal intervention,Y89.0,0.9782964587211609
 1489,1,意图不确定事件(分类于Y10-Y34),event of undetermined intent (classifiable to Y10-Y34),Y87.2,0.996525228023529
-1489,1,意外[医疗]事故，病人在医疗或手术操作中的(分类于Y60-Y69),misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69),Y88.1,0.9741676449775696
+1489,1,意外[医疗]事故，病人在医疗或手术操作中的(分类于Y60-T69),misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69),Y88.1,0.9741676449775696
 1489,1,意外事故 NEC(分类于W00-X59),accident NEC (classifiable to W00-X59),Y86,0.9622111916542053
 1490,1,有害事件，与诊断或治疗中使用的装置有关(分类于Y70-Y82),adverse incident associated with medical device in diagnostic or therapeutic use (classifiable to Y70-Y82),Y88.2,0.9894804954528809
 1490,1,运输意外事故，除外机动车,"transport accident, except motor vehicles",Y85.9,0.9933860301971436
@@ -1040,12 +1040,12 @@
 1500,2,金环蛇,krait,X20,0.9223465323448181
 1500,2,金属，热的(液体)(熔化的) NEC,"metal, hot (liquid) (molten) NEC",X18,0.968189537525177
 1500,2,锯,saw,W27,0.9036781787872314
+1500,2,锯床，金属,"sawing machine, metal",W31,0.9716626405715942
 1500,3,带(工业用),band (industrial),W31,0.9746193289756775
 1500,3,链,chain,W29,0.945776641368866
 1500,3,手,hand,W27,0.8748730421066284
 1500,4,动力的,powered,W29,0.9378069043159485
 1500,3,台(工业用),bench (industrial),W31,0.9224802851676941
-1500,2,锯床，金属,"sawing machine, metal",W31,0.9716626405715942
 1500,2,挖掘机(固定使用中的),excavating machine (in stationary use),W31,0.9897661805152893
 1500,2,烤面包器(热的),toaster (hot),X15,0.933626115322113
 1500,2,燃气轮机,gas turbine,W31,0.9761863350868225
@@ -1355,20 +1355,20 @@
 1514,1,被他人造成的,inflicted by other person,,0.998954176902771
 1514,2,描述为,stated as,,0.8138807415962219
 1514,3,不能确定是意外或故意的,undetermined whether accidental or intentional,Y26,0.9770890474319458
-1514,4,被热物体或热蒸气,"by hot objects, hot vapor, or steam",Y27,0.969286322593689
+1514,3,被热物体或热蒸气,"by hot objects, hot vapor, or steam",Y27,0.969286322593689
 1514,3,故意的，他杀(企图),"intentional, homicide (attempt)",X97,0.9840556383132935
 1514,4,被热物体或热蒸气,"by hot objects, hot vapor, or steam",X98,0.9658038020133972
 1514,1,床垫,mattress,X08,0.9887921810150146
 1514,1,床上用品,bedlinen,X08,0.9889735579490662
 1514,1,炊具(热的),cooker (hot),X15,0.9670288562774658
 1514,1,打火机(雪茄)(香烟)(另见暴露，火),"lighter (cigar) (cigarette) (see also Exposure, fire)",X08,0.9795685410499573
+1514,2,无控制的,uncontrolled,X01,0.9526557922363281
 1514,1,灯(火焰)(另见暴露，火),"lamp (flame) (see also Exposure, fire)",X08,0.9870710968971252
 1514,1,电加热器,hotplate,X15,0.9529685378074646
 1514,1,电热毯,electric blanket,X16,0.9973269701004028
 1514,1,发动机(热的),engine (hot),X17,0.9897524118423462
 1514,1,工具(热的),tool (hot),X17,0.9961519241333008
 1514,1,篝火、帐篷失火(受控制的),"bonfire, campfire (controlled)",X03,0.9920775890350342
-1514,2,无控制的,uncontrolled,X01,0.9526557922363281
 1514,1,焊枪(另见暴露，火),"torch, welding (see also Exposure, fire)",X08,0.9838873147964478
 1514,1,壶(热的),kettle (hot),X15,0.9923986196517944
 1514,1,化学性(外部的)(内部的),chemical (external) (internal),X49,0.9796276688575745
@@ -1691,11 +1691,11 @@
 1524,0,推(意外的)(损伤)(用力过度),"Pushed, pushing (accidental) (injury in)(overexertion)",X50,0.9821408987045288
 1524,1,被其他人员(意外的),by other person(s) (accidental),W51,0.9817226529121399
 1524,2,伴有跌倒,with fall,W03,0.9502164721488953
-1524,2,由于蜂拥人群所致的(伴有跌倒),"as, or caused by, a crowd or human stampede (with fall)",W52,0.9774422645568848
 1524,2,到运动物体、火车、车辆之前,"before moving object, train, vehicle",,0.9435755014419556
 1524,3,描述为,stated as,,0.8869830965995789
 1524,4,不能确定是意外还是故意造成的,undetermined whether accidentally or purposely inflicted,Y33,0.9523952007293701
 1524,4,故意的，他杀(企图),"intentional, homicide (attempt)",Y02,0.9778918623924255
+1524,2,由于蜂拥人群所致的(伴有跌倒),"as, or caused by, a crowd or human stampede (with fall)",W52,0.9774422645568848
 1524,2,从,from,,
 1524,3,高处 NEC,high place NEC,,0.9006085395812988
 1524,4,描述为,stated as,,0.9973978400230408
@@ -1747,7 +1747,6 @@
 1527,1,气压(任何),air pressure (any),W94,0.9752867221832275
 1527,1,旅行,travel,X51,0.9804840087890625
 1527,1,热(的)(过度的)(另见热),heat (excessive) (see also Heat),X30,0.982361912727356
-1527,1,热的,hot,,
 1527,2,地方(另见热),place (see also Heat),X30,0.9801937937736511
 1527,2,天气,weather,X30,0.9117361903190613
 1527,1,晚期-见后遗症,late – see Sequelae,,0.961143970489502
@@ -1942,7 +1941,7 @@
 1533,1,气管,trachea,W44,0.9504326581954956
 1533,2,引起窒息 NEC,causing suffocation NEC,W80,0.9570428729057312
 1533,3,呕吐物,vomitus,W78,0.9668008089065552
-1533,3,食物,food,W79,0.9465116858482361
+1533,4,食物,food,W79,0.9465116858482361
 1533,1,食管(引起损伤或梗阻),"esophagus, oesophagus (causing injury or obstruction)",W44,0.9906129837036133
 1533,2,引起气管压迫伴有呼吸阻断或梗阻,causing compression of trachea with interruption or obstruction of respiration,W80,0.9778152704238892
 1533,1,食入,ingestion,W44,0.9685628414154053
@@ -2463,7 +2462,7 @@
 1549,4,被驱赶的动物或畜挽车,animal being ridden or animal-drawn vehicle,V06,0.9713670015335083
 1549,4,车辆,vehicle,V09.9,0.9335801601409912
 1549,5,非机动,nonmotor,V06,0.9742880463600159
-1549,5,机动车,motor,,
+1549,5,机动,motor,,
 1549,6,非交通性,nontraffic,V09.0,0.9431293606758118
 1549,6,交通性,traffic,V09.2,0.9567705392837524
 1549,5,畜挽,animal-drawn,V06,0.9223353266716003
@@ -2504,7 +2503,7 @@
 1550,1,酒精,alcohol,,0.9616901278495789
 1550,2,血中存在，但水平未特指,"presence in blood, but level not specified",Y90.9,0.987608790397644
 1550,2,血中水平,blood level,,0.8295602202415466
-1550,3,低于20mg/100ml,under 20mg/100ml,Y90.0,0.966746985912323
+1550,3,低于20mg/100ml,20mg/100ml,Y90.0,0.966746985912323
 1550,3,20–39 mg/100 ml,20-39mg/100ml,Y90.1,0.94939786195755
 1550,3,40-59mg/100ml,40-59mg/100ml,Y90.2,0.9409786462783813
 1550,3,60-79mg/100ml,60-79mg/100ml,Y90.3,0.9567546844482422
@@ -2512,7 +2511,7 @@
 1550,3,100-119mg/100ml,100-119mg/100ml,Y90.5,0.973555862903595
 1550,3,120-199mg/100ml,120-199mg/100ml,Y90.6,0.9471198916435242
 1550,3,200-239mg/100ml,200-239mg/100ml,Y90.7,0.9703112840652466
-1550,3,240mg/100ml或以上,240mg/100ml or more,Y90.8,0.9398922324180603
+1550,3,240mg/100ml或以上,240 mg/100ml,Y90.8,0.9398922324180603
 1550,2,影响，未特指的,"involvement, unspecified",Y91.9,0.964945912361145
 1550,2,中毒,intoxication,Y91.9,0.9811082482337952
 1550,3,轻度,mild,Y91.0,0.9682324528694153
@@ -2779,7 +2778,6 @@
 1558,1,暴露于电离辐射，由于核爆炸,exposure to ionizing radiation from nuclear explosion,Y36.5,0.995619535446167
 1558,1,爆炸(空中)(效应),blast(air)(effects),Y36.2,0.9982051253318787
 1558,2,由于核爆炸,from nuclear explosion,Y36.5,0.9662976264953613
-1558,2,水下,underwater,Y36.0,0.9096864461898804
 1558,1,爆炸(炮弹)(枪闩)(炮闩),explosion (artillery shell) (breech-block) (cannon block),Y36.2,0.9755749702453613
 1558,2,发射物(爆炸性)NEC(另见作战行动，发射物),"missile (explosive) NEC (see also War operations, missile)",Y36.2,0.969353973865509
 1558,2,地雷,land-mine,Y36.2,0.9208171367645264
@@ -2792,6 +2790,7 @@
 1558,2,军火(意外的)(用于战争)(仓库)(工厂),munitions (accidental) (being used in war) (dump) (factory),Y36.2,0.9592547416687012
 1558,2,深水炸弹,depth-charge,Y36.0,0.9666771292686462
 1558,2,手榴弹,grenade,Y36.2,0.9628642797470093
+1558,2,水下,underwater,Y36.0,0.9096864461898804
 1558,2,水中武器,marine weapon,Y36.0,0.9720172882080078
 1558,2,损伤，被碎片，由于,injury by fragments from,Y36.2,0.9720015525817871
 1559,2,停止敌对行动后的，战争中设置的炸弹、地雷,"after cessation of hostilities of bomb, mine placed in war",Y36.8,0.9650482535362244

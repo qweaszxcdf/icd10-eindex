@@ -1,3 +1,4 @@
+import { applyRiderTranslations } from "./rider-translations.mjs";
 import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -59,6 +60,7 @@ function normalize(rows) {
     confidence: number(r.confidence, "confidence", i + 2, { min: 0, max: 1 }),
     parent: null, children: [],
     ...(r.who ? { who: r.who } : {}),
+    ...(r.editionOnly ? { editionOnly: true } : {}),
   }));
 }
 
@@ -140,6 +142,10 @@ function supplementFifthEdition(records) {
     if (row.code === "W93" && row.page === 1527 && row.name_en === "liquid air, hydrogen, nitrogen") {
       row.display_zh = "液态空气、氢、氮";
     }
+    if (!row.who && row.page === 1531 && row.level === 1 && row.code === "X29" &&
+        row.name_en === "venomous (see also Contact, with, by type of bite)" && parent?.name_en === "Bite, bitten by") {
+      row.editionSupplement = "venomous-bite-fifth-edition";
+    }
     if (!row.who && row.page === 1530 && row.level === 2 && row.name_zh === "水库" &&
         row.name_en === "reservoir" && row.code === "" &&
         parent?.page === 1530 && parent.name_en === "in" &&
@@ -155,9 +161,49 @@ const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.
 if (!template.includes(PLACEHOLDER)) throw new Error(`模板缺少 ${PLACEHOLDER}`);
 const parsed = parseCsv(csvText);
 const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
+// Explicitly undated discrepancies between the bilingual book and WHO fifth edition.
+function applyFifthEditionStructure(rows) {
+  // Four source lines were moved by a previous WHO-driven ordering pass.
+  // Restore their printed locations in the CSV and apply only to the fifth-edition view.
+  const placeBefore = (page, identity, anchor) => {
+    const from = rows.findIndex(r => r.image_page === page && r.confidence === identity);
+    if (from < 0) throw new Error("Missing printed row: " + identity);
+    const [row] = rows.splice(from, 1);
+    const to = rows.findIndex(r => r.image_page === page && r.confidence === anchor);
+    if (to < 0) throw new Error("Missing fifth-edition anchor: " + anchor);
+    rows.splice(to, 0, row);
+  };
+  placeBefore("1500", "0.9716626405715942", "0.9897661805152893");
+  placeBefore("1514", "0.9526557922363281", "0.9838873147964478");
+  placeBefore("1524", "0.9774422645568848", "0.9435755014419556");
+  placeBefore("1558", "0.9096864461898804", "0.9755749702453613");
+  const hotObject = rows.find(r => r.image_page === "1514" && r.confidence === "0.969286322593689" && r.code === "Y27");
+  if (hotObject?.level !== "3") throw new Error("Unexpected printed hot-object hierarchy");
+  // Avoid mutating the input row object shared with the WHO projection.
+  rows[rows.indexOf(hotObject)] = { ...hotObject, level: 4 };
+  const place = rows.findIndex(r => r.image_page === "1527" && r.level === "2" && r.english === "place (see also Heat)" && r.code === "X30");
+  if (place < 1 || rows[place-1].english !== "heat (excessive) (see also Heat)" ||
+      rows[place+1].english !== "weather" || rows[place+1].code !== "X30") throw new Error("Unmatched hot/place/weather source");
+  rows.splice(place, 0, { image_page: null, level: 1, chinese: "热的", english: "hot", code: "", confidence: null, editionOnly: true });
+  const food = rows.findIndex(r => r.image_page === "1533" && r.confidence === "0.9465116858482361" && r.level === "4" && r.english === "food" && r.code === "W79");
+  if (food < 3 || rows[food-3].english !== "trachea" || rows[food-2].english !== "causing suffocation NEC" ||
+      rows[food-1].english !== "vomitus") throw new Error("Unmatched trachea source");
+  rows[food] = { ...rows[food], level: 3 };
+  for (const r of rows) {
+    // The earlier machine transcription supplied "funicular". The fifth-edition
+    // line is verified; the accents in the Chinese book await direct image review.
+    if (r.image_page === "1542" && r.confidence === "0.9587429165840149" && r.english === "funicular" && r.code === "V98") r.english = "téléférique";
+    if (r.image_page === "1489" && r.code === "Y88.1" && r.english.includes("Y60–Y69") && r.chinese.includes("Y60-T69")) {
+      r.chinese = r.chinese.replace("Y60-T69", "Y60-Y69");
+    }
+    if (r.image_page === "1550" && r.code === "Y90.0" && r.english === "20mg/100ml") r.english = "under 20mg/100ml";
+    if (r.image_page === "1550" && r.code === "Y90.8" && r.english === "240 mg/100ml") r.english = "240mg/100ml or more";
+  }
+}
+if (!original) applyFifthEditionStructure(rows);
 const data = hierarchy(normalize(rows));
 applyChineseDisplayCorrections(data);
-if (!original) supplementFifthEdition(data);
+if (!original) { supplementFifthEdition(data); applyRiderTranslations(data); }
 const output = template.replace(PLACEHOLDER, inline(data));
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
 const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));

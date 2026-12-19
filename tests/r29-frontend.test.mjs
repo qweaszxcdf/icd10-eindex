@@ -121,6 +121,16 @@ test("verified bilingual references open the same real destination in both build
         assert.equal(app.url().searchParams.get("focus"), String(dest));
         assert.match(app.html(), new RegExp("code=" + code + '"', "u"));
       }
+      const root = rows.findIndex(r => r.page === 1484 && r.level === 0 && r.name_en === "Discharge (accidental)" && r.code === "");
+      assert.ok(root >= 0);
+      const generic = rows.flatMap((r, i) => r.name_en.endsWith("(see also Discharge, by type of firearm)") ? [i] : []);
+      assert.equal(generic.length, 9);
+      const genericApp = open("", bundle);
+      for (const i of generic) {
+        genericApp.click(i, "data-pos");
+        const title = genericApp.html().split("</article>", 1)[0].split('<div><a class="code"', 1)[0];
+        assert.equal(title.split('data-focus-position="' + root + '"').length - 1, 2, rows[i].name_en);
+      }
       const firearm = rows.findIndex(r => r.page === 1484 && r.name_en === "firearm NEC" && r.code === "W34");
       const homicide = rows.findIndex(r => r.parent === firearm && r.name_en === "homicide (attempt)" && r.code === "X95");
       assert.ok(firearm >= 0 && homicide >= 0);
@@ -211,7 +221,7 @@ test("p1546/p1547 Note 6 references do not add V01 codes or historical search ma
 test("printed Chinese translation errors are corrected only in display and search", () => withOriginalBuild(original => {
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
-    assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [
+    assert.deepEqual(rows.filter(r => r.display_zh && !r.name_en.includes("being ridden")).map(r => [r.page, r.code]), [
       [1468, "W22"], [1469, "X01"], ...(bundle === script ? [[1471, "W40"]] : []),
       [1498, "W27"], [1498, "W31"], ...(bundle === script ? [[1503, "W93"]] : []), [1503, "W31"],
       ...(bundle === script ? [[1527, "W93"], [1552, "W40"]] : []),
@@ -583,5 +593,44 @@ test("W26 amendments restore the actual original rather than another intermediat
     assert.equal(before.code, base); assert.equal(after.code, final);
     assert.ok(after.editionSupplement); assert.equal(after.who, undefined);
     if (name.startsWith("rickshaw")) assert.ok(after.children.some(i => merged[i].code === "V19.9"));
+  }
+}));
+
+test("four original bare categories recognize printed .- notation without new historical assignments", () => withOriginalBuild(original => {
+  const records = js => JSON.parse(js.match(/const DATA = (\[.*\]);/u)[1]);
+  for (const c of ["W26","W46","X34","X88"]) {
+    const positions = js => Array.from(open(c+".-", js).html().matchAll(/data-feedback-position="(\d+)"/gu), m => Number(m[1])).sort((a,b)=>a-b);
+    for (const js of [original,script]) assert.deepEqual(positions(js),records(js).filter(r => r.code === c || r.code === c+".-").map(r=>r.index));
+  }
+}));
+
+test("source vs undated fifth-edition structures, supplemental wording and assignments", () => withOriginalBuild(original => {
+  for (const js of [original,script]) {
+    const merged = js === script;
+    const rows = JSON.parse(js.match(/const DATA = (\[.*\]);/u)[1]);
+    const one = (p, en, code) => {
+      const hits = rows.filter(r => r.page === p && r.name_en === en && (code === undefined || r.code === code));
+      assert.equal(hits.length, 1, p + "/" + en);return hits[0];
+    };
+    const cg = (p,en,c) => rows[one(p,en,c).parent]?.name_en;
+    assert.equal(cg(1500,"band (industrial)"), merged ? "saw" : "sawing machine, metal");
+    assert.match(cg(1514,"uncontrolled","X01"), merged ? /^bonfire/u : /^lighter/u);
+    assert.equal(cg(1514,"by hot objects, hot vapor, or steam","Y27"), merged ? "undetermined whether accidental or intentional" : "stated as");
+    assert.match(cg(1558,"underwater","Y36.0"), merged ? /^blast/u : /^explosion/u);
+    const crowd = one(1524,"as, or caused by, a crowd or human stampede (with fall)","W52");
+    const before = one(1524,"before moving object, train, vehicle");
+    assert.equal(crowd.index < before.index, merged);
+    assert.equal(cg(1527,"place (see also Heat)","X30"), merged ? "hot" : "heat (excessive) (see also Heat)");
+    const food = rows.find(r=>r.page===1533 && r.confidence===0.9465116858482361 && r.code === "W79");
+    assert.equal(rows[food.parent].name_en, merged ? "causing suffocation NEC" : "vomitus");
+    assert.equal(food.who, undefined);
+    assert.equal(one(1550,merged ? "under 20mg/100ml" : "20mg/100ml","Y90.0").name_zh,"低于20mg/100ml");
+    assert.equal(one(1550,merged ? "240mg/100ml or more" : "240 mg/100ml","Y90.8").name_zh,"240mg/100ml或以上");
+    const mis = one(1489,"misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69)","Y88.1");
+    assert.match(mis.name_zh,merged ? /Y60-Y69/ : /Y60-T69/);
+    const bite=one(1531,"venomous (see also Contact, with, by type of bite)","X29");
+    assert.equal(!!bite.editionSupplement,merged);assert.equal(bite.who,undefined);
+    if (merged) assert.ok(one(1542,"téléférique","V98"));
+    assert.equal(one(1488,"by").name_zh,"被"); assert.equal(one(1549,"motor").name_zh,"机动");
   }
 }));
