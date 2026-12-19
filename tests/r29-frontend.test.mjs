@@ -221,7 +221,18 @@ test("p1546/p1547 Note 6 references do not add V01 codes or historical search ma
 test("printed Chinese translation errors are corrected only in display and search", () => withOriginalBuild(original => {
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
-    assert.deepEqual(rows.filter(r => r.display_zh && !r.name_en.includes("being ridden")).map(r => [r.page, r.code]), [
+    const auditedConversions = [
+      [1498,"jellyfish","海蛰","海蜇"], [1499,"power press, metal","机动压力，金属","金属加工用动力压力机"],
+      [1499,"prime mover","推进器","原动机"], [1500,"gas turbine","空气轮机","燃气轮机"],
+      [1500,"sander","喷沙机","砂光机"], [1502,"meat","食物","肉类"],
+    ];
+    for (const [page,en,old,current] of auditedConversions) {
+      const r=rows.find(x=>x.page===page && x.name_en===en);assert.equal(r.name_zh,old);
+      assert.equal(r.display_zh,bundle===script?current:undefined);
+      if (bundle===script) assert.equal(r.editionPrior.name_zh,old);
+    }
+    assert.deepEqual(rows.filter(r => r.display_zh && !r.name_en.includes("being ridden") &&
+      !auditedConversions.some(([p,en]) => r.page===p && r.name_en===en)).map(r => [r.page, r.code]), [
       [1468, "W22"], [1469, "X01"], ...(bundle === script ? [[1471, "W40"]] : []),
       [1498, "W27"], [1498, "W31"], ...(bundle === script ? [[1503, "W93"]] : []), [1503, "W31"],
       ...(bundle === script ? [[1527, "W93"], [1552, "W40"]] : []),
@@ -615,7 +626,7 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     const cg = (p,en,c) => rows[one(p,en,c).parent]?.name_en;
     assert.equal(cg(1500,"band (industrial)"), merged ? "saw" : "sawing machine, metal");
     assert.match(cg(1514,"uncontrolled","X01"), merged ? /^bonfire/u : /^lighter/u);
-    assert.equal(cg(1514,"by hot objects, hot vapor, or steam","Y27"), merged ? "undetermined whether accidental or intentional" : "stated as");
+    assert.equal(cg(1514,"by hot objects, hot vapor, or steam","Y27"), "undetermined whether accidental or intentional");
     assert.match(cg(1558,"underwater","Y36.0"), merged ? /^blast/u : /^explosion/u);
     const crowd = one(1524,"as, or caused by, a crowd or human stampede (with fall)","W52");
     const before = one(1524,"before moving object, train, vehicle");
@@ -630,7 +641,8 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     assert.match(mis.name_zh,merged ? /Y60-Y69/ : /Y60-T69/);
     const bite=one(1531,"venomous (see also Contact, with, by type of bite)","X29");
     assert.equal(!!bite.editionSupplement,merged);assert.equal(bite.who,undefined);
-    if (merged) assert.ok(one(1542,"téléférique","V98"));
+    assert.ok(one(1542,merged ? "téléférique" : "tique","V98"));
+    if (merged) assert.match(open("tique V98",js).html(), /中文版原栏/u);
     assert.equal(one(1488,"by").name_zh,"被"); assert.equal(one(1549,"motor").name_zh,"机动");
   }
 }));

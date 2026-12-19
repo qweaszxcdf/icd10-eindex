@@ -142,6 +142,12 @@ function supplementFifthEdition(records) {
       row.code = "";
       row.editionSupplement = "rickshaw-fifth-edition";
     }
+    if (row.page === 1498 && row.name_zh === "海蛰" && row.name_en === "jellyfish" && row.code === "X26") row.display_zh = "海蜇";
+    if (row.page === 1499 && row.name_zh === "机动压力，金属" && row.name_en === "power press, metal" && row.code === "W31") row.display_zh = "金属加工用动力压力机";
+    if (row.page === 1499 && row.name_zh === "推进器" && row.name_en === "prime mover" && row.code === "W31") row.display_zh = "原动机";
+    if (row.page === 1502 && row.name_zh === "食物" && row.name_en === "meat" && row.code === "") row.display_zh = "肉类";
+    if (row.page === 1500 && row.name_zh === "空气轮机" && row.name_en === "gas turbine" && row.code === "W31") row.display_zh = "燃气轮机";
+    if (row.page === 1500 && row.name_zh === "喷沙机" && row.name_en === "sander" && row.code === "W29") row.display_zh = "砂光机";
     if (row.code === "W93" && row.page === 1503 && row.name_en === "liquefied gas, liquid air, hydrogen, nitrogen") {
       row.display_zh = "液化气体、液态空气、氢、氮";
     }
@@ -183,10 +189,6 @@ function applyFifthEditionStructure(rows) {
   placeBefore("1514", "0.9526557922363281", "0.9838873147964478");
   placeBefore("1524", "0.9774422645568848", "0.9435755014419556");
   placeBefore("1558", "0.9096864461898804", "0.9755749702453613");
-  const hotObject = rows.find(r => r.image_page === "1514" && r.confidence === "0.969286322593689" && r.code === "Y27");
-  if (hotObject?.level !== "3") throw new Error("Unexpected printed hot-object hierarchy");
-  // Avoid mutating the input row object shared with the WHO projection.
-  rows[rows.indexOf(hotObject)] = { ...hotObject, level: 4 };
   const place = rows.findIndex(r => r.image_page === "1527" && r.level === "2" && r.english === "place (see also Heat)" && r.code === "X30");
   if (place < 1 || rows[place-1].english !== "heat (excessive) (see also Heat)" ||
       rows[place+1].english !== "weather" || rows[place+1].code !== "X30") throw new Error("Unmatched hot/place/weather source");
@@ -196,10 +198,9 @@ function applyFifthEditionStructure(rows) {
       rows[food-1].english !== "vomitus") throw new Error("Unmatched trachea source");
   rows[food] = { ...rows[food], level: 3 };
   for (const r of rows) {
-    // The earlier machine transcription supplied "funicular". The fifth-edition
-    // line is verified; the accents in the Chinese book await direct image review.
-    if (r.image_page === "1542" && r.confidence === "0.9587429165840149" && r.english === "funicular" && r.code === "V98") r.english = "téléférique";
     const originalEn = r.english, originalZh = r.chinese;
+    // Chinese printed p1534 says "tique"; WHO fifth p668 spells "téléférique".
+    if (r.image_page === "1542" && r.confidence === "0.9587429165840149" && r.english === "tique" && r.code === "V98") r.english = "téléférique";
     if (r.image_page === "1489" && r.code === "Y88.1" && r.english.includes("Y60–Y69") && r.chinese.includes("Y60-T69")) {
       r.chinese = r.chinese.replace("Y60-T69", "Y60-Y69");
     }
