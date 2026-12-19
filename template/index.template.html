@@ -480,6 +480,10 @@ DATA.forEach((r, i) => {
   r._search = norm([displayChinese(r), r.name_en].join(" "));
   // WHO stores only changed fields. Reconstruct the old label and code together.
   r._previousSearch = previous ? norm([previous.name_zh ?? displayChinese(r), previous.name_en ?? r.name_en].join(" ")) : null;
+  // Keep the printed labels and assigned code together as a separate version.
+  const printed = r.editionPrior;
+  r._editionSearch = printed ? norm([printed.name_zh ?? displayChinese(r), printed.name_en ?? r.name_en].join(" ")) : null;
+  r._editionCodes = printed ? codeTokens(printed.code ?? r.code) : [];
   r._currentCodes = codeTokens(r.code);
   r._previousCodes = previous ? codeTokens(previous.code ?? r.code) : [];
   if (!Array.isArray(r.children)) r.children = [];
@@ -511,25 +515,26 @@ function searchScore(row, { words, codes, normalized }) {
   if (isDeleted(row)) return 0;
   const current = words.every(term => row._search.includes(term));
   const previousMatch = row._previousSearch !== null && words.every(term => row._previousSearch.includes(term));
-  if (!current && !previousMatch) return 0;
+  const editionMatch = row._editionSearch !== null && words.every(term => row._editionSearch.includes(term));
+  if (!current && !previousMatch && !editionMatch) return 0;
   if (!codes.length) {
     // Rank full labels before the display cap; short labels like "in" also occur in hundreds of words.
     if (norm(displayChinese(row)) === normalized || norm(row.name_en) === normalized) return 3;
     const old = row.who?.action === "revise" ? row.who.previous : undefined;
-    return old && (norm(old.name_zh) === normalized || norm(old.name_en) === normalized) ? 2 : 1;
+    return [old, row.editionPrior].some(v => v && (norm(v.name_zh) === normalized || norm(v.name_en) === normalized)) ? 2 : 1;
   }
   const all = (values, exact, allowPrintedCategory = false) => codes.every(code => values.some(value => exact
     ? value === code
     : value.startsWith(code) || (allowPrintedCategory && code === value + ".-" &&
         (printedPlaceCategories.has(value) || /^(?:v(?:0[1-6]|[1-7][0-8]|81|9[0-245])|y(?:7[0-9]|8[0-2]))$/u.test(value)))));
   if (current && all(row._currentCodes, true)) return 4;
-  if (previousMatch && all(row._previousCodes, true)) return 3;
+  if (previousMatch && all(row._previousCodes, true) || editionMatch && all(row._editionCodes, true)) return 3;
   if (current && all(row._currentCodes, false, true)) return 2;
-  if (previousMatch && all(row._previousCodes, false)) return 1;
+  if (previousMatch && all(row._previousCodes, false) || editionMatch && all(row._editionCodes, false)) return 1;
   // A complete pasted label may quote a code (e.g. "before V01.-").
   // A code alone or a partial label must still match only assigned codes.
   const previous = row.who?.action === "revise" ? row.who.previous : undefined;
-  return words.length && [displayChinese(row), row.name_en, previous?.name_zh, previous?.name_en]
+  return words.length && [displayChinese(row), row.name_en, previous?.name_zh, previous?.name_en, row.editionPrior?.name_zh, row.editionPrior?.name_en]
     .some(label => label && norm(label) === normalized) ? 1 : 0;
 }
 function hi(v, terms) {
@@ -883,20 +888,24 @@ function whoPrevious(row, key, terms) {
 }
 function whoName(row, key, terms, linkTag = "button") {
   const value = key === "name_zh" ? (displayChinese(row) || "（无中文名）") : (row[key] || "");
-  return whoPrevious(row, key, terms) + (isDeleted(row) ? hi(value, terms) :
+  const source = row.editionPrior?.[key];
+  const printedName = source && terms.some(term => norm(source).includes(term) && !norm(value).includes(term))
+    ? '<span class="edition-note">中文版原栏：' + hi(source, terms) + '</span> ' : "";
+  return printedName + whoPrevious(row, key, terms) + (isDeleted(row) ? hi(value, terms) :
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
-function codeEditionNote(row) {
+function codeEditionNote(row, terms) {
+  if (row.editionSupplement === "bayonet-fifth-edition") return '<span class="edition-note">WHO 正式修订（2016 年 1 月）为 W26.0；英文第五版第三卷第 678 页此行列 W26.8。</span>';
   if (row.editionSupplement === "venomous-bite-fifth-edition") return '<span class="edition-note">中文版此行 X29；WHO 英文第 5 版（2016）此行列 X25。</span>';
-  if (row.editionSupplement === "vehicle-fifth-edition") return '<span class="edition-note">中文版原栏 V89.3；WHO 英文第 5 版（2016）为 V89.9。</span>';
-  if (row.editionSupplement === "rickshaw-fifth-edition") return '<span class="edition-note">中文版原栏 V09.9；WHO 英文第 5 版（2016）此行未列编码。</span>';
+  if (row.editionSupplement === "vehicle-fifth-edition") return '<span class="edition-note">中文版原栏 ' + historicalCodeLinks("V89.3", terms, "中文版原栏编码") + '；WHO 英文第 5 版（2016）为 V89.9。</span>';
+  if (row.editionSupplement === "rickshaw-fifth-edition") return '<span class="edition-note">中文版原栏 ' + historicalCodeLinks("V09.9", terms, "中文版原栏编码") + '；WHO 英文第 5 版（2016）此行未列编码。</span>';
   return row.editionSupplement === "reservoir-fifth-edition"
     ? '<span class="edition-note">中文版原栏空白；编码见 WHO 英文第 5 版（2016）。</span>' : "";
 }
 function whoCode(row, terms, className = "code", empty = "—") {
   if (isDeleted(row)) return row.code ? '<span class="' + className + '">' + historicalCodeLinks(row.code, terms, "已删除条目的编码") + '</span>' : "";
   return whoPrevious(row, "code", terms) + (row.code ? codeLink(row.code, terms, className) :
-    '<span class="' + className + '">' + empty + '</span>') + codeEditionNote(row);
+    '<span class="' + className + '">' + empty + '</span>') + codeEditionNote(row, terms);
 }
 function whoDate(row) {
   const date = row.who?.date;

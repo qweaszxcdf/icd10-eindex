@@ -368,7 +368,10 @@ test("both W40 operating theatre entries are searchable as operating-room anesth
   assert.equal((results.match(/<article class="card">/gu) || []).length, 2);
   for (const page of [1463, 1544]) assert.ok(results.includes("页" + page));
   assert.equal((results.match(/anesthetic gas in operating theatre/gu) || []).length, 2);
-  assert.match(app.search("舞台效果 W40"), /未找到匹配词条/u);
+  const printed = app.search("舞台效果 W40");
+  assert.equal((printed.match(/<article class="card">/gu) || []).length, 2);
+  assert.match(printed, /中文版原栏/u);
+  assert.match(printed, /手术室内的麻醉气体/u);
 });
 
 test("a feedback draft keeps its opening URL across history navigation", async () => {

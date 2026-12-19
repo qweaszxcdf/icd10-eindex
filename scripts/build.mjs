@@ -61,6 +61,7 @@ function normalize(rows) {
     parent: null, children: [],
     ...(r.who ? { who: r.who } : {}),
     ...(r.editionOnly ? { editionOnly: true } : {}),
+    ...(r.editionPrior ? { editionPrior: r.editionPrior } : {}),
   }));
 }
 
@@ -121,6 +122,11 @@ function supplementFifthEdition(records) {
   for (const row of records) {
     const parent = records[row.parent];
     const root = records[parent?.parent];
+    if (row.page === 1497 && row.level === 2 && row.name_en === "bayonet (see also Bayonet wound)" &&
+        parent?.name_en === "with" && root?.name_en.startsWith("Contact (accidental)") &&
+        row.who?.date === "2016-01" && row.code === "W26.0") {
+      row.editionSupplement = "bayonet-fifth-edition";
+    }
     if (!row.who && row.name_en === "anesthetic gas in operating theatre" && row.code === "W40" &&
         ((row.page === 1471 && row.name_zh === "产生舞台效果的麻醉气体") ||
          (row.page === 1552 && row.name_zh === "麻醉性气体，操纵舞台效果的"))) {
@@ -193,17 +199,34 @@ function applyFifthEditionStructure(rows) {
     // The earlier machine transcription supplied "funicular". The fifth-edition
     // line is verified; the accents in the Chinese book await direct image review.
     if (r.image_page === "1542" && r.confidence === "0.9587429165840149" && r.english === "funicular" && r.code === "V98") r.english = "téléférique";
+    const originalEn = r.english, originalZh = r.chinese;
     if (r.image_page === "1489" && r.code === "Y88.1" && r.english.includes("Y60–Y69") && r.chinese.includes("Y60-T69")) {
       r.chinese = r.chinese.replace("Y60-T69", "Y60-Y69");
     }
     if (r.image_page === "1550" && r.code === "Y90.0" && r.english === "20mg/100ml") r.english = "under 20mg/100ml";
     if (r.image_page === "1550" && r.code === "Y90.8" && r.english === "240 mg/100ml") r.english = "240mg/100ml or more";
+    if (r.chinese !== originalZh || r.english !== originalEn) r.editionPrior = {
+      ...(r.chinese !== originalZh ? {name_zh: originalZh} : {}),
+      ...(r.english !== originalEn ? {name_en: originalEn} : {}),
+    };
   }
 }
 if (!original) applyFifthEditionStructure(rows);
 const data = hierarchy(normalize(rows));
 applyChineseDisplayCorrections(data);
-if (!original) { supplementFifthEdition(data); applyRiderTranslations(data); }
+if (!original) {
+  const old = data.map(r => [r.display_zh || r.name_zh, r.code]);
+  supplementFifthEdition(data); applyRiderTranslations(data);
+  for (const [i, row] of data.entries()) {
+    const [name_zh, code] = old[i];
+    if ((row.display_zh || row.name_zh) !== name_zh || row.code !== code) {
+      row.editionPrior = {...row.editionPrior,
+        ...((row.display_zh || row.name_zh) !== name_zh ? {name_zh} : {}),
+        ...(row.code !== code ? {code} : {}),
+      };
+    }
+  }
+}
 const output = template.replace(PLACEHOLDER, inline(data));
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
 const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));

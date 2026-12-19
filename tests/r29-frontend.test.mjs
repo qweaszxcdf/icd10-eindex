@@ -634,3 +634,31 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     assert.equal(one(1488,"by").name_zh,"被"); assert.equal(one(1549,"motor").name_zh,"机动");
   }
 }));
+
+test("bilingual-edition source search keeps historical and current assignments separate", () => {
+  for (const [query, code, current] of [["vehicle NEC V89.3","V89.3","V89.9"],["rickshaw V09.9","V09.9",""]]) {
+    const app=open(query);assert.match(app.count(), /命中 [1-9]/u);
+    assert.match(app.html(), new RegExp('class="who-historical-code"[^>]+code='+code.replace(".","\\.")+'[^>]+中文版原栏编码'));
+    if(current) assert.match(app.html(), /title="在 ICD-10 类目表中打开 V89\.9"/u);
+    assert.doesNotMatch(app.html(), /<time /u);
+  }
+  assert.match(open("被驱赶 V06").html(), /中文版原栏/u);
+  assert.match(open("有人骑乘 V06").html(), /class="card"/u);
+  assert.match(open("有人骑乘 被驱赶 V06").count(), /未找到/u);
+  assert.match(open("vehicle NEC V89.3/V89.9").count(), /未找到/u);
+  const bite = open("venomous X25").html();
+  assert.doesNotMatch(bite, /中文版此行 X29/u);
+});
+
+test("the bayonet contact amendment is distinct from fifth-edition W26.8", () => withOriginalBuild(original => {
+  for (const bundle of [script,original]) {
+    const rows=JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const row=rows.find(r=>r.page===1497 && r.name_en==="bayonet (see also Bayonet wound)");
+    assert.equal(row.code,bundle===script?"W26.0":"W26");
+    assert.equal(row.editionSupplement,bundle===script?"bayonet-fifth-edition":undefined);
+    if(bundle===script) {
+      assert.match(open("bayonet W26.0",bundle).html(), /第 678 页此行列 W26\.8/u);
+      assert.doesNotMatch(open("bayonet W26.8",bundle).html(), /第 678 页此行列/u);
+    }
+  }
+}));
