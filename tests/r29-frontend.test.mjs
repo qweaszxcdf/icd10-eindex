@@ -551,3 +551,13 @@ test("the printed p1479 respiratory Obstruction branches retain both uncoded 被
     }
   }
 }));
+
+test("ranges in labels match typographic variants without assigning their member codes", () => withOriginalBuild(original => {
+  for (const bundle of [original, script]) {
+    const ascii = open("X60-X84", bundle);
+    assert.match(ascii.count(), /命中 \d+ 条/u);
+    for (const dash of ["–","‑","—","−"]) assert.equal(open("X60" + dash + "X84", bundle).html(), ascii.html());
+    assert.match(ascii.html(), /<mark>X60[-–]X84<\/mark>/iu);
+    assert.doesNotMatch(open("X60", bundle).html(), /title="在 ICD-10 类目表中打开 Y87\.0"/u);
+  }
+}));
