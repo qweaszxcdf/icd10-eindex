@@ -5,7 +5,7 @@
     "repository": "qweaszxcdf/icd10-eindex",
     "commit": "7aac4afc1c3fc027529ca9b6e36a86219126bd5f",
     "file": "data/eindex.csv",
-    "sha256": "c29e6c8efa56b7e49a27f58e19ebb9438610921801246a0310e7f56e4714321e",
+    "sha256": "06b8829b6d4946e24be8f763a50cb61464cb6c563f8ce30d5719ca111ee37491",
     "data_rows": 2881,
     "row_indexing": "zero-based, header excluded, logical CSV record",
     "corrected_from": "d965dcf2efb39c0a3beeb168b6da95a3eb1a143b"

@@ -43,13 +43,13 @@ test("the real root build applies the audited changes, preserves the source and 
     }
     // Printed p1504 and p1547: right-column bleed and 一 mistaken for a dash.
     for (const rows of [original, merged]) {
-      // Printed pp1534–1535: the two cable-car subtrees have distinct parents.
+      // Chinese p. 1535 prints the cable car under passenger car. Correct the
+      // hierarchy using the p. 1534 entry and WHO 2016, and retain both print witnesses.
       const cableCars = rows.filter(r => r.name_en === "cable car (on rails)" && r.code === "V82.9");
-      assert.deepEqual(cableCars.map(r => [r.page, r.level]), [[1542, 3], [1543, 4]]);
-      const [direct, nested] = cableCars;
+      assert.deepEqual(cableCars.map(r => [r.page, r.level]), [[1542, 3], [1543, 3]]);
+      const [direct, repeated] = cableCars;
       assert.equal(rows[direct.parent].name_en, "occupant (of)");
-      assert.equal(rows[nested.parent].name_en, "car");
-      assert.equal(rows[nested.parent].parent, direct.parent);
+      assert.equal(repeated.parent, direct.parent);
       for (const cable of cableCars) {
         assert.deepEqual(cable.children.map(i => [rows[i].name_en, rows[i].code, rows[i].level, rows[i].parent]),
           [["not on rails", "V98", cable.level + 1, cable.index]]);

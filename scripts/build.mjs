@@ -94,11 +94,6 @@ function supplementFifthEdition(records) {
         row.who?.date === "2016-01" && row.code === "W26.0") {
       row.editionSupplement = "bayonet-fifth-edition";
     }
-    if (!row.who && row.page === 1537 && row.level === 1 && row.name_en === "vehicle NEC" &&
-        row.code === "V89.3" && parent?.name_en.startsWith("Accident (to)")) {
-      row.code = "V89.9";
-      row.editionSupplement = "vehicle-fifth-edition";
-    }
     if (!row.who && row.page === 1543 && row.level === 3 && row.name_en.startsWith("rickshaw – see also Accident") &&
         row.code === "V09.9" && parent?.name_en === "occupant (of)") {
       row.code = "";

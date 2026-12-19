@@ -97,7 +97,7 @@
   {
     "phrases": ["Struck by, by type of animal", "击中被，按动物类型"],
     "source": null,
-    "target": [[1555, 0, "抓咬(意外地)，被", "Struck (accidentally) by", ""]]
+    "target": [[1555, 0, "被动物击中(意外地)", "Struck (accidentally) by", ""]]
   },
   {
     "phrases": ["Struck by, object, falling", "击中被，物体，坠落"],
@@ -132,7 +132,7 @@
   {
     "phrases": ["燃烧，篝火", "Burn, bonfire"],
     "source": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1514, 1, "垃圾火(受控制的)(另见燃烧，篝火)", "trash fire (controlled) (see also Burn, bonfire)", "X03"]],
-    "target": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1514, 1, "篝火、帐篷失火(受控制的)", "bonfire, campfire (controlled)", "X03"]]
+    "target": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1514, 1, "篝火、营火(受控制的)", "bonfire, campfire (controlled)", "X03"]]
   },
   {
     "phrases": ["跳跃，从，高处", "Jumped, from, high place"],

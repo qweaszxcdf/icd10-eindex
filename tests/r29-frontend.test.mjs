@@ -439,7 +439,7 @@ test("printed by-type cross-references open their bilingual index branches", () 
         assert.equal(app.url().searchParams.get("focus"), String(target));
         if (code) assert.match(app.html(), new RegExp("在 ICD-10 类目表中打开 " + code.replace(".", "\\."), "u"));
         else {
-          assert.match(app.html(), /抓咬|marine animal/u);
+          assert.match(app.html(), /被动物击中/u);
           assert.match(app.html(), /狗/u);
           assert.doesNotMatch(app.html(), /冰雹/u);
         }
@@ -592,7 +592,6 @@ test("W26 amendments restore the actual original rather than another intermediat
     assert.equal(row.who.date, "2016-01");
   }
   for (const [page, name, base, final] of [
-    [1537, "vehicle NEC", "V89.3", "V89.9"],
     [1543, "rickshaw – see also Accident, transport, pedal cyclist", "V09.9", ""],
   ]) {
     const before = old.find(r => r.page === page && r.name_en === name), after = merged.find(r => r.page === page && r.name_en === name);
@@ -647,12 +646,10 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
 }));
 
 test("bilingual-edition source search keeps historical and current assignments separate", () => {
-  for (const [query, code, current] of [["vehicle NEC V89.3","V89.3","V89.9"],["rickshaw V09.9","V09.9",""]]) {
-    const app=open(query);assert.match(app.count(), /命中 [1-9]/u);
-    assert.match(app.html(), new RegExp('class="who-historical-code"[^>]+code='+code.replace(".","\\.")+'[^>]+中文版原栏编码'));
-    if(current) assert.match(app.html(), /title="在 ICD-10 类目表中打开 V89\.9"/u);
-    assert.doesNotMatch(app.html(), /<time /u);
-  }
+  const rickshaw = open("rickshaw V09.9");
+  assert.match(rickshaw.count(), /命中 [1-9]/u);
+  assert.match(rickshaw.html(), /class="who-historical-code"[^>]+code=V09\.9[^>]+中文版原栏编码/u);
+  assert.doesNotMatch(rickshaw.html(), /<time /u);
   assert.match(open("被驱赶 V06").count(), /未找到/u);
   assert.match(open("有人骑乘 V06").html(), /class="card"/u);
   assert.match(open("有人骑乘 被驱赶 V06").count(), /未找到/u);
@@ -660,6 +657,32 @@ test("bilingual-edition source search keeps historical and current assignments s
   const bite = open("venomous X25").html();
   assert.doesNotMatch(bite, /中文版此行 X29/u);
 });
+
+test("vehicle NEC base correction and cable car hierarchy are identical in both views", () => withOriginalBuild(original => {
+  for (const bundle of [original,script]) {
+    const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
+    const find = (page, name) => {
+      const matching = rows.filter(r => r.page === page && r.name_en === name);
+      assert.equal(matching.length, 1, name);
+      return matching[0];
+    };
+    const vehicle = find(1537, "vehicle NEC");
+    assert.equal(vehicle.code, "V89.9");
+    assert.match(rows[vehicle.parent].name_en, /^Accident \(to\)/u);
+    assert.equal(vehicle.editionPrior, undefined);
+    assert.equal(vehicle.editionSupplement, undefined);
+    assert.equal(vehicle.who, undefined);
+    assert.match(open("vehicle NEC V89.3", bundle).count(), /未找到/u);
+    assert.match(open("vehicle NEC V89.9", bundle).html(), /code=V89\.9/u);
+    const car = find(1543, "car");
+    const cable = find(1543, "cable car (on rails)");
+    const off = find(1543, "not on rails");
+    assert.equal(rows[cable.parent].name_en, "occupant (of)");
+    assert.equal(cable.parent, car.parent);
+    assert.equal(off.parent, cable.index);
+    assert.deepEqual([cable.level, off.level, cable.code, off.code], [3, 4, "V82.9", "V98"]);
+  }
+}));
 
 test("the bayonet contact amendment is distinct from fifth-edition W26.8", () => withOriginalBuild(original => {
   for (const bundle of [script,original]) {
