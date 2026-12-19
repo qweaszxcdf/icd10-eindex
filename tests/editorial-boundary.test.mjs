@@ -4,7 +4,7 @@ import { readFileSync, cpSync, mkdtempSync, rmSync, writeFileSync } from "node:f
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
-import { projectRules } from "../scripts/project-rules.mjs";
+import { printedAliases, projectRules } from "../scripts/project-rules.mjs";
 
 test("template contains no individual index rules", () => {
   const html = readFileSync("template/index.template.html", "utf8");
@@ -16,14 +16,13 @@ test("projection requires complete, active and unique paths and safe literals", 
   const row = {page:1, level:0, name_zh:"甲", name_en:"A", code:"", parent:null};
   const path = [[1,0,"甲","A",""]];
   const link = {source:null, phrases:["Alias"], target:path};
-  const index = {categories:["w00"], breaks:[], tables:[]};
+  const index = {tables:[]};
   const run = (rows, links = [link], rules = index) => projectRules(rows, links, rules, {}, true);
   assert.deepEqual(run([row]).references, [["*", "Alias", 0]]);
   for (const rows of [[], [row,row], [{...row,who:{action:"delete"}}]])
     assert.throws(() => run(rows), /one active reference/);
   assert.throws(() => run([row], [{...link,source:path}]), /Circular/);
   assert.throws(() => run([row], [link,{...link,phrases:[" alias "]}]), /Duplicate/);
-  assert.throws(() => run([row], [link], {...index, breaks:[[".*","x"]]}), /word break/);
   assert.throws(() => run([row], [link], {...index, tables:[[["x"],"javascript:x"]]}), /destination/);
 });
 
@@ -49,4 +48,22 @@ test("both entry builds reject a stale source and duplicate metadata slots", () 
     writeFileSync(template,readFileSync(template,"utf8")+"__INDEX_RULES__");
     check(/exactly one template slot/);
   } finally { rmSync(dir,{recursive:true,force:true}); }
+});
+
+test("print aliases require a bare source assignment and exclude suspended compounds", () => {
+  const codes = ["V40","W01","X49","Y34","Y70","Y82","V98","V99","Y66","Y69","Y86",
+    "Y95","Y96","Y97","Y98","W26.0","X59.9","Y06.1","W29.-","W00/W01",""];
+  const rows = codes.map(code => ({code, english:"two- or three-wheeled, left- and right, W90"}));
+  rows.push({code:"W01",english:"open- ended, open- ended, a.*- word"});
+  assert.deepEqual(printedAliases(rows), {
+    categories:["v40","w01","x49","y34","y70","y82"], breaks:[["open","ended"]]
+  });
+});
+
+test("review new printed forms before expanding the search vocabulary", () => {
+  const html = readFileSync("dist/index.html","utf8");
+  const { categories, breaks } = JSON.parse(html.match(/const rules = (.*);/u)[1]);
+  assert.equal(categories.length,277);
+  assert.deepEqual(breaks,[["animal","drawn"],["right-of","way"]]);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync("data/index-rules.json"))),["tables"]);
 });

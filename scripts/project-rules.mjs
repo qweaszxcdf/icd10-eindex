@@ -41,15 +41,6 @@ export function projectRules(rows, links, index, descriptions, original) {
         (query !== undefined && (typeof query !== "string" || !query.trim()))) throw Error("Invalid table destination");
     addLabels(tables, labels, "", query ? url + "?q=" + encodeURIComponent(query) : url);
   }
-  const { categories, breaks } = index;
-  if (!categories.length || new Set(categories).size !== categories.length ||
-      categories.some(code => !/^[vwxy]\d{2}$/u.test(code))) throw Error("Invalid category alias");
-  // Only literal word parts enter the highlight expressions.
-  for (const pair of breaks) {
-    if (!Array.isArray(pair) || pair.length !== 2 ||
-        pair.some(word => typeof word !== "string" || !/^[a-z]+(?:-[a-z]+)*$/u.test(word)))
-      throw Error("Invalid word break");
-  }
   const seen = new Set();
   rows.forEach((row, i) => {
     const key = row.editionSupplement;
@@ -63,5 +54,26 @@ export function projectRules(rows, links, index, descriptions, original) {
     notes.push([i, parts]);
   });
   if (!original && seen.size !== Object.keys(descriptions).length) throw Error("Unmatched edition note");
-  return { pageOffset: 8, references, tables: [...tables], notes, categories, breaks };
+  return { pageOffset: 8, references, tables: [...tables], notes };
+}
+
+// Use only complete, bare assignments in the printed source. Never infer a
+// category from a subcode, a mention in a title or an amendment.
+export function printedAliases(printed) {
+  const categories = new Set(), breaks = new Map();
+  for (const { code, english } of printed) {
+    if (/^[VWXY]\d{2}$/u.test(code) && (
+      (code >= "V01" && code <= "V95") || // transport
+      (code >= "W00" && code <= "Y34") || // place of occurrence
+      (code >= "Y70" && code <= "Y82")    // medical devices
+    )) categories.add(code.toLowerCase());
+
+    // A single space inside a lowercase hyphenated compound. Keep suspended
+    // compounds ("two- or three-wheeled") separate. Only letters and internal
+    // hyphens can reach the highlight patterns.
+    for (const [, left, right] of english.matchAll(/\b([a-z]+(?:-[a-z]+)*)- ([a-z]+)\b/gu)) {
+      if (right !== "or" && right !== "and") breaks.set(left + "-" + right, [left, right]);
+    }
+  }
+  return { categories: [...categories].sort(), breaks: [...breaks.values()] };
 }

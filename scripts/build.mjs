@@ -1,4 +1,4 @@
-import { projectRules } from "./project-rules.mjs";
+import { printedAliases, projectRules } from "./project-rules.mjs";
 import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -121,6 +121,7 @@ function supplementFifthEdition(records) {
 function inline(value) { return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"); }
 const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.readFile(templatePath, "utf8")]);
 const parsed = parseCsv(csvText);
+const aliases = printedAliases(parsed);
 const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
 // Explicitly undated discrepancies between the bilingual book and WHO fifth edition.
 function applyFifthEditionStructure(rows) {
@@ -167,7 +168,7 @@ const rules = projectRules(data, await readRules("reference-rules"), await readR
   await readRules("edition-notes"), original);
 const slots = new Map([
   [PLACEHOLDER, inline(data)],
-  ["__INDEX_RULES__", inline(rules)],
+  ["__INDEX_RULES__", inline({ ...rules, ...aliases })],
   ["__EXAMPLES__", "跌倒 / fall / W01"],
   ["__TABLE_IMAGE__", path.basename(referenceImage)],
   ["__TABLE_TITLE__", "陆地运输意外事故表"],

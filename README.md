@@ -62,5 +62,5 @@ npx wrangler d1 execute feedback --remote --file=schema.sql
 ## 外因索引的编辑规则
 
 - 在 data/reference-rules.json 中用从根到词条的完整路径指定转见。每级依次为 PDF 页、层级、中文、英文、编码。仅对某来源有效时填写 source 路径，通用目标显式写 null。构建为每版单独定位，禁止保存数组位置。
-- data/index-rules.json 维护印刷类别检索形式、断词和跨表链接。data/edition-notes.json 维护版次说明，三段式说明中间一项必须与中文版原栏编码一致。正式修订仍由 WHO 投影处理。
+- data/index-rules.json 只维护跨表链接。构建在应用修订前，从底表适用区间内的裸类目和英文排版断词生成检索别名。新增断词须复核，历史码与子目不扩展为 .-。data/edition-notes.json 维护版次说明，三段式说明中间一项必须与中文版原栏编码一致。正式修订仍由 WHO 投影处理。
 - 模板负责通用匹配、展示和交互。印刷页偏移仅用于展示，反馈保留原 PDF 页。修改规则后运行 npm test，并用 node scripts/build.mjs --original 检查原版，最后用 npm run build 恢复合并版。
