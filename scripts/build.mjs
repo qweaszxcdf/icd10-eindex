@@ -119,6 +119,27 @@ function supplementFifthEdition(records) {
   for (const row of records) {
     const parent = records[row.parent];
     const root = records[parent?.parent];
+    if (!row.who && row.name_en === "anesthetic gas in operating theatre" && row.code === "W40" &&
+        ((row.page === 1471 && row.name_zh === "产生舞台效果的麻醉气体") ||
+         (row.page === 1552 && row.name_zh === "麻醉性气体，操纵舞台效果的"))) {
+      row.display_zh = "手术室内的麻醉气体";
+    }
+    if (!row.who && row.page === 1537 && row.level === 1 && row.name_en === "vehicle NEC" &&
+        row.code === "V89.3" && parent?.name_en.startsWith("Accident (to)")) {
+      row.code = "V89.9";
+      row.editionSupplement = "vehicle-fifth-edition";
+    }
+    if (!row.who && row.page === 1543 && row.level === 3 && row.name_en.startsWith("rickshaw – see also Accident") &&
+        row.code === "V09.9" && parent?.name_en === "occupant (of)") {
+      row.code = "";
+      row.editionSupplement = "rickshaw-fifth-edition";
+    }
+    if (row.code === "W93" && row.page === 1503 && row.name_en === "liquefied gas, liquid air, hydrogen, nitrogen") {
+      row.display_zh = "液化气体、液态空气、氢、氮";
+    }
+    if (row.code === "W93" && row.page === 1527 && row.name_en === "liquid air, hydrogen, nitrogen") {
+      row.display_zh = "液态空气、氢、氮";
+    }
     if (!row.who && row.page === 1530 && row.level === 2 && row.name_zh === "水库" &&
         row.name_en === "reservoir" && row.code === "" &&
         parent?.page === 1530 && parent.name_en === "in" &&

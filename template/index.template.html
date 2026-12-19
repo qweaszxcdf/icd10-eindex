@@ -886,6 +886,8 @@ function whoName(row, key, terms, linkTag = "button") {
     renderReferenceLinks(value, terms, key === "name_zh" ? "zh" : "en", linkTag, row._position));
 }
 function codeEditionNote(row) {
+  if (row.editionSupplement === "vehicle-fifth-edition") return '<span class="edition-note">中文版原栏 V89.3；WHO 英文第 5 版（2016）为 V89.9。</span>';
+  if (row.editionSupplement === "rickshaw-fifth-edition") return '<span class="edition-note">中文版原栏 V09.9；WHO 英文第 5 版（2016）此行未列编码。</span>';
   return row.editionSupplement === "reservoir-fifth-edition"
     ? '<span class="edition-note">中文版原栏空白；编码见 WHO 英文第 5 版（2016）。</span>' : "";
 }

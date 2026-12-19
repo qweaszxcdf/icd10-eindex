@@ -137,7 +137,7 @@
 1471,2,故意的，他杀(企图),"intentional, homicide (attempt)",X96,0.9902592301368713
 1471,1,丙烷,propane,W40,0.9450430274009705
 1471,1,仓库(军火),dump (munitions),W40,0.9724201560020447
-1471,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
+1471,1,产生舞台效果的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
 1471,1,车辆轮胎 NEC,vehicle tire NEC,W37,0.9522416591644287
 1471,1,发射物NEC,missile NEC,W40,0.9831179976463318
 1471,1,地雷,mine,W40,0.9643208980560303
@@ -302,7 +302,7 @@
 1477,0,处死，依法(任何方法),"Execution, legal (any method)",Y35.5,0.9753032922744751
 1477,0,处置，依法(另见依法处置),"Intervention, legal (see also Legal intervention)",Y35.7,0.9986940026283264
 1477,0,触电致死(意外的)(另见暴露，电流),"Electrocution (accidental) (see also Exposure, electric current)",W87,0.9918473362922668
-1477,0,穿刺(另见接触，与，按物体或机器的类型),"Piercing, Puncture, puncturing (see also Contact, with, by type of object or machine)",W26.9,0.98216712474823
+1477,0,穿刺(另见接触，与，按物体或机器的类型),"Piercing, Puncture, puncturing (see also Contact, with, by type of object or machine)",W49,0.98216712474823
 1477,1,被,by,,0.9872531890869141
 1477,2,海胆棘,sea-urchin spine,X26,0.9184780716896057
 1477,2,植物刺、棘、锋利的叶子或其他机械作用力NEC,"plant thorns, spines, sharp leaves or other mechanisms NEC",W60,0.9764986634254456
@@ -313,8 +313,8 @@
 1477,1,战斗(另见作战行动),battle (see also War operations),Y36.9,0.9882170557975769
 1477,0,床铺着火 NEC,Bed set on fire NEC,X08,0.9752497673034668
 1477,0,刺，刺入,"Stab, stabbing",X99,0.9607332944869995
-1477,1,意外的(另见接触，与，被物体),"accidental (see also Contact, with, by object)",W26.9,0.9734458923339844
-1477,0,刺刀伤,Bayonet wound,W26.0,0.9877973198890686
+1477,1,意外的(另见接触，与，被物体),"accidental (see also Contact, with, by object)",W49,0.9734458923339844
+1477,0,刺刀伤,Bayonet wound,W26,0.9877973198890686
 1477,1,在,in,,0.9581275582313538
 1477,2,依法处置中,legal intervention,Y35.4,0.9524490833282471
 1477,2,作战行动中,war operations,Y36.4,0.9557918310165405
@@ -893,8 +893,8 @@
 1496,0,绞杀，他杀(企图),"Garrotting, homicidal (attempted)",X91,0.9534462690353394
 1496,0,接触(意外的),Contact (accidental),,0.999829888343811
 1496,1,与,with,,0.9651821851730347
-1496,2,白铁罐头盖,tin can lid,W26.8,0.9669962525367737
-1496,2,匕首,dagger,W26.0,0.9544591903686523
+1496,2,白铁罐头盖,tin can lid,W45,0.9669962525367737
+1496,2,匕首,dagger,W26,0.9544591903686523
 1496,2,编织机,weaving-machine,W31,0.9350128769874573
 1496,2,冰镐,ice-pick,W27,0.9598692655563354
 1496,2,玻璃(破损)(锋利的),glass (broken) (sharp),W25,0.9568365812301636
@@ -924,12 +924,12 @@
 1497,2,传送装置(带、缆、链、齿轮、小齿轮、滑车、轴),"transmission device (belt, cable, chain, gear, pinion, pulley, shaft)",W24,0.95185786485672
 1497,3,农业操作,agricultural operations,W30,0.9872718453407288
 1497,2,炊具(热的),cooker (hot),X15,0.9567136168479919
-1497,2,刺刀(另见刺刀伤),bayonet (see also Bayonet wound),W26.8,0.9872561693191528
+1497,2,刺刀(另见刺刀伤),bayonet (see also Bayonet wound),W26,0.9872561693191528
 1497,2,刺丝囊[胞],nematocysts,X26,0.977949857711792
 1497,2,大毒蜥,Gila monster,X20,0.9521576166152954
 1497,2,大黄蜂,hornet(s),X23,0.9565156698226929
 1497,2,带锯(工业用),band-saw (industrial),W31,0.9778105616569519
-1497,2,刀,knife,W26.0,0.9349310398101807
+1497,2,刀,knife,W26,0.9349310398101807
 1497,3,电动,electric,W29,0.9837962985038757
 1497,2,地面,earth(-),,0.8452080488204956
 1497,3,推土机器(固定使用中的),scraping machine (in stationary use),W31,0.9673726558685303
@@ -961,7 +961,7 @@
 1498,2,飞机(金属)(木制),plane (metal) (wood),W27,0.9707263708114624
 1498,3,在空中,overhead,W31,0.9247111678123474
 1498,2,飞镖,dart,W21,0.9875442981719971
-1498,3,非投掷、发射或坠落的,"not thrown, projected or falling",W26.8,0.9469284415245056
+1498,3,非投掷、发射或坠落的,"not thrown, projected or falling",W45,0.9469284415245056
 1498,2,缝纫机(电动)(动力的),sewing-machine (electric) (powered),W29,0.9772842526435852
 1498,3,手动的,not powered,W27,0.9631115794181824
 1498,2,斧头,axe,W27,0.9436887502670288
@@ -978,7 +978,7 @@
 1498,4,热的,hot,X17,0.9542200565338135
 1498,2,管，热的,"pipe, hot",X16,0.9526334404945374
 1498,2,罐头,can,,0.9068506956100464
-1498,3,盖子,lid,W26.8,0.9375550150871277
+1498,3,盖子,lid,W45,0.9375550150871277
 1498,3,开启工具,opener,W27,0.8928839564323425
 1498,4,动力的,powered,W29,0.9292055368423462
 1498,2,灌木树篱修剪器(动力的),hedge-trimmer (powered),W29,0.9622572064399719
@@ -1029,8 +1029,8 @@
 1499,3,动力的(工业用),powered (industrial),W31,0.9912972450256348
 1499,3,家用的,domestic,W29,0.9841589331626892
 1499,2,箭,arrow,W21,0.9409085512161255
-1499,3,非投掷、发射或坠落的,"not thrown, projected or falling",W26.8,0.9963881373405457
-1499,2,剑,sword,W26.0,0.9805010557174683
+1499,3,非投掷、发射或坠落的,"not thrown, projected or falling",W45,0.9963881373405457
+1499,2,剑,sword,W26,0.9805010557174683
 1499,2,搅拌器,blender,W29,0.9759313464164734
 1500,2,绞盘,winch,W24,0.970058262348175
 1500,3,农业操作,agricultural operations,W30,0.9099995493888855
@@ -1141,9 +1141,9 @@
 1502,2,物体(钝的)NEC,object (blunt) NEC,,0.9792789220809937
 1502,3,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y29,0.9777339100837708
 1502,3,热的 NEC,hot NEC,X19,0.9045289158821106
-1502,3,锐利的 NEC,sharp NEC,W26.9,0.9354836940765381
+1502,3,锐利的 NEC,sharp NEC,W49,0.9354836940765381
 1502,4,描述为不能确定是意外还是故意造成的,stated as undetermined whether accidentally or purposely inflicted,Y28,0.9701163172721863
-1502,4,被他人造成NEC,inflicted by other person NEC,W26.9,0.9675979614257812
+1502,4,被他人造成NEC,inflicted by other person NEC,W49,0.9675979614257812
 1502,5,描述为,stated as,,0.854963481426239
 1502,6,不能确定是意外或故意的,undetermined whether accidental or intentional,Y28,0.9845377206802368
 1502,6,故意的，他杀(企图),"intentional, homicide (attempt)",X99,0.9744859337806702
@@ -1164,7 +1164,7 @@
 1503,2,眼镜蛇,cobra,X20,0.9317610263824463
 1503,2,液态气体、氢气、氮气,"liquefied gas, liquid air, hydrogen, nitrogen",W93,0.9923911094665527
 1503,2,印刷机器,printing machine,W31,0.9952905774116516
-1503,2,硬纸边,edge of stiff paper,W26.8,0.9677831530570984
+1503,2,硬纸边,edge of stiff paper,W45,0.9677831530570984
 1503,2,有柄平底锅(热的)(玻璃)(金属),saucepan (hot)(glass) (metal),X15,0.9726803302764893
 1503,2,有毒的,venomous,,0.9150115847587585
 1503,3,动物,animal,X29,0.9630447626113892
@@ -1191,7 +1191,7 @@
 1503,2,蜘蛛(有毒的),spider (venomous),X21,0.9847292304039001
 1503,2,植物刺、棘或锋利的叶片,"plant thorns, spines, or sharp leaves",W60,0.9774246215820312
 1503,3,毒性反应,toxic reaction,X28,0.982978880405426
-1504,2,纸(作为锋利物体),paper (as sharp object),W26.8,0.9809678196907043
+1504,2,纸(作为锋利物体),paper (as sharp object),W45,0.9809678196907043
 1504,2,轴(主动)(回动)(传动)NEC,shaft (hoist) (lift) (transmission) NEC,W24,0.9578119516372681
 1504,3,农业,agricultural,W30,0.9697280526161194
 1504,2,转向锯(不定向圆锯)(工业用),radial-saw (industrial),W31,0.9586419463157654
@@ -1323,7 +1323,7 @@
 1512,0,潜水员病,Caisson disease,W94,0.9901459813117981
 1512,0,枪伤(另见 发射，按火器类型),"Gunshot wound (see also Discharge, by type of firearm)",W34,0.9567009806632996
 1512,0,强奸(企图),Rape (attempted),Y05,0.9718267917633057
-1512,0,"切割(身体任何部位)(意外的)(被)(另见接触,与,被物体或机器)","Cut, cutting (any part of body) (accidental) (by) (see also Contact, with, by object or machine)",W26.9,0.9737681150436401
+1512,0,"切割(身体任何部位)(意外的)(被)(另见接触,与,被物体或机器)","Cut, cutting (any part of body) (accidental) (by) (see also Contact, with, by object or machine)",W49,0.9737681150436401
 1512,1,被他人造成的,inflicted by other person,,0.9996610283851624
 1512,2,描述为,stated as,,0.8937481641769409
 1512,3,不能确定是意外或故意的,undetermined whether accidental or intentional,Y28,0.9753972291946411
@@ -2080,7 +2080,7 @@
 1537,2,辐射(治疗中),radiation (in therapy),Y63.2,0.9890941381454468
 1537,1,在输血中使用配错的血,mismatched blood in transfusion,Y65.0,0.9829778075218201
 1537,0,意外事故,Accident (to),X59.9,0.9963805079460144
-1537,1,车辆 NEC,vehicle NEC,V89.9,0.9329884052276611
+1537,1,车辆 NEC,vehicle NEC,V89.3,0.9329884052276611
 1537,2,三轮NEC(机动化)(另见意外事故，运输，三轮机动车),"three-wheeled NEC (motorized) (see also Accident, transport, three-wheeled motor vehicle)",V39.9,0.9628556370735168
 1537,2,畜挽NEC(另见意外事故，运输，骑动物人员或畜挽车乘员),"animal- drawn NEC (see also Accident, transport, animal rider or animal-drawn vehicle occupant)",V80.9,0.9860319495201111
 1537,2,专用的,special,,0.9323258399963379
@@ -2132,7 +2132,7 @@
 1539,2,火器发射物(另见发射，按火器类型),"firearm missile (see also Discharge, by type of firearm)",W34,0.991245448589325
 1539,2,机器NEC(另见接触，与，按机器的类型),"machine, machinery NEC (see also Contact, with, by type of machine)",W31,0.9795301556587219
 1539,2,雷电 NEC,thunderbolt NEC,X33,0.9399828314781189
-1539,2,切割或穿刺器械(另见接触，与，按器械的类型),"cutting or piercing instrument (see also Contact, with, by type of instrument)",W26.9,0.9689017534255981
+1539,2,切割或穿刺器械(另见接触，与，按器械的类型),"cutting or piercing instrument (see also Contact, with, by type of instrument)",W45,0.9689017534255981
 1539,2,热(过度的)(另见热),heat (excessive) (see also Heat),X30,0.9737540483474731
 1539,2,闪电NEC,lightning NEC,X33,0.9614831209182739
 1539,2,升降装置(另见接触，与，按升降装置的类型),"lifting device (see also Contact, with, by type of lifting device)",W24,0.9531331658363342
@@ -2221,7 +2221,7 @@
 1542,3,轻型(货车),pick-up (truck),V59.9,0.9771478176116943
 1542,3,轻型滑翔机,microlight,V95.1,0.9895042777061462
 1543,3,全地带车辆(另见意外事故，运输，全地带或越野车辆),"all-terrain vehicle (ATV) (see also Accident, transport, all-terrain or off-road vehicle)",V86.9,0.9825250506401062
-1543,3,人力车-另见意外事故，运输，骑脚踏车人员,"rickshaw – see also Accident, transport, pedal cyclist",,0.9547387361526489
+1543,3,人力车-另见意外事故，运输，骑脚踏车人员,"rickshaw – see also Accident, transport, pedal cyclist",V09.9,0.9547387361526489
 1543,4,机动化-见意外事故，运输，三轮机动车,"motorized – see Accident, transport, three-wheeled motor vehicle",,0.9292917847633362
 1543,4,脚踏驱动,pedal driven,V19.9,0.9285395741462708
 1543,3,收割机(另见意外事故，运输，农业车辆),"harvester (see also Accident, transport, agricultural vehicle)",V84.9,0.9694747924804688
@@ -2543,7 +2543,7 @@
 1552,0,"着火(意外的)(另见暴露,火)","Ignition, Catching fire (accidental) (see also Exposure, fire)",X09,0.9689934253692627
 1552,1,爆炸物(另见爆炸),explosive material (see also Explosion),W40,0.9885739684104919
 1552,1,床上用品(床垫)(枕头)(床单)(铺垫),bed linen (mattress) (pillows) (sheets) (spreads),X08,0.9622400403022766
-1552,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9799867868423462
+1552,1,麻醉性气体，操纵舞台效果的,anesthetic gas in operating theatre,W40,0.9799867868423462
 1552,1,煤油,kerosene,X04,0.9641013741493225
 1552,1,汽油,"gasoline, petrol",X04,0.9755821228027344
 1552,1,石蜡,paraffin,X04,0.9774994254112244

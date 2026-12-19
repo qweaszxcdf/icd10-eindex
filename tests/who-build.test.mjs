@@ -60,7 +60,7 @@ test("the real root build applies the audited changes, preserves the source and 
       const cut = rows.filter(row => row.page === 1512 && row.name_en.startsWith("Cut, cutting"));
       assert.equal(cut.length, 1);
       assert.equal(cut[0].name_zh, "切割(身体任何部位)(意外的)(被)(另见接触,与,被物体或机器)");
-      assert.equal(cut[0].code, "W26.9");
+      assert.equal(cut[0].code, rows === original ? "W49" : "W26.9");
       const carbon = rows.filter(row => row.page === 1555 && row.level === 1 && row.name_en.startsWith("carbon monoxide"));
       assert.equal(carbon.length, 1);
       assert.equal(carbon[0].name_zh, rows === original ? "一氧化碳" : "一氧化碳NEC");

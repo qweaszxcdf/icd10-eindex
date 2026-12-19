@@ -212,7 +212,9 @@ test("printed Chinese translation errors are corrected only in display and searc
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
     assert.deepEqual(rows.filter(r => r.display_zh).map(r => [r.page, r.code]), [
-      [1468, "W22"], [1469, "X01"], [1498, "W27"], [1498, "W31"], [1503, "W31"],
+      [1468, "W22"], [1469, "X01"], ...(bundle === script ? [[1471, "W40"]] : []),
+      [1498, "W27"], [1498, "W31"], ...(bundle === script ? [[1503, "W93"]] : []), [1503, "W31"],
+      ...(bundle === script ? [[1527, "W93"], [1552, "W40"]] : []),
     ]);
     assert.equal(rows.find(r => r.page === 1485 && r.level === 1 && r.code === "X00" && r.name_en === "fittings or furniture (burning building) (uncontrolled fire)").name_zh, "装置或家具(着火的建筑物)(无控制性火焰)");
     assert.ok(rows.some(r => r.page === 1500 && r.code === "W24" && r.name_en === "hoist, crane, derrick (chain) (shaft) NEC"));
@@ -559,5 +561,27 @@ test("ranges in labels match typographic variants without assigning their member
     for (const dash of ["–","‑","—","−"]) assert.equal(open("X60" + dash + "X84", bundle).html(), ascii.html());
     assert.match(ascii.html(), /<mark>X60[-–]X84<\/mark>/iu);
     assert.doesNotMatch(open("X60", bundle).html(), /title="在 ICD-10 类目表中打开 Y87\.0"/u);
+  }
+}));
+
+test("W26 amendments restore the actual original rather than another intermediate code", () => withOriginalBuild(original => {
+  const records = js => JSON.parse(js.match(/const DATA = (\[.*\]);/u)[1]);
+  const old = records(original), merged = records(script);
+  const targets = merged.filter(row => /^W26\.[089]$/u.test(row.code));
+  assert.equal(targets.length, 17);
+  for (const row of targets) {
+    const source = old.find(r => r.page === row.page && r.confidence === row.confidence && r.name_en === row.name_en);
+    assert.ok(source && ["W26", "W45", "W49"].includes(source.code));
+    assert.equal(row.who.previous.code, source.code);
+    assert.equal(row.who.date, "2016-01");
+  }
+  for (const [page, name, base, final] of [
+    [1537, "vehicle NEC", "V89.3", "V89.9"],
+    [1543, "rickshaw – see also Accident, transport, pedal cyclist", "V09.9", ""],
+  ]) {
+    const before = old.find(r => r.page === page && r.name_en === name), after = merged.find(r => r.page === page && r.name_en === name);
+    assert.equal(before.code, base); assert.equal(after.code, final);
+    assert.ok(after.editionSupplement); assert.equal(after.who, undefined);
+    if (name.startsWith("rickshaw")) assert.ok(after.children.some(i => merged[i].code === "V19.9"));
   }
 }));
