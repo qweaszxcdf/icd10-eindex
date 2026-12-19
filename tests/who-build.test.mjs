@@ -33,13 +33,13 @@ test("the real root build applies the audited changes, preserves the source and 
     assert.ok(aspiration.slice(1).every(row => !row.who.date));
     const original = build(["--original"]);
     assert.equal(original.length, plan.counts.original);
-    const rider = rows => rows.filter(r => r.name_en.includes("being ridden") && r.name_zh.includes("被驱赶"));
-    assert.equal(rider(original).length, 23);
-    assert.equal(rider(merged).length, 23);
-    assert.ok(rider(original).every(r => !r.display_zh));
-    for (const r of rider(merged)) {
-      assert.equal(r.display_zh, r.name_zh.replace("不被驱赶", "无人骑乘").replace("被驱赶", "有人骑乘"));
-      assert.equal(r.display_zh.includes("无人骑乘"), r.name_en.includes("not being ridden"));
+    for (const rows of [original, merged]) {
+      const riders=rows.filter(r=>r.name_en.includes("being ridden"));
+      assert.equal(riders.length,23);
+      for (const r of riders) {
+        assert.ok(r.name_zh.includes(r.name_en.includes("not being ridden") ? "无人骑乘" : "有人骑乘"));
+        assert.doesNotMatch(r.name_zh,/驱赶/u);
+      }
     }
     // Printed p1504 and p1547: right-column bleed and 一 mistaken for a dash.
     for (const rows of [original, merged]) {

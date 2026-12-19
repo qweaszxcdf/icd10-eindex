@@ -4,7 +4,7 @@
 1467,0,暗杀(企图)(另见加害),Assassination (attempt) (see also Assault),Y09,1.0
 1468,0,绊倒，撞倒,"Stumbling, Tripping",,0.9776184558868408
 1468,1,与，被,over,,0.9840925931930542
-1468,2,"地毯、勒马绳、街头的边石、旅行毯或(小)物体(另见撞在...上,物体)","carpet, curb, kerb, rug or (small) object (see also Striking against, object)",W22,0.9490662813186646
+1468,2,"地毯、路缘石、旅行毯或(小)物体(另见撞在...上,物体)","carpet, curb, kerb, rug or (small) object (see also Striking against, object)",W22,0.9490662813186646
 1468,3,伴有跌倒,with fall,W01,0.9267451167106628
 1468,2,动物,animal,W64,0.9475510716438293
 1468,3,伴有跌倒,with fall,W01,0.9627930521965027
@@ -59,7 +59,7 @@
 1469,2,壁炉,fireplace,X02,0.9792700409889221
 1469,2,草原(无控制的),grass (uncontrolled),X01,0.9775682687759399
 1469,2,大草原[牧场](无控制的),prairie (uncontrolled),X01,0.9762342572212219
-1469,2,地雷(无控制的),mine (uncontrolled),X01,0.9828015565872192
+1469,2,矿井(无控制的),mine (uncontrolled),X01,0.9828015565872192
 1469,2,干草(无控制的),hay (uncontrolled),X01,0.967974066734314
 1469,2,高度易燃物质着火,ignition of highly flammable material,X04,0.9699409604072571
 1469,2,火炉,stove,X02,0.9042007923126221
@@ -137,7 +137,7 @@
 1471,2,故意的，他杀(企图),"intentional, homicide (attempt)",X96,0.9902592301368713
 1471,1,丙烷,propane,W40,0.9450430274009705
 1471,1,仓库(军火),dump (munitions),W40,0.9724201560020447
-1471,1,产生舞台效果的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
+1471,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9905015230178833
 1471,1,车辆轮胎 NEC,vehicle tire NEC,W37,0.9522416591644287
 1471,1,发射物NEC,missile NEC,W40,0.9831179976463318
 1471,1,地雷,mine,W40,0.9643208980560303
@@ -269,11 +269,11 @@
 1476,2,体育设施,sports equipment,W21,0.9758641123771667
 1476,0,踩踏，被动物NEC,"Trampled by animal NEC, Stepped on",W55,0.9868541955947876
 1476,1,被,by,,0.9784337878227234
-1476,2,动物(不被驱赶)NEC,animal (not being ridden) NEC,W55,0.9724456071853638
-1476,3,被驱赶,being ridden,V06,0.9929773211479187
+1476,2,动物(无人骑乘)NEC,animal (not being ridden) NEC,W55,0.9724456071853638
+1476,3,有人骑乘,being ridden,V06,0.9929773211479187
 1476,2,蜂拥人群,crowd or human stampede,W52,0.9859246611595154
 1476,2,人员,person,W50,0.9634407162666321
-1476,1,被驱赶(的动物),being ridden,V06,0.9846333861351013
+1476,1,有人骑乘(的动物),being ridden,V06,0.9846333861351013
 1476,0,残疾，损伤的晚期效应或后遗症(另见后遗症),"Disability, late effect or sequela of injury (see also Sequelae)",Y89.9,0.9863588809967041
 1476,0,残余的(效应)(另见后遗症),Residual (effect) (see also Sequelae),Y89.9,0.9942784905433655
 1476,0,缠绕，被,Entanglement in,,0.9997245073318481
@@ -958,8 +958,8 @@
 1498,2,多毛毒蜘蛛,tarantula,X21,0.9439070820808411
 1498,2,发动机，热的 NEC,"engine, hot NEC",X17,0.9723721146583557
 1498,2,纺丝机,spinning machine,W31,0.9596389532089233
-1498,2,飞机(金属)(木制),plane (metal) (wood),W27,0.9707263708114624
-1498,3,在空中,overhead,W31,0.9247111678123474
+1498,2,刨子(金属)(木制),plane (metal) (wood),W27,0.9707263708114624
+1498,3,上置式,overhead,W31,0.9247111678123474
 1498,2,飞镖,dart,W21,0.9875442981719971
 1498,3,非投掷、发射或坠落的,"not thrown, projected or falling",W45,0.9469284415245056
 1498,2,缝纫机(电动)(动力的),sewing-machine (electric) (powered),W29,0.9772842526435852
@@ -987,7 +987,7 @@
 1498,2,海生,marine,,0.9019293785095215
 1498,3,动物,animal,W56,0.9531650543212891
 1498,3,植物，有毒的,"plant, venomous",X26,0.9671958684921265
-1498,2,海蛰,jellyfish,X26,0.9566802978515625
+1498,2,海蜇,jellyfish,X26,0.9566802978515625
 1498,2,黑寡妇蜘蛛,black widow spider,X21,0.9617981314659119
 1498,2,烘干机(旋转)(衣服)(动力的),drier (spin) (clothes) (powered),W29,0.9657834768295288
 1498,2,壶(热的),kettle (hot),X15,0.9662955403327942
@@ -1005,14 +1005,14 @@
 1499,3,传送,transmission,W24,0.9676057696342468
 1499,3,地面钻孔,earth-drilling,W31,0.973942220211029
 1499,3,纺丝,spinning,W31,0.9643938541412354
-1499,3,机动压力，金属,"power press, metal",W31,0.9858418703079224
+1499,3,金属加工用动力压力机,"power press, metal",W31,0.9858418703079224
 1499,3,金属制造(工业用),metalworking (industrial),W31,0.9613552093505859
 1499,3,木工或成型(工业用),woodworking or forming (industrial),W31,0.9817118048667908
 1499,3,农业，包括畜力的,"agricultural, including animal-powered",W30,0.9878478646278381
 1499,3,热的,hot,X17,0.9554349184036255
 1499,3,升降(装置),lifting (devices),W24,0.9762459397315979
 1499,3,特指的 NEC,specified NEC,W31,0.9474483728408813
-1499,3,推进器,prime mover,W31,0.973936915397644
+1499,3,原动机,prime mover,W31,0.973936915397644
 1499,3,挖掘(固定使用中的),excavating (in stationary use),W31,0.9687340259552002
 1499,3,挖土或推土(固定使用中的),earthmoving or scraping (in stationary use),W31,0.9532251954078674
 1499,3,铣床，金属,"milling, metal",W31,0.9587542414665222
@@ -1048,7 +1048,7 @@
 1500,3,台(工业用),bench (industrial),W31,0.9224802851676941
 1500,2,挖掘机(固定使用中的),excavating machine (in stationary use),W31,0.9897661805152893
 1500,2,烤面包器(热的),toaster (hot),X15,0.933626115322113
-1500,2,空气轮机,gas turbine,W31,0.9761863350868225
+1500,2,燃气轮机,gas turbine,W31,0.9761863350868225
 1500,2,蝰蛇,viper,X20,0.9379741549491882
 1500,2,昆虫(无毒的)NEC,insect (nonvenomous) NEC,W57,0.9888989925384521
 1500,2,联合收割机,combine (harvester),W30,0.9706354737281799
@@ -1067,7 +1067,7 @@
 1500,2,农场机器,farm machine,W30,0.9680330157279968
 1500,2,爬行动物NEC,reptile NEC,W59,0.9631757736206055
 1500,2,耙子,rake,W27,0.9844775795936584
-1500,2,喷沙机,sander,W29,0.9918707013130188
+1500,2,砂光机,sander,W29,0.9918707013130188
 1500,3,工业,industrial,W31,0.8902166485786438
 1500,2,平路机-见意外事故，运输，建筑车辆,"road scraper – see Accident, transport, construction vehicle",,0.9657595753669739
 1500,2,起重机(链式)(轴式) NEC,"hoist, crane, derrick (chain) (shaft) NEC",W24,0.9824064373970032
@@ -1116,7 +1116,7 @@
 1502,2,升降机[电梯](大楼),elevator (building),W24,0.960951566696167
 1502,3,谷物,grain,W30,0.9223356246948242
 1502,3,农业操作,agricultural operations,W30,0.9694721698760986
-1502,2,食物,meat,,0.880885899066925
+1502,2,肉类,meat,,0.880885899066925
 1502,3,切片机(家用的),slicer (domestic),W29,0.9940153360366821
 1502,4,工业,industrial,W31,0.944774866104126
 1502,3,研磨机(家用的),grinder (domestic),W29,0.968129575252533
@@ -1162,7 +1162,7 @@
 1503,2,旋转式脱水机,spin-drier,W29,0.976954460144043
 1503,2,轧棉机,cotton gin,W31,0.9918522238731384
 1503,2,眼镜蛇,cobra,X20,0.9317610263824463
-1503,2,液态气体、氢气、氮气,"liquefied gas, liquid air, hydrogen, nitrogen",W93,0.9923911094665527
+1503,2,液化气体、液态空气、氢、氮,"liquefied gas, liquid air, hydrogen, nitrogen",W93,0.9923911094665527
 1503,2,印刷机器,printing machine,W31,0.9952905774116516
 1503,2,硬纸边,edge of stiff paper,W45,0.9677831530570984
 1503,2,有柄平底锅(热的)(玻璃)(金属),saucepan (hot)(glass) (metal),X15,0.9726803302764893
@@ -1180,7 +1180,7 @@
 1503,4,特指的 NEC,specified NEC,X28,0.9488433599472046
 1503,2,圆锯,circular saw,W31,0.9921537041664124
 1503,2,运输带,conveyer belt,W24,0.9739693999290466
-1503,2,在空中的飞机,overhead plane,W31,0.9830729961395264
+1503,2,上置式刨机,overhead plane,W31,0.9830729961395264
 1503,2,凿子,chisel,W27,0.9534428715705872
 1503,2,针,needle,W27,0.97712242603302
 1503,3,皮下,hypodermic,W46,0.9378153681755066
@@ -1250,8 +1250,8 @@
 1508,0,泥土坠落(在...上)(伴有窒息(被压))(另见窒息，由于，塌方),"Earth falling (on) (with asphyxia or suffocation (by pressure)) (see also Suffocation, due to, cave-in)",W77,0.9543896317481995
 1508,1,不伴有窒息,without asphyxia or suffocation,W20,0.9174304008483887
 1508,0,碾过[踏过](意外地)(被),Run over (accidentally) (by),,0.9977505803108215
-1508,1,动物(不被驱赶) NEC,animal (not being ridden) NEC,W55,0.9598073363304138
-1508,2,被驱赶,being ridden,V06,0.8358752727508545
+1508,1,动物(无人骑乘) NEC,animal (not being ridden) NEC,W55,0.9598073363304138
+1508,2,有人骑乘,being ridden,V06,0.8358752727508545
 1508,1,机器（另见接触，与，按机器类型）,"machinery (see also Contact, with, by type of machine)",W31,0.9718490839004517
 1508,1,运输车辆NEC(另见意外事故，运输),"transport vehicle NEC (see also Accident, transport)",V09.9,0.9863667488098145
 1508,2,不能确定是意外或故意的,undetermined whether accidental or intentional,Y33,0.9892082214355469
@@ -1277,8 +1277,8 @@
 1510,2,机器(另见接触，与，按机器类型),"machinery (see also Contact, with, by type of machine)",W31,0.9930799007415771
 1510,2,运输车辆NEC(另见意外事故，运输),"transport vehicle NEC (see also Accident, transport)",V89.9,0.9526345133781433
 1510,0,跑离，跑开,"Running off, away",,0.9998737573623657
-1510,1,动物(被驱赶)(另见意外事故，运输),"animal (being ridden) (see also Accident, transport)",V80.9,0.9943907856941223
-1510,2,不被驱赶,not being ridden,W55,0.9669415354728699
+1510,1,动物(有人骑乘)(另见意外事故，运输),"animal (being ridden) (see also Accident, transport)",V80.9,0.9943907856941223
+1510,2,无人骑乘,not being ridden,W55,0.9669415354728699
 1510,1,公路、道路、街道,"highway, road (way), street",,0.9860318303108215
 1510,2,运输车辆NEC(另见意外事故，运输),"transport vehicle NEC (see also Accident, transport)",V89.9,0.9804709553718567
 1510,1,畜挽车NEC(另见意外事故，运输),"animal-drawn vehicle NEC (see also Accident, transport)",V80.9,0.9640910029411316
@@ -1590,8 +1590,8 @@
 1521,1,热(另见热),heat (see also Heat),X30,0.9950777888298035
 1521,1,由于过度用力,due to excessive exertion,X50,0.9712569713592529
 1521,0,摔落，被,Fallen on by,,0.9954155087471008
-1521,1,动物(不被驱赶) NEC,animal (not being ridden) NEC,W55,0.9737229347229004
-1521,2,被驱赶(另见意外事故，运输),"being ridden (see also Accident, transport)",V06,0.9842695593833923
+1521,1,动物(无人骑乘) NEC,animal (not being ridden) NEC,W55,0.9737229347229004
+1521,2,有人骑乘(另见意外事故，运输),"being ridden (see also Accident, transport)",V06,0.9842695593833923
 1521,0,水俣病,Minamata disease,X49,0.9474010467529297
 1521,0,撕裂NEC(另见损伤),Laceration NEC (see also Injury),X59.9,0.9907258749008179
 1521,0,死亡，由于一年或一年以前发生的损伤引起的(另见后遗症),Death due to injury occurring one year or more previously (see also Sequelae),Y89.9,0.9949676394462585
@@ -1733,7 +1733,7 @@
 1527,1,热空气或气体,hot air or gases,X14,0.9704039096832275
 1527,1,食物(任何类型)(进入呼吸道)(伴有呼吸道梗阻，窒息),"food (any type) (into respiratory tract) (with asphyxia, obstruction respiratory tract, suffocation)",W79,0.9292657375335693
 1527,1,胃内容物(伴有呼吸道梗阻，窒息),"gastric contents (with asphyxia, obstruction respiratory passage, suffocation)",W78,0.9885665774345398
-1527,1,液态气体、氢、氮,"liquid air, hydrogen, nitrogen",W93,0.9968439340591431
+1527,1,液态空气、氢、氮,"liquid air, hydrogen, nitrogen",W93,0.9968439340591431
 1527,1,异物(另见异物，进入),"foreign body (see also Foreign body, object or material, aspiration)",W44,0.9890344142913818
 1527,1,有毒的气体-见药物和化学制剂表,toxic gas – see Table of drugs and chemicals,,0.9852874875068665
 1527,0,吸入粘痰，非新生儿(伴有呼吸道梗阻，窒息),"Phlegm aspiration or inhalation, not of newborn (with asphyxia, obstruction respiratory passage, suffocation)",W80,0.9357383847236633
@@ -2144,7 +2144,7 @@
 1539,3,碰撞(机动车)(与),collision (motor vehicle) (with),V39.6,0.9819666743278503
 1539,4,电车(市内有轨),streetcar,V36,0.9686700105667114
 1539,4,动物,animal,V30,0.9544785618782043
-1539,5,被驱赶,being ridden,V36,0.9694466590881348
+1539,5,有人骑乘,being ridden,V36,0.9694466590881348
 1539,4,非机动车,nonmotor vehicle,V36,0.9714754223823547
 1539,4,非交通性,nontraffic,V39.2,0.9322084188461304
 1539,5,乘客,passenger,V39.1,0.9377757906913757
@@ -2179,7 +2179,7 @@
 1540,3,电车(市内有轨)(城市间的)(行驶在大街或公路),streetcar (interurban)(operating on public street or highway),V82.9,0.9625999331474304
 1540,4,被各种铁路车辆碰撞,hit by rolling stock,V82.2,0.9725903868675232
 1540,4,碰撞(与),collision (with),,0.8723396062850952
-1540,5,被驱赶的动物或畜挽车,animal being ridden or animal-drawn vehicle,V82.8,0.9686660766601562
+1540,5,有人骑乘的动物或畜挽车,animal being ridden or animal-drawn vehicle,V82.8,0.9686660766601562
 1540,5,各种铁路车辆,rolling stock,V82.2,0.9911001324653625
 1540,5,机动车,motor vehicle,,0.9700272679328918
 1540,6,非交通性,nontraffic,V82.0,0.9590830206871033
@@ -2202,7 +2202,7 @@
 1542,3,火车,train,V81.9,0.9293290972709656
 1542,3,机动小型摩托车-见意外事故，运输，骑摩托车人员,"motor scooter – see Accident, transport, motorcycle rider",,0.9758146405220032
 1542,3,机械铲车(另见意外事故，运输，建筑车辆),"mechanical shovel (see also Accident, transport, construction vehicle)",V85.9,0.984883189201355
-1542,3,将滑雪者送往山顶的缆车设备,tique,V98,0.9587429165840149
+1542,3,将滑雪者送往山顶的缆车设备,téléférique,V98,0.9587429165840149
 1542,3,脚踏车-见意外事故，运输，骑脚踏车人员,"pedal cycle – see Accident, transport, pedal cyclist",,0.9523210525512695
 1542,3,矿车、矿山或采石场(另见意外事故，运输，工业车辆),"coal-car, tub, in mine or quarry (see also Accident, transport, industrial vehicle)",V83.9,0.9798130393028259
 1542,3,缆车(在轨道上),cable car (on rails),V82.9,0.9708387851715088
@@ -2272,7 +2272,7 @@
 1544,3,碰撞(机动车)(与),collision (motor vehicle) (with),V79.6,0.9866827726364136
 1544,4,(市内有轨)电车,streetcar,V76,0.926166296005249
 1544,4,动物,animal,V70,0.9245105981826782
-1544,5,被驱赶,being ridden,V76,0.9229295253753662
+1544,5,有人骑乘,being ridden,V76,0.9229295253753662
 1544,4,非机动车,nonmotor vehicle,V76,0.982523500919342
 1544,4,非交通性,nontraffic,V79.2,0.9510900378227234
 1544,5,乘客,passenger,V79.1,0.9362936615943909
@@ -2313,7 +2313,7 @@
 1545,3,碰撞(机动车)(与),collision (motor vehicle)(with),V19.6,0.9570521712303162
 1545,4,电车(市内有轨),streetcar,V16,0.9553530216217041
 1545,4,动物,animal,V10,0.9416300654411316
-1545,5,被驱赶,being ridden,V16,0.9446132779121399
+1545,5,有人骑乘,being ridden,V16,0.9446132779121399
 1545,4,非机动车NEC,nonmotor vehicle NEC,V16,0.9388961791992188
 1545,4,非交通性,nontraffic,V19.2,0.9829244017601013
 1545,5,乘客,passenger,V19.1,0.9402626156806946
@@ -2337,7 +2337,7 @@
 1546,3,碰撞(机动车)(与),collision (motor vehicle) (with),V29.6,0.982442319393158
 1546,4,电车(市内有轨),streetcar,V26,0.9474655985832214
 1546,4,动物,animal,V20,0.9238837361335754
-1546,5,被驱赶,being ridden,V26,0.9707790017127991
+1546,5,有人骑乘,being ridden,V26,0.9707790017127991
 1546,4,非机动车,nonmotor vehicle,V26,0.989447295665741
 1546,4,非交通性,nontraffic,V29.2,0.9785420894622803
 1546,5,乘客,passenger,V29.1,0.982422411441803
@@ -2361,7 +2361,7 @@
 1546,3,碰撞(机动车)(与),collision (motor vehicle) (with),V59.6,0.9718332290649414
 1546,4,(市内有轨)电车,streetcar,V56,0.9723856449127197
 1546,4,动物,animal,V50,0.9367309808731079
-1546,5,被驱赶,being ridden,V56,0.9397021532058716
+1546,5,有人骑乘,being ridden,V56,0.9397021532058716
 1546,4,非机动车,nonmotor vehicle,V56,0.9908425807952881
 1546,4,非交通性,nontraffic,V59.2,0.9637786746025085
 1546,5,乘客,passenger,V59.1,0.857142448425293
@@ -2414,7 +2414,7 @@
 1548,3,碰撞(与),collision (with),,0.8813875913619995
 1548,4,电车(市内有轨),streetcar,V80.7,0.9351509213447571
 1548,4,动物,animal,V80.1,0.9145128130912781
-1548,5,被驱赶,being ridden,V80.7,0.9687193036079407
+1548,5,有人骑乘,being ridden,V80.7,0.9687193036079407
 1548,4,非机动车,nonmotor vehicle,V80.7,0.9960969090461731
 1548,4,公共汽车或重型运输车,bus or heavy transport vehicle,V80.4,0.9703847765922546
 1548,4,固定或静止的物体,fixed or stationary object,V80.8,0.9832637310028076
@@ -2435,7 +2435,7 @@
 1548,3,碰撞(机动车)(与),collision (motor vehicle) (with),V49.6,0.9868829250335693
 1548,4,电车(市内有轨),streetcar,V46,0.9555168151855469
 1548,4,动物,animal,V40,0.9267154932022095
-1548,5,被驱赶,being ridden,V46,0.9253058433532715
+1548,5,有人骑乘,being ridden,V46,0.9253058433532715
 1548,4,非机动车,nonmotor vehicle,V46,0.9642305970191956
 1548,4,非交通性,nontraffic,V49.2,0.9370315670967102
 1548,5,乘客,passenger,V49.1,0.9706904292106628
@@ -2459,7 +2459,7 @@
 1549,3,交通性,traffic,V09.3,0.9169454574584961
 1549,4,涉及机动车 NEC,involving motor vehicle NEC,V09.2,0.9650103449821472
 1549,3,碰撞(与),collision (with),,0.8682560920715332
-1549,4,被驱赶的动物或畜挽车,animal being ridden or animal-drawn vehicle,V06,0.9713670015335083
+1549,4,有人骑乘的动物或畜挽车,animal being ridden or animal-drawn vehicle,V06,0.9713670015335083
 1549,4,车辆,vehicle,V09.9,0.9335801601409912
 1549,5,非机动,nonmotor,V06,0.9742880463600159
 1549,5,机动,motor,,
@@ -2480,7 +2480,7 @@
 1549,3,碰撞(机动车)(与),collision (motor vehicle) (with),V69.6,0.9580004811286926
 1549,4,电车(市内有轨),streetcar,V66,0.9718819260597229
 1549,4,动物,animal,V60,0.9828203916549683
-1549,5,被驱赶,being ridden,V66,0.9780918955802917
+1549,5,有人骑乘,being ridden,V66,0.9780918955802917
 1549,4,非机动车,nonmotor vehicle,V66,0.9775209426879883
 1549,4,非交通性,nontraffic,V69.2,0.9837191700935364
 1549,5,乘客,passenger,V69.1,0.9464802742004395
@@ -2542,7 +2542,7 @@
 1552,0,"着火(意外的)(另见暴露,火)","Ignition, Catching fire (accidental) (see also Exposure, fire)",X09,0.9689934253692627
 1552,1,爆炸物(另见爆炸),explosive material (see also Explosion),W40,0.9885739684104919
 1552,1,床上用品(床垫)(枕头)(床单)(铺垫),bed linen (mattress) (pillows) (sheets) (spreads),X08,0.9622400403022766
-1552,1,麻醉性气体，操纵舞台效果的,anesthetic gas in operating theatre,W40,0.9799867868423462
+1552,1,手术室内的麻醉气体,anesthetic gas in operating theatre,W40,0.9799867868423462
 1552,1,煤油,kerosene,X04,0.9641013741493225
 1552,1,汽油,"gasoline, petrol",X04,0.9755821228027344
 1552,1,石蜡,paraffin,X04,0.9774994254112244
@@ -2660,15 +2660,15 @@
 1555,0,抓咬(意外地)，被,Struck (accidentally) by,,0.9884341359138489
 1555,1,哺乳动物 NEC,mammal NEC,W55,0.9613562822341919
 1555,2,海生,marine,W56,0.9526053667068481
-1555,1,动物(不被驱赶)NEC,animal (not being ridden) NEC,W55,0.9841856956481934
-1555,2,被驱赶,being ridden,V06,0.9865149259567261
+1555,1,动物(无人骑乘)NEC,animal (not being ridden) NEC,W55,0.9841856956481934
+1555,2,有人骑乘,being ridden,V06,0.9865149259567261
 1555,1,短吻鳄,alligator,W58,0.946940541267395
 1555,1,鳄鱼,crocodile,W58,0.951661229133606
 1555,1,狗,dog,W54,0.9230455160140991
 1555,1,海生动物,marine animal,W56,0.9476255774497986
 1555,0,撞(打)倒(意外地)(被)NEC,Knocked down (accidentally) (by) NEC,X59.9,0.983188271522522
-1555,1,动物(不被驱赶)NEC(另见击中被，按动物类型),"animal (not being ridden) NEC (see also Struck by, by type of animal)",W55,0.9417272210121155
-1555,2,被驱赶,being ridden,V06,0.9612550735473633
+1555,1,动物(无人骑乘)NEC(另见击中被，按动物类型),"animal (not being ridden) NEC (see also Struck by, by type of animal)",W55,0.9417272210121155
+1555,2,有人骑乘,being ridden,V06,0.9612550735473633
 1555,1,蜂拥人群,crowd or human stampede,W52,0.9964112639427185
 1555,1,人员,person,W51,0.9900574088096619
 1555,2,在争吵、斗殴中,"in brawl, fight",Y04,0.9841857552528381

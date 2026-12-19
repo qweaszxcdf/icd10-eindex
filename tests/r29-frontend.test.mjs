@@ -218,7 +218,7 @@ test("p1546/p1547 Note 6 references do not add V01 codes or historical search ma
   }
 }));
 
-test("printed Chinese translation errors are corrected only in display and search", () => withOriginalBuild(original => {
+test("verified source errata are corrected in both index modes", () => withOriginalBuild(original => {
   for (const bundle of [original, script]) {
     const rows = JSON.parse(bundle.match(/const DATA = (\[.*\]);/u)[1]);
     const auditedConversions = [
@@ -227,26 +227,21 @@ test("printed Chinese translation errors are corrected only in display and searc
       [1500,"sander","喷沙机","砂光机"], [1502,"meat","食物","肉类"],
     ];
     for (const [page,en,old,current] of auditedConversions) {
-      const r=rows.find(x=>x.page===page && x.name_en===en);assert.equal(r.name_zh,old);
-      assert.equal(r.display_zh,bundle===script?current:undefined);
-      if (bundle===script) assert.equal(r.editionPrior.name_zh,old);
+      const r=rows.find(x=>x.page===page && x.name_en===en);assert.equal(r.name_zh,current);
+      assert.equal(r.editionPrior?.name_zh,undefined);
     }
-    assert.deepEqual(rows.filter(r => r.display_zh && !r.name_en.includes("being ridden") &&
-      !auditedConversions.some(([p,en]) => r.page===p && r.name_en===en)).map(r => [r.page, r.code]), [
-      [1468, "W22"], [1469, "X01"], ...(bundle === script ? [[1471, "W40"]] : []),
-      [1498, "W27"], [1498, "W31"], ...(bundle === script ? [[1503, "W93"]] : []), [1503, "W31"],
-      ...(bundle === script ? [[1527, "W93"], [1552, "W40"]] : []),
-    ]);
+    for (const [page,zh,code] of [[1471,"手术室内的麻醉气体","W40"],[1552,"手术室内的麻醉气体","W40"],[1503,"液化气体、液态空气、氢、氮","W93"],[1527,"液态空气、氢、氮","W93"]]) {
+      assert.ok(rows.some(r=>r.page===page && r.name_zh===zh && r.code===code));
+    }
     assert.equal(rows.find(r => r.page === 1485 && r.level === 1 && r.code === "X00" && r.name_en === "fittings or furniture (burning building) (uncontrolled fire)").name_zh, "装置或家具(着火的建筑物)(无控制性火焰)");
     assert.ok(rows.some(r => r.page === 1500 && r.code === "W24" && r.name_en === "hoist, crane, derrick (chain) (shaft) NEC"));
     assert.ok(rows.some(r => r.page === 1470 && r.code === "X00" && r.name_en === "fittings or furniture (in building or structure) (uncontrolled)"));
-    const plane = rows.find(r => r.display_zh === "刨子(金属)(木制)");
-    assert.equal(plane.name_zh, "飞机(金属)(木制)");
-    const machine = rows.find(r => r.display_zh === "上置式刨机");
-    assert.equal(machine.name_zh, "在空中的飞机");
+    const plane = rows.find(r => r.name_zh === "刨子(金属)(木制)");
+    assert.equal(plane.code, "W27");
+    const machine = rows.find(r => r.name_zh === "上置式刨机");
+    assert.equal(machine.code, "W31");
     const child = rows[plane.children[0]];
-    assert.equal(child.name_zh, "在空中");
-    assert.equal(child.display_zh, "上置式");
+    assert.equal(child.name_zh, "上置式");
     assert.equal(child.code, "W31");
     const tool = open("刨子 W27", bundle);
     assert.match(tool.html(), /<mark>刨子<\/mark>\(金属\)\(木制\)/u);
@@ -260,15 +255,15 @@ test("printed Chinese translation errors are corrected only in display and searc
     assert.match(open("overhead plane", bundle).html(), /上置式刨机/u);
     for (const code of ["W27", "W31"]) assert.equal(open("飞机 " + code, bundle).count(), "未找到匹配词条");
     assert.match(open("飞机 V96.8", bundle).html(), /风筝式/u);
-    const mine = rows.find(r => r.display_zh === "矿井(无控制的)");
-    assert.equal(mine.name_zh, "地雷(无控制的)");
+    const mine = rows.find(r => r.name_zh === "矿井(无控制的)");
+    assert.equal(mine.code, "X01");
     const mineSearch = open("矿井 X01", bundle).html();
     assert.match(mineSearch, /<mark>矿井<\/mark>\(无控制的\)/u);
     assert.match(mineSearch, /code=X01"/u);
     assert.doesNotMatch(open("地雷 X01", bundle).html(), /mine \(uncontrolled\)/u);
     assert.match(open("地雷 Y36.2", bundle).html(), /code=Y36\.2"/u);
-    const curb = rows.find(r => r.display_zh?.includes("路缘石"));
-    assert.match(curb.name_zh, /勒马绳、街头的边石/u);
+    const curb = rows.find(r => r.name_zh.includes("路缘石"));
+    assert.equal(curb.code, "W22");
     const curbSearch = open("路缘石 W22", bundle).html();
     assert.match(curbSearch, /地毯、<mark>路缘石<\/mark>、旅行毯/u);
     assert.match(curbSearch, /code=W22"/u);
@@ -645,8 +640,8 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     assert.doesNotMatch(open("T69",js).html(),/Y88\.1/);
     const bite=one(1531,"venomous (see also Contact, with, by type of bite)","X29");
     assert.equal(!!bite.editionSupplement,merged);assert.equal(bite.who,undefined);
-    assert.ok(one(1542,merged ? "téléférique" : "tique","V98"));
-    if (merged) assert.match(open("tique V98",js).html(), /中文版原栏/u);
+    assert.ok(one(1542,"téléférique","V98"));
+    assert.match(open("tique V98",js).count(), /未找到/u);
     assert.equal(one(1488,"by").name_zh,"被"); assert.equal(one(1549,"motor").name_zh,"机动");
   }
 }));
@@ -658,7 +653,7 @@ test("bilingual-edition source search keeps historical and current assignments s
     if(current) assert.match(app.html(), /title="在 ICD-10 类目表中打开 V89\.9"/u);
     assert.doesNotMatch(app.html(), /<time /u);
   }
-  assert.match(open("被驱赶 V06").html(), /中文版原栏/u);
+  assert.match(open("被驱赶 V06").count(), /未找到/u);
   assert.match(open("有人骑乘 V06").html(), /class="card"/u);
   assert.match(open("有人骑乘 被驱赶 V06").count(), /未找到/u);
   assert.match(open("vehicle NEC V89.3/V89.9").count(), /未找到/u);
