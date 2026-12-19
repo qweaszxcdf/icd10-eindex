@@ -201,8 +201,6 @@ function applyFifthEditionStructure(rows) {
     const originalEn = r.english, originalZh = r.chinese;
     // Chinese printed p1534 says "tique"; WHO fifth p668 spells "téléférique".
     if (r.image_page === "1542" && r.confidence === "0.9587429165840149" && r.english === "tique" && r.code === "V98") r.english = "téléférique";
-    if (r.image_page === "1550" && r.code === "Y90.0" && r.english === "20mg/100ml") r.english = "under 20mg/100ml";
-    if (r.image_page === "1550" && r.code === "Y90.8" && r.english === "240 mg/100ml") r.english = "240mg/100ml or more";
     if (r.chinese !== originalZh || r.english !== originalEn) r.editionPrior = {
       ...(r.chinese !== originalZh ? {name_zh: originalZh} : {}),
       ...(r.english !== originalEn ? {name_en: originalEn} : {}),

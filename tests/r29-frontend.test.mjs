@@ -635,8 +635,10 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     const food = rows.find(r=>r.page===1533 && r.confidence===0.9465116858482361 && r.code === "W79");
     assert.equal(rows[food.parent].name_en, merged ? "causing suffocation NEC" : "vomitus");
     assert.equal(food.who, undefined);
-    assert.equal(one(1550,merged ? "under 20mg/100ml" : "20mg/100ml","Y90.0").name_zh,"低于20mg/100ml");
-    assert.equal(one(1550,merged ? "240mg/100ml or more" : "240 mg/100ml","Y90.8").name_zh,"240mg/100ml或以上");
+    assert.equal(one(1550,"under 20mg/100ml","Y90.0").name_zh,"低于20mg/100ml");
+    assert.match(open("under 20mg/100ml Y90.0",js).count(), /命中 [1-9]/u);
+    assert.equal(one(1550,"240 mg/100ml or more","Y90.8").name_zh,"240mg/100ml或以上");
+    assert.match(open("or more Y90.8",js).count(), /命中 [1-9]/u);
     const mis = one(1489,"misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69)","Y88.1");
     assert.match(mis.name_zh,/Y60-Y69/);
     assert.doesNotMatch(JSON.stringify(mis),/T69/);
