@@ -673,7 +673,7 @@
 1489,1,医疗或手术操作引起的意外[医疗]事故,"medical or surgical procedure, resulting from misadventure",Y88.1,0.9935628771781921
 1489,1,依法处置,legal intervention,Y89.0,0.9782964587211609
 1489,1,意图不确定事件(分类于Y10-Y34),event of undetermined intent (classifiable to Y10-Y34),Y87.2,0.996525228023529
-1489,1,意外[医疗]事故，病人在医疗或手术操作中的(分类于Y60-T69),misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69),Y88.1,0.9741676449775696
+1489,1,意外[医疗]事故，病人在医疗或手术操作中的(分类于Y60-Y69),misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69),Y88.1,0.9741676449775696
 1489,1,意外事故 NEC(分类于W00-X59),accident NEC (classifiable to W00-X59),Y86,0.9622111916542053
 1490,1,有害事件，与诊断或治疗中使用的装置有关(分类于Y70-Y82),adverse incident associated with medical device in diagnostic or therapeutic use (classifiable to Y70-Y82),Y88.2,0.9894804954528809
 1490,1,运输意外事故，除外机动车,"transport accident, except motor vehicles",Y85.9,0.9933860301971436

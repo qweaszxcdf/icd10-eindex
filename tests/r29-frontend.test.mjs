@@ -638,7 +638,9 @@ test("source vs undated fifth-edition structures, supplemental wording and assig
     assert.equal(one(1550,merged ? "under 20mg/100ml" : "20mg/100ml","Y90.0").name_zh,"低于20mg/100ml");
     assert.equal(one(1550,merged ? "240mg/100ml or more" : "240 mg/100ml","Y90.8").name_zh,"240mg/100ml或以上");
     const mis = one(1489,"misadventure to patient during medical or surgical procedure (classifiable to Y60–Y69)","Y88.1");
-    assert.match(mis.name_zh,merged ? /Y60-Y69/ : /Y60-T69/);
+    assert.match(mis.name_zh,/Y60-Y69/);
+    assert.doesNotMatch(JSON.stringify(mis),/T69/);
+    assert.doesNotMatch(open("T69",js).html(),/Y88\.1/);
     const bite=one(1531,"venomous (see also Contact, with, by type of bite)","X29");
     assert.equal(!!bite.editionSupplement,merged);assert.equal(bite.who,undefined);
     assert.ok(one(1542,merged ? "téléférique" : "tique","V98"));
