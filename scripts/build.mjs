@@ -1,3 +1,4 @@
+import { projectRules } from "./project-rules.mjs";
 import { applyWho2019 } from "./who-2019.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -119,7 +120,6 @@ function supplementFifthEdition(records) {
 
 function inline(value) { return JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029"); }
 const [csvText, template] = await Promise.all([fs.readFile(csvPath, "utf8"), fs.readFile(templatePath, "utf8")]);
-if (!template.includes(PLACEHOLDER)) throw new Error(`模板缺少 ${PLACEHOLDER}`);
 const parsed = parseCsv(csvText);
 const rows = original ? parsed : applyWho2019(parsed, csvText, JSON.parse(await fs.readFile(overlayPath, "utf8")), "external");
 // Explicitly undated discrepancies between the bilingual book and WHO fifth edition.
@@ -162,9 +162,22 @@ if (!original) {
     }
   }
 }
-const output = template.replace(PLACEHOLDER, inline(data));
+const readRules = async name => JSON.parse(await fs.readFile(path.join(root, "data", name + ".json"), "utf8"));
+const rules = projectRules(data, await readRules("reference-rules"), await readRules("index-rules"),
+  await readRules("edition-notes"), original);
+const slots = new Map([
+  [PLACEHOLDER, inline(data)],
+  ["__INDEX_RULES__", inline(rules)],
+  ["__EXAMPLES__", "跌倒 / fall / W01"],
+  ["__TABLE_IMAGE__", path.basename(referenceImage)],
+  ["__TABLE_TITLE__", "陆地运输意外事故表"],
+]);
+for (const key of slots.keys()) {
+  if (template.split(key).length !== 2) throw new Error("Expected exactly one template slot: " + key);
+}
+const output = template.replace(/__[A-Z_]+__/gu, key => slots.get(key) ?? key);
 const requiredTemplateMarkers = ["/api/feedback", "data-feedback-position", "locateReferenceTarget", "renderReferenceLinks"];
-const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !output.includes(marker));
+const missingTemplateMarkers = requiredTemplateMarkers.filter(marker => !template.includes(marker));
 if (missingTemplateMarkers.length) {
   throw new Error(`模板缺少反馈或交叉索引功能：${missingTemplateMarkers.join(", ")}`);
 }

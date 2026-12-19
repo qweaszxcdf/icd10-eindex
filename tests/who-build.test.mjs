@@ -119,6 +119,9 @@ test("a measured confidence of zero is distinct from a missing score", () => {
       cpSync(new URL(name, root), join(dir, name), { recursive: true });
     }
     mkdirSync(join(dir, "data"));
+    for (const file of ["index-rules.json", "edition-notes.json"])
+      cpSync(new URL("data/" + file, root), join(dir, "data", file));
+    writeFileSync(join(dir, "data/reference-rules.json"), "[]");
     writeFileSync(join(dir, "data/eindex.csv"),
       "image_page,level,chinese,english,code,confidence\n1467,0,甲,A,W94,0\n1467,0,乙,B,W94,\n");
     execFileSync(process.execPath, [new URL("scripts/build.mjs", root).pathname, "--original"], { cwd: dir });

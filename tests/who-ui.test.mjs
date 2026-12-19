@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-const template = await readFile(new URL("../template/index.template.html", import.meta.url), "utf8");
+// Keep built search/table metadata but detach real row positions from synthetic fixtures.
+const template = (await readFile(new URL("../dist/index.html", import.meta.url), "utf8"))
+  .replace(/const DATA = \[.*\];/u, "const DATA = __EINDEX_DATA__;")
+  .replace(/const rules = (.*);/u, (_, json) =>
+    "const rules = " + JSON.stringify({...JSON.parse(json), references: [], notes: []}) + ";");
 const getScript = html => html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const createHarness = (script, query = "", initialUrl = "https://eindex.invalid/?q=" + encodeURIComponent(query), overrides = {}) => {
   const nodes = new Map();

@@ -1,0 +1,172 @@
+[
+  {
+    "phrases": ["意外[医疗]事故，切割，按操作类型", "Misadventure, cut, by type of procedure"],
+    "source": null,
+    "target": [[1534, 0, "意外[医疗]事故，在手术或医疗治疗中对病人的，另见意外事故", "Misadventure(s) to patient(s) during surgical or medical care – see also Accident", "Y69"], [1534, 1, "切割、穿刺、穿孔或出血(意外的)(不慎)(无意)(在...期间)", "cut, cutting, puncture, perforation or hemorrhage (accidental) (inadvertent) (unintentional) (during)", "Y60.9"]]
+  },
+  {
+    "phrases": ["意外[医疗]事故，失败，无菌预防措施，按操作类型", "Misadventure, failure, sterile precautions, by type of procedure"],
+    "source": null,
+    "target": [[1534, 0, "意外[医疗]事故，在手术或医疗治疗中对病人的，另见意外事故", "Misadventure(s) to patient(s) during surgical or medical care – see also Accident", "Y69"], [1535, 1, "失败、故障、不当", "failure", ""], [1535, 2, "无菌预防措施(在操作中)", "sterile precautions (during procedure)", "Y62.9"]]
+  },
+  {
+    "phrases": ["意外[医疗]事故，异物,按操作的特指类型", "Misadventure, foreign object, by specified type of procedure"],
+    "source": null,
+    "target": [[1534, 0, "意外[医疗]事故，在手术或医疗治疗中对病人的，另见意外事故", "Misadventure(s) to patient(s) during surgical or medical care – see also Accident", "Y69"], [1537, 1, "异物遗留在身体中(在操作中)", "foreign object left in body (during procedure)", "Y61.9"]]
+  },
+  {
+    "phrases": ["Cataclysm, by type", "自然灾害，按类型"],
+    "source": null,
+    "target": [[1557, 0, "自然灾害(任何损伤) NEC", "Cataclysm, cataclysmic (any injury) NEC", "X39"]]
+  },
+  {
+    "phrases": ["Fall, by type", "跌落，按类型", "坠落，按类型"],
+    "source": null,
+    "target": [[1478, 0, "跌落，跌倒(意外)-另见坠落", "Fall, falling (accidental)", "W19"]]
+  },
+  {
+    "phrases": ["Complication, by type of procedure", "Complication, by type of operation", "并发症，按操作类型", "并发症，按手术类型"],
+    "source": null,
+    "target": [[1472, 0, "并发症(迟延)(当时或随后)(腹腔镜检查)(激光)(医疗或手术操作)", "Complication (delayed) (of or following) (laparoscopic) (laser) (medical or surgical procedure)", "Y84.9"]]
+  },
+  {
+    "phrases": ["Legal intervention", "依法处置"],
+    "source": null,
+    "target": [[1532, 0, "依法", "Legal", ""], [1532, 1, "处置(被)(损伤，由于)", "intervention (by)(injury from)", "Y35.7"]]
+  },
+  {
+    "phrases": ["Injury", "损伤"],
+    "source": null,
+    "target": [[1521, 0, "损伤，受伤(意外) NEC", "Injury, injured (accidental(ly)) NEC", "X59.9"]]
+  },
+  {
+    "phrases": ["Burn", "燃烧"],
+    "source": null,
+    "target": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"]]
+  },
+  {
+    "phrases": ["Discharge, by type of firearm", "发射，按火器类型"],
+    "source": null,
+    "target": [[1484, 0, "发射(意外的)", "Discharge (accidental)", ""]]
+  },
+  {
+    "phrases": ["Discharge, handgun", "发射，手枪"],
+    "source": null,
+    "target": [[1484, 0, "发射(意外的)", "Discharge (accidental)", ""], [1484, 1, "手枪(另见发射，手枪)", "pistol, handgun (see also Discharge, handgun)", "W32"]]
+  },
+  {
+    "phrases": ["War operations, explosion", "作战行动，爆炸"],
+    "source": null,
+    "target": [[1558, 0, "作战行动(在敌对期间)(损伤)(被)(在...中)", "War operations (during hostilities)(injury) (by) (in)", "Y36.9"], [1558, 1, "爆炸(炮弹)(枪闩)(炮闩)", "explosion (artillery shell) (breech-block) (cannon block)", "Y36.2"]]
+  },
+  {
+    "phrases": ["Foreign body, aspiration", "Foreign body, object or material, aspiration", "异物，误吸", "异物，进入"],
+    "source": null,
+    "target": [[1532, 0, "异物(意外进入的)", "Foreign body, object or material (entrance into (accidental))", ""], [1532, 1, "进入[吮吸](不伴有窒息，呼吸道梗阻)", "aspiration (without asphyxia, obstruction of respiratory passage, suffocation)", "W44"]]
+  },
+  {
+    "phrases": ["Accident, transport, animal rider or animal-drawn vehicle occupant", "意外事故，运输，骑动物人员或畜挽车乘员"],
+    "source": null,
+    "target": [[1537, 0, "意外事故", "Accident (to)", "X59.9"], [1539, 1, "运输(涉及损伤)(另见陆地运输意外事故表)", "transport (involving injury to) (see also Table of land transport accidents)", "V99"], [1548, 2, "牲畜骑手或畜挽车(中)的乘员", "animal-rider or animal-drawn vehicle occupant (in)", "V80.9"]]
+  },
+  {
+    "phrases": ["Explosion", "爆炸", "Explosion, by type", "爆炸，按类型", "Explosion, by type of vessel", "爆炸，按容器类型", "Explosion, by type of device", "爆炸，按装置类型"],
+    "source": null,
+    "target": [[1471, 0, "爆炸(意外)(在...中)(...的)(在...上)(伴有继发的火)", "Blowing up, Explosion (accidental) (in) (of)(on) (with secondary fire)", "W40"]]
+  },
+  {
+    "phrases": ["Strangulation", "勒杀"],
+    "source": null,
+    "target": [[1506, 0, "勒杀[扼杀](意外的)", "Strangulation (accidental)", "W76"]]
+  },
+  {
+    "phrases": ["Collision, pedestrian", "碰撞，行人"],
+    "source": null,
+    "target": [[1510, 0, "碰撞，与(意外地)(另见接触，与)", "Bumping against, into (accidentally)(see also Contact, with)", ""], [1510, 1, "行人(徒步运输工具)", "pedestrian (conveyance)", "W51"]]
+  },
+  {
+    "phrases": ["Exposure, electric current", "暴露，电流"],
+    "source": null,
+    "target": [[1468, 0, "暴露(于，向，对)", "Exposure (to)", ""], [1468, 1, "电(流)", "electric (current)", "W87"]]
+  },
+  {
+    "phrases": ["Struck by", "击中，被"],
+    "source": null,
+    "target": [[1491, 0, "击中(意外地)，被", "Struck (accidentally) by", ""]]
+  },
+  {
+    "phrases": ["Struck by, by type of animal", "击中被，按动物类型"],
+    "source": null,
+    "target": [[1555, 0, "抓咬(意外地)，被", "Struck (accidentally) by", ""]]
+  },
+  {
+    "phrases": ["Struck by, object, falling", "击中被，物体，坠落"],
+    "source": null,
+    "target": [[1491, 0, "击中(意外地)，被", "Struck (accidentally) by", ""], [1491, 1, "物体 NEC", "object NEC", "W22"], [1491, 2, "坠落", "falling", "W20"]]
+  },
+  {
+    "phrases": ["Earth falling", "泥土坠落"],
+    "source": null,
+    "target": [[1508, 0, "泥土坠落(在...上)(伴有窒息(被压))(另见窒息，由于，塌方)", "Earth falling (on) (with asphyxia or suffocation (by pressure)) (see also Suffocation, due to, cave-in)", "W77"]]
+  },
+  {
+    "phrases": ["发射，火器，按类型，他杀", "Discharge, firearm, by type, homicide"],
+    "source": [[1519, 0, "射击(意外的)(另见发射，按火器类型)", "Shooting, shot (accidental(ly)) (see also Discharge, by type of firearm)", "W34"], [1519, 1, "他杀(企图)(另见发射，火器，按类型，他杀)", "homicide (attempt) (see also Discharge, firearm, by type, homicide)", "X95"]],
+    "target": [[1484, 0, "发射(意外的)", "Discharge (accidental)", ""], [1484, 1, "火器 NEC", "firearm NEC", "W34"], [1484, 2, "他杀(企图)", "homicide (attempt)", "X95"]]
+  },
+  {
+    "phrases": ["加害，燃烧", "Assault, burning"],
+    "source": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1516, 1, "他杀(企图)(另见加害，燃烧)", "homicide (attempt) (see also Assault, burning)", "X97"]],
+    "target": [[1493, 0, "加害(他杀)(被)(在...中)", "Assault (homicidal) (by) (in)", "Y09"], [1494, 1, "燃烧[腐蚀](被火) NEC", "burning, burns (by fire) NEC", "X97"]]
+  },
+  {
+    "phrases": ["缺乏", "Privation"],
+    "source": [[1512, 0, "穷困(另见缺乏)", "Destitution (see also Privation)", "X57"]],
+    "target": [[1513, 0, "缺乏", "Lack of, Deprivation, Privation", "X57"]]
+  },
+  {
+    "phrases": ["燃烧，蒸汽", "Burning, steam"],
+    "source": [[1537, 0, "意外事故", "Accident (to)", "X59.9"], [1538, 1, "引起，由于", "caused by, due to", ""], [1539, 2, "蒸汽(另见燃烧，蒸汽)", "steam (see also Burning, steam)", "X13"]],
+    "target": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1516, 1, "蒸气(热的)", "steam, vapor (hot)", "X13"]]
+  },
+  {
+    "phrases": ["燃烧，篝火", "Burn, bonfire"],
+    "source": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1514, 1, "垃圾火(受控制的)(另见燃烧，篝火)", "trash fire (controlled) (see also Burn, bonfire)", "X03"]],
+    "target": [[1514, 0, "燃烧，着火(意外的)(被)(由于)(在...上)", "Burn, burned, burning (accidental) (by) (from) (on)", "X09"], [1514, 1, "篝火、帐篷失火(受控制的)", "bonfire, campfire (controlled)", "X03"]]
+  },
+  {
+    "phrases": ["跳跃，从，高处", "Jumped, from, high place"],
+    "source": [[1524, 0, "跳(下)", "Jumped, jumping", ""], [1524, 1, "自", "from", ""], [1524, 2, "大楼(另见跳跃，从，高处)", "building (see also Jumped, from, high place)", "W13"]],
+    "target": [[1524, 0, "跳(下)", "Jumped, jumping", ""], [1524, 1, "自", "from", ""], [1524, 2, "高处NEC", "high place NEC", "W17"]]
+  },
+  {
+    "phrases": ["跳跃，从，高处", "Jumped, from, high place"],
+    "source": [[1524, 0, "跳(下)", "Jumped, jumping", ""], [1524, 1, "自", "from", ""], [1524, 2, "建筑物(另见跳跃，从，高处)", "structure (see also Jumped, from, high place)", "W13"]],
+    "target": [[1524, 0, "跳(下)", "Jumped, jumping", ""], [1524, 1, "自", "from", ""], [1524, 2, "高处NEC", "high place NEC", "W17"]]
+  },
+  {
+    "phrases": ["着火，衣服", "Ignition, clothes"],
+    "source": [[1468, 0, "暴露(于，向，对)", "Exposure (to)", ""], [1469, 1, "火(意外)(伴有暴露于烟、烟雾或引起燃烧或继发的爆炸)", "fire (accidental) (with exposure to smoke or fumes or causing burns, or secondary explosion)", "X09"], [1469, 2, "受控制的(...中)", "controlled (in)", ""], [1469, 3, "伴有衣服着火(另见着火，衣服)", "with ignition (of) clothing (see also Ignition, clothes)", "X06"]],
+    "target": [[1552, 0, "着火(意外的)(另见暴露,火)", "Ignition, Catching fire (accidental) (see also Exposure, fire)", "X09"], [1552, 1, "衣服NEC(由于受控制的火)", "clothes, clothing, apparel NEC (from controlled fire)", "X06"]]
+  },
+  {
+    "phrases": ["异物，消化道，口腔", "Foreign body, alimentary canal, mouth"],
+    "source": [[1532, 0, "异物(意外进入的)", "Foreign body, object or material (entrance into (accidental))", ""], [1533, 1, "口腔(另见异物，消化道，口腔)", "mouth (see also Foreign body, alimentary canal, mouth)", "W44"]],
+    "target": [[1532, 0, "异物(意外进入的)", "Foreign body, object or material (entrance into (accidental))", ""], [1533, 1, "消化道(引起损伤)(伴有梗阻)", "alimentary canal (causing injury) (with obstruction)", "W44"], [1534, 2, "口", "mouth", "W44"]]
+  },
+  {
+    "phrases": ["损伤，描述为，不确定的", "Injury, stated as, undetermined"],
+    "source": [[1521, 0, "损伤，受伤(意外) NEC", "Injury, injured (accidental(ly)) NEC", "X59.9"], [1522, 1, "加害(被)", "inflicted (by)", ""], [1522, 2, "其他人员", "other person", ""], [1522, 3, "描述为", "stated as", ""], [1522, 4, "不能确定是意外或故意的(另见损伤，描述为，不确定的)", "undetermined whether accidental or intentional (see also Injury, stated as, undetermined)", "Y34"]],
+    "target": [[1521, 0, "损伤，受伤(意外) NEC", "Injury, injured (accidental(ly)) NEC", "X59.9"], [1522, 1, "描述为", "stated as", ""], [1522, 2, "不能确定是意外还是故意造成的(被)", "undetermined whether accidentally or purposely inflicted (by)", "Y34"]]
+  },
+  {
+    "phrases": ["War operations, missile", "作战行动，发射物"],
+    "source": [[1558, 0, "作战行动(在敌对期间)(损伤)(被)(在...中)", "War operations (during hostilities)(injury) (by) (in)", "Y36.9"], [1558, 1, "爆炸(炮弹)(枪闩)(炮闩)", "explosion (artillery shell) (breech-block) (cannon block)", "Y36.2"], [1558, 2, "发射物(爆炸性)NEC(另见作战行动，发射物)", "missile (explosive) NEC (see also War operations, missile)", "Y36.2"]],
+    "target": [[1558, 0, "作战行动(在敌对期间)(损伤)(被)(在...中)", "War operations (during hostilities)(injury) (by) (in)", "Y36.9"], [1559, 1, "导弹(爆炸)(碎片)", "missile (guided) (explosion)(fragments)", "Y36.2"]]
+  },
+  {
+    "phrases": ["War operations, missile", "作战行动，发射物"],
+    "source": [[1491, 0, "击中(意外地)，被", "Struck (accidentally) by", ""], [1491, 1, "发射物", "missile", ""], [1491, 2, "作战行动中-见作战行动，发射物", "in war operations – see War operations, missile", ""]],
+    "target": [[1558, 0, "作战行动(在敌对期间)(损伤)(被)(在...中)", "War operations (during hostilities)(injury) (by) (in)", "Y36.9"], [1559, 1, "导弹(爆炸)(碎片)", "missile (guided) (explosion)(fragments)", "Y36.2"]]
+  }
+]
